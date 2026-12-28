@@ -32,11 +32,15 @@ const titles: Record<string, string> = {
   forgot: "Recover access",
   reset: "Choose a new password",
   account: "Account settings",
+  profile: "Your profile",
+  settings: "Settings",
 };
-export const page = location.pathname.slice(1);
+export const page = location.pathname.slice(1).replace(/\/+$/, "");
 export function Account({
   session,
+  theme,
 }: {
+  theme: { preference: string; update: (value: string) => void };
   session: ReturnType<typeof useSession>;
 }) {
   const { state, error, set } = session;
@@ -54,12 +58,18 @@ export function Account({
     );
   if (!state)
     return (
-      <p role="status" className="animate-pulse">
+      <p role="status" className="motion-safe:animate-pulse">
         Checking your session…
       </p>
     );
   const { user, recovery } = state;
-  const view = user ? "account" : page === "account" ? "login" : page;
+  const view = user
+    ? page === "profile" || page === "settings"
+      ? page
+      : "account"
+    : ["profile", "settings", "account"].includes(page)
+      ? "login"
+      : page;
   async function submit(e: FormEvent<HTMLFormElement>, action: string) {
     e.preventDefault();
     if (busy) return;
@@ -160,36 +170,70 @@ export function Account({
       {user ? (
         <div key={user.email}>
           <p className="break-all opacity-75 mt-2">{user.email}</p>
-          <form onSubmit={(e) => submit(e, "profile")}>
-            {field("name", "Display name", "text", user.name)}
-            <label>
-              Study time zone
-              <select name="timeZone" defaultValue={user.preferences.timeZone}>
-                {Array.from(
-                  new Set([
-                    "UTC",
-                    user.preferences.timeZone,
-                    "Asia/Kolkata",
-                    ...Intl.supportedValuesOf("timeZone"),
-                  ]),
-                ).map((z) => (
-                  <option key={z}>{z}</option>
-                ))}
-              </select>
-            </label>
-            {button("profile", "Save profile")}
-          </form>
-          <details className="border-y py-5 my-6">
-            <summary className="cursor-pointer font-semibold">
-              Change password
-            </summary>
-            <form onSubmit={(e) => submit(e, "password")}>
-              {field("currentPassword", "Current password", "password")}
-              {pass}
-              <p>Changing your password signs you out on all devices.</p>
-              {button("password", "Update password")}
+          {view === "settings" ? (
+            <div className="grid gap-3 mt-6">
+              <p className="font-semibold break-words">
+                {user.name} · {user.preferences.timeZone}
+              </p>
+              <a className="underline" href="/profile">
+                Edit name and study time zone
+              </a>
+              <a className="underline" href="/smart-revision">
+                Adjust revision intervals
+              </a>
+              <label>
+                Theme on this browser
+                <select
+                  value={theme.preference}
+                  onChange={(e) => theme.update(e.target.value)}
+                >
+                  <option value="system">Use device theme</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            </div>
+          ) : (
+            <form onSubmit={(e) => submit(e, "profile")}>
+              {field("name", "Display name", "text", user.name)}
+              <label>
+                Study time zone
+                <select
+                  name="timeZone"
+                  defaultValue={user.preferences.timeZone}
+                >
+                  {Array.from(
+                    new Set([
+                      "UTC",
+                      user.preferences.timeZone,
+                      "Asia/Kolkata",
+                      ...Intl.supportedValuesOf("timeZone"),
+                    ]),
+                  ).map((z) => (
+                    <option key={z}>{z}</option>
+                  ))}
+                </select>
+              </label>
+              {button("profile", "Save profile")}
             </form>
-          </details>
+          )}
+          {view === "profile" ? (
+            <a href="/settings" className="block underline my-6">
+              Password and settings
+            </a>
+          ) : (
+            <details className="border-y py-5 my-6">
+              <summary className="cursor-pointer font-semibold">
+                Change password
+              </summary>
+              <form onSubmit={(e) => submit(e, "password")}>
+                {field("currentPassword", "Current password", "password")}
+                {pass}
+                <p>Changing your password signs you out on all devices.</p>
+                {button("password", "Update password")}
+              </form>
+            </details>
+          )}
           <div className="flex flex-wrap justify-between gap-3">
             {["logout", "revoke"].map((a) => (
               <form key={a} className="!mt-0" onSubmit={(e) => submit(e, a)}>

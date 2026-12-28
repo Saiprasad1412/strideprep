@@ -9,13 +9,15 @@
   "scripts": {
     "dev": "concurrently -k \"npm run dev -w api\" \"npm run dev -w web\"",
     "build": "npm run build --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
+    "typecheck": "npm run typecheck --workspaces && tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler playwright.config.ts e2e/journey.spec.ts",
     "test": "node --test curriculum/index.test.mjs && vitest run api",
     "seed": "node --env-file=.local/owner.env --import tsx api/seed.ts",
     "generate": "prisma generate",
-    "migrate": "node --env-file=.local/owner.env node_modules/prisma/build/index.js migrate deploy"
+    "migrate": "node --env-file=.local/owner.env node_modules/prisma/build/index.js migrate deploy",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.56.1",
     "@types/node": "20.19.27",
     "concurrently": "9.2.1",
     "prettier": "3.7.4",

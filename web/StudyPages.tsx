@@ -173,27 +173,6 @@ export function Study({ questions }: { questions: Question[] }) {
   );
   return (
     <section className="study space-y-6">
-      <nav className="flex flex-wrap gap-2">
-        {[
-          ["dashboard", "Dashboard"],
-          ["analytics", "Analytics"],
-          ["my-day", "My Day"],
-          ["calendar", "Calendar"],
-          ["core-fundamentals", "Core Fundamentals"],
-          ["mock-interviews", "Mock Interviews"],
-          ["dsa", "DSA Practice"],
-          ["sql", "SQL Practice"],
-          ["smart-revision", "Smart Revision"],
-        ].map(([url, label]) => (
-          <a
-            key={url}
-            href={"/" + url}
-            aria-current={url === page ? "page" : undefined}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
       {s && !overview && <InterviewSummary key={state.revision} />}
       {page === "my-day" && (
         <a className="underline" href="/smart-revision">
@@ -204,7 +183,7 @@ export function Study({ questions }: { questions: Question[] }) {
         <h1 className="text-4xl tracking-tight font-bold">
           {analysis ? "Progress analytics" : title}
         </h1>
-        <a href="/account" className="text-sm underline">
+        <a href="/profile" className="text-sm underline">
           {format(today)} · {timeZone}
         </a>
       </header>
@@ -278,7 +257,7 @@ export function Study({ questions }: { questions: Question[] }) {
             <p>
               Choose today or a future date. Each day includes four or five
               questions. Set your study time zone in{" "}
-              <a className="underline" href="/account">
+              <a className="underline" href="/profile">
                 Account
               </a>
               .

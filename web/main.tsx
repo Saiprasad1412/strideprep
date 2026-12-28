@@ -1,5 +1,7 @@
+import { Navigation, Info } from "./Navigation";
 import { InterviewPages } from "./InterviewPages";
-import { Practice, routes } from "./PracticePages";
+import { routes, labels } from "./routes";
+import { Practice } from "./PracticePages";
 import { Study } from "./StudyPages";
 import { Account, useSession, page } from "./AccountPages";
 import { useState, useEffect } from "react";
@@ -31,22 +33,37 @@ type Catalog = {
   days: { day: number; ids: string[] }[];
 };
 
-function Theme() {
-  const [dark, setDark] = useState(() =>
-    localStorage.theme
-      ? localStorage.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches,
+function useTheme() {
+  const [preference, choose] = useState<string>(
+    () => localStorage.theme || "system",
   );
+  const [system, setSystem] = useState(
+    () => matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  const dark = preference === "system" ? system : preference === "dark";
+  useEffect(() => {
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const change = () => setSystem(media.matches);
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
+  function update(value: string) {
+    if (value === "system") localStorage.removeItem("theme");
+    else localStorage.theme = value;
+    choose(value);
+  }
+  return { dark, preference, update };
+}
+function Theme({ dark, update }: ReturnType<typeof useTheme>) {
   return (
     <button
       className="p-2 border rounded-full"
       aria-label={dark ? "Use light theme" : "Use dark theme"}
       onClick={() => {
-        localStorage.theme = dark ? "light" : "dark";
-        setDark(!dark);
+        update(dark ? "light" : "dark");
       }}
     >
       {dark ? <Sun size={19} /> : <Moon size={19} />}
@@ -235,6 +252,7 @@ function Library({ data }: { data: Catalog }) {
 
 function App() {
   const session = useSession();
+  const theme = useTheme();
   const personal = Object.hasOwn(routes, page);
   const interviews = [
     "core-fundamentals",
@@ -248,15 +266,24 @@ function App() {
     ["dashboard", "analytics", "onboarding", "calendar", "my-day"].includes(
       page,
     );
-  const account = ["account", "register", "login", "forgot", "reset"].includes(
-    page,
-  );
+  const account = [
+    "profile",
+    "settings",
+    "account",
+    "register",
+    "login",
+    "forgot",
+    "reset",
+  ].includes(page);
   const [data, set] = useState<Catalog>(),
     [failed, fail] = useState(false),
     [attempt, retry] = useState(0);
   useEffect(() => {
     fail(false);
-    if (account || interviews) return;
+    document.title =
+      (Object.hasOwn(labels, page) ? labels[page] : "Page not found") +
+      " · StridePrep";
+    if (page && (!study || interviews)) return;
     fetch("/api/catalog", { signal: AbortSignal.timeout(10000) })
       .then((res) => {
         if (!res.ok) throw Error();
@@ -266,7 +293,10 @@ function App() {
       .catch(() => fail(true));
   }, [attempt]);
   return (
-    <main className="max-w-6xl mx-auto px-5 pb-20">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+      <a href="#content" className="sr-only focus:not-sr-only">
+        Skip to content
+      </a>
       <header className="flex items-center flex-wrap gap-3 sm:gap-5 py-6">
         <a
           href="/"
@@ -281,102 +311,127 @@ function App() {
           </svg>
           StridePrep
         </a>
-        <a className="text-sm font-semibold" href="/#catalog">
-          Catalog
-        </a>
-        <a
-          className="border rounded-full px-3 py-2 text-sm font-semibold"
-          href={session.state?.user ? "/account" : "/login"}
-        >
-          {session.state?.user ? "Account" : "Sign in"}
-        </a>
-        {session.state?.user && (
-          <a className="text-sm font-semibold" href="/dashboard">
-            Dashboard
+        <div className="flex gap-4 items-center text-sm font-semibold">
+          <a className="hidden sm:block" href="/#catalog">
+            Catalog
           </a>
-        )}
-        <Theme />
+          <a
+            className="hidden sm:block"
+            href={session.state?.user ? "/dashboard" : "/register"}
+          >
+            {session.state?.user ? "Dashboard" : "Create account"}
+          </a>
+          <a href={session.state?.user ? "/profile" : "/login"}>
+            {session.state?.user ? "Profile" : "Sign in"}
+          </a>
+          <Theme {...theme} />
+        </div>
       </header>
-      {study ? (
-        session.error ? (
-          <p role="alert">Could not verify session. Reload to retry.</p>
-        ) : !session.state ? (
-          <p>Checking session…</p>
-        ) : !session.state.user ? (
-          <a className="underline" href="/login">
-            Sign in to continue
-          </a>
-        ) : interviews ? (
-          <InterviewPages />
-        ) : failed ? (
-          <button onClick={() => retry(attempt + 1)}>
-            Retry loading questions
-          </button>
-        ) : data ? (
-          <Pages
-            key={JSON.stringify(session.state.user)}
-            questions={data.questions}
-          />
-        ) : (
-          <p>Loading…</p>
-        )
-      ) : account ? (
-        <Account session={session} />
-      ) : (
-        <>
-          <section className="relative overflow-hidden rounded-[28px] bg-[#103c35] text-white">
-            <div className="absolute bottom-0 right-0 w-full h-56 md:w-[55%] md:h-full illustration">
-              <Summit />
-            </div>
-            <div className="relative p-7 pb-56 md:p-14">
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dbfa86]">
-                90 active days &nbsp; / &nbsp; 424 questions
-              </p>
-              <h1 className="text-[clamp(2.55rem,6vw,4.7rem)] font-bold tracking-[-.055em] leading-[1.02] my-6">
-                Interview prep,
-                <br />
-                one day at a time.
-              </h1>
-              <p className="max-w-sm text-[#d1e2da] leading-relaxed">
-                Build your DSA and SQL skills side by side. Each day pairs four
-                or five questions with a time estimate.
-              </p>
-              <a
-                href="#catalog"
-                className="inline-flex gap-4 items-center bg-[#dbfa86] text-[#103c35] rounded-full px-6 py-3 font-semibold mt-7 hover:bg-white"
-              >
-                Explore questions <ArrowDown size={18} />
+      <Navigation signed={!!session.state?.user} />
+      <main id="content" tabIndex={-1}>
+        {study ? (
+          session.error ? (
+            <p role="alert">
+              Could not verify session.{" "}
+              <a href="" className="underline">
+                Retry
               </a>
+            </p>
+          ) : !session.state ? (
+            <p role="status">Checking session…</p>
+          ) : !session.state.user ? (
+            <a className="underline" href="/login">
+              Sign in to continue
+            </a>
+          ) : interviews ? (
+            <InterviewPages />
+          ) : failed ? (
+            <div role="alert">
+              Could not load the study catalog. Check your connection.{" "}
+              <button className="underline" onClick={() => retry(attempt + 1)}>
+                Retry loading questions
+              </button>
             </div>
-          </section>
-          <section id="catalog" className="pt-12">
-            <h2 className="text-3xl font-bold tracking-tight">
-              Question catalog
-            </h2>
-            {failed ? (
-              <p role="alert" className="my-6">
-                Could not load questions.{" "}
-                <button
-                  className="underline"
-                  onClick={() => retry(attempt + 1)}
-                >
-                  Retry
-                </button>
-              </p>
-            ) : data ? (
-              <Library data={data} />
-            ) : (
-              <div
-                role="status"
-                className="mt-5 p-8 bg-stone-500/10 motion-safe:animate-pulse rounded-xl"
-              >
-                Loading questions...
+          ) : data ? (
+            <Pages
+              key={JSON.stringify(session.state.user)}
+              questions={data.questions}
+            />
+          ) : (
+            <p
+              role="status"
+              className="rounded-xl bg-stone-500/10 p-8 motion-safe:animate-pulse"
+            >
+              Loading questions…
+            </p>
+          )
+        ) : account ? (
+          <Account session={session} theme={theme} />
+        ) : page ? (
+          <Info signed={!!session.state?.user} />
+        ) : (
+          <>
+            <section className="relative overflow-hidden rounded-[28px] bg-[#103c35] text-white">
+              <div className="absolute bottom-0 right-0 w-full h-56 md:w-[55%] md:h-full illustration">
+                <Summit />
               </div>
-            )}
-          </section>
-        </>
-      )}
-    </main>
+              <div className="relative p-7 pb-56 md:p-14">
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dbfa86]">
+                  90 active days &nbsp; / &nbsp; 424 questions
+                </p>
+                <h1 className="text-[clamp(2.55rem,6vw,4.7rem)] font-bold tracking-[-.055em] leading-[1.02] my-6">
+                  Interview prep,
+                  <br />
+                  one day at a time.
+                </h1>
+                <p className="max-w-sm text-[#d1e2da] leading-relaxed">
+                  Build your DSA and SQL skills side by side. Each day pairs
+                  four or five questions with a time estimate.
+                </p>
+                <a
+                  href="#catalog"
+                  className="inline-flex gap-4 items-center bg-[#dbfa86] text-[#103c35] rounded-full px-6 py-3 font-semibold mt-7 hover:bg-white"
+                >
+                  Explore questions <ArrowDown size={18} />
+                </a>
+              </div>
+            </section>
+            <section id="catalog" className="pt-12">
+              <h2 className="text-3xl font-bold tracking-tight">
+                Question catalog
+              </h2>
+              {failed ? (
+                <p role="alert" className="my-6">
+                  Could not load questions.{" "}
+                  <button
+                    className="underline"
+                    onClick={() => retry(attempt + 1)}
+                  >
+                    Retry
+                  </button>
+                </p>
+              ) : data ? (
+                <Library data={data} />
+              ) : (
+                <div
+                  role="status"
+                  className="mt-5 p-8 bg-stone-500/10 motion-safe:animate-pulse rounded-xl"
+                >
+                  Loading questions...
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+      <footer className="flex gap-5 text-sm font-semibold border-t mt-14 pt-6">
+        <a href="/">StridePrep</a>
+        <a className="ml-auto" href="/about">
+          About
+        </a>
+        <a href="/privacy">Privacy</a>
+      </footer>
+    </div>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

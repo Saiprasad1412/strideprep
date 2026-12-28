@@ -237,25 +237,6 @@ export function InterviewPages() {
   );
   return (
     <section className="study practice space-y-6 [overflow-wrap:anywhere]">
-      <nav className={row}>
-        {[
-          ["dashboard", "Dashboard"],
-          ["core-fundamentals", "Core Fundamentals"],
-          ["mock-interviews", "Mock Interviews"],
-          ["mock-results", "Results"],
-          ["smart-revision", "Smart Revision"],
-        ].map(([route, name]) => (
-          <a
-            key={route}
-            aria-current={
-              "/" + route === location.pathname ? "page" : undefined
-            }
-            href={"/" + route}
-          >
-            {name}
-          </a>
-        ))}
-      </nav>
       <h1 className="text-3xl font-bold tracking-tight">
         {core
           ? "Core Fundamentals"

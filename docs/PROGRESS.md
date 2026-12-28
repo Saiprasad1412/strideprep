@@ -163,3 +163,20 @@ Based on 42b9e7c. Reviewed for local milestone checkpoint. No migrations, extern
 - Account activity counts practice attempts including challenge solves, reviews, lesson completions and finalized mock submissions once each across runs. Rebucket timestamps in the current account time zone. Count consecutive dates through today or yesterday. Compare 14 daily totals or 12 consecutive seven-day windows ending today. The chart loads separately and has equivalent text counts.
 - Topic counts use the latest attempt or review per catalog question. Good, Easy and Solved with confidence at least four indicate strength. Again, Hard, Needs Revision or confidence at most two indicate focus. Neutral evidence contributes to neither. Objective totals include retakes and stay separate from written self-ratings. Expired mocks appear after existing interview finalization. Analytics currently scans personal history on each report and challenge write. Consider incremental aggregation for long histories.
 - API and web typechecks and builds passed. Five Node tests and fourteen Vitest tests passed with no skips. Added local midnight, empty history, streak, repeated evidence, authenticated two-account isolation, actual persisted activity, lesson and mock assertions. Headless Chrome through Vite registered a unique example.invalid account, confirmed onboarding, checked empty state, solved one question and verified 1 / 424 and 1 / 5 assigned, rendered Recharts and used Space to switch intervals. Checked theme toggle and horizontal fit at 390 and 1280 pixels. Cleanup matched only the generated email and removed one account per registered run. Browser coverage sampled one day and two viewport widths.
+
+## 2026-12-28 — Milestone 8, local routes and Chrome QA
+
+Based on a77b855. Reviewed for local milestone checkpoint. Read [route and feature audit](ROUTES.md) for all 21 destinations plus 404, supporting routes, test boundaries and the Stride-100 import decision. No import, migration, reset, email, external publication or deployment. No curriculum changes.
+
+- Added /profile, /settings, /about, /privacy and a dedicated missing-page view with HTTP 404 on unknown HTML page requests through local Vite. Retained /account. One navigation directory now covers the study sections, with contextual shortcuts, mobile layout, keyboard dismissal, skip link, focus cues, route titles and theme selection. Theme is browser-local. Name and study zone persist on the account.
+- Reuse the existing cluster at 127.0.0.1 port 55433, strideprep_dev. Follow the local shell setup above. For manual preview run npm.cmd run dev and visit http://127.0.0.1:5173/. For automated browser QA leave 3001 and 5173 free. The test runner starts and stops its own API and Vite processes.
+
+    Set-Location D:\StridePrep
+    . .\scripts\local.ps1
+    npm.cmd run typecheck
+    npm.cmd test
+    npm.cmd run build
+    npm.cmd run e2e
+
+- Passed typecheck including Playwright, five Node curriculum tests and fourteen Vitest tests with zero skips, both builds and one installed-Chrome Playwright journey. Playwright 1.56.1 uses the installed Google Chrome executable, with profiles and caches on D. No browser installation needed. Test cleanup uses the guarded local owner connection for the exact two generated example.invalid addresses and checks zero remain. Runtime app privileges unchanged.
+- Chrome entered through landing, registered, confirmed today's plan, solved a calendar question, previewed and cancelled a partial skip, saved profile settings and a bookmarked DSA note, reloaded a saved Coding response, submitted, and saw 1 / 424 with analytics. Checked logout, anonymous access, second-account bookmark isolation and denial of the first scorecard, login and recovery from an aborted session fetch. Checked route headings, 404 status, mobile fit, dark persistence, Escape focus and device theme reset. Reviewed ignored .tmp/analytics.png and .tmp/menu.png at 1280 and 390. Browser coverage is sampled. See ROUTES.md for remaining work.

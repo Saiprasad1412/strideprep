@@ -17,3 +17,6 @@ test-results/
 *.sqlite
 *.sqlite3
 *.db
+
+# Intel GPU cache from headless Chrome
+/LocalLow/Intel/ShaderCache/

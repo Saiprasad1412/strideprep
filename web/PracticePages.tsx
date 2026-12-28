@@ -2,14 +2,7 @@ import { useEffect, useState } from "react";
 import { page } from "./AccountPages";
 import { Bookmark, ArrowUpRight } from "lucide-react";
 
-export const routes: Record<string, string> = {
-  dsa: "DSA Practice",
-  sql: "SQL Practice",
-  bookmarks: "Bookmarks",
-  "mistake-notebook": "Mistake Notebook",
-  "smart-revision": "Smart Revision",
-  flashcards: "Flashcards",
-};
+import {routes} from "./routes";
 const states = ["Not Started", "In Progress", "Solved", "Needs Revision"];
 type Question = {
   id: string;
@@ -373,17 +366,6 @@ export function Practice({ questions }: { questions: Question[] }) {
           .map((q) => q.id);
   return (
     <section className="study practice space-y-5">
-      <nav className="flex flex-wrap gap-2">
-        {Object.entries(routes).map(([path, title]) => (
-          <a
-            key={path}
-            href={"/" + path}
-            aria-current={path === page ? "page" : undefined}
-          >
-            {title}
-          </a>
-        ))}
-      </nav>
       <div className="flex flex-wrap gap-3 justify-between items-center">
         <h1 className="text-4xl font-bold tracking-tight">{routes[page]}</h1>
         <span>
