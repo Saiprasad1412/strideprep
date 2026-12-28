@@ -10,3 +10,4 @@ $env:npm_config_registry='https://registry.npmjs.org/'
 $env:CHECKPOINT_DISABLE='1'
 $env:PRISMA_HIDE_UPDATE_MESSAGE='1'
 $env:APP_ORIGIN="http://127.0.0.1:5173"
+$env:NODE_ENV=$null

@@ -1,0 +1,136 @@
+# StridePrep
+
+StridePrep turns 424 DSA and SQL questions into a 90-day interview preparation plan. Choose a start date and time zone, preview the effect of skipping a day, then confirm the revised calendar. Track solved questions, revisit mistakes with spaced reviews and compare mock interview results.
+
+**Release status** · Local application. Hosted infrastructure, publication and live verification are pending.
+
+![Synthetic day-one analytics showing one solved question and one review due](docs/analytics.png)
+
+## How it works
+
+The React 19 client uses TypeScript, Vite, Tailwind and Recharts. Express 5 validates requests with Zod and persists account data through Prisma 6. A versioned curriculum keeps the question order reproducible across accounts.
+
+```mermaid
+flowchart LR
+  Browser --> Edge[Single HTTPS origin]
+  Edge -->|Pages and assets| Web[React static build]
+  Edge -->|/api/*| API[Express API]
+  API -->|Prisma runtime role| DB[(PostgreSQL)]
+  Files[Versioned curriculum] --> API
+  Files --> Seed[One-off seed job]
+  Seed --> DB
+```
+
+### Data model
+
+```mermaid
+erDiagram
+  Curriculum ||--o{ Question : contains
+  Curriculum ||--o{ ActiveDay : schedules
+  ActiveDay ||--o{ Slot : orders
+  Question ||--o{ Slot : occupies
+  Question ||--o{ Prerequisite : depends
+  Question ||--o{ Prerequisite : unlocks
+  User ||--o| Preferences : sets
+  User ||--o{ Session : opens
+  User ||--o{ ResetToken : requests
+  User ||--o{ ChallengeRevision : plans
+  ChallengeRevision ||--o{ Completion : records
+  Question ||--o{ Completion : credits
+  User ||--o| ReviewSettings : configures
+  User ||--o{ PracticeItem : saves
+  Question |o--o{ PracticeItem : informs
+  PracticeItem ||--o{ PracticeEvent : logs
+  User ||--o{ LessonDone : completes
+  User ||--o{ MockAttempt : starts
+  MockAttempt ||--o{ MockAnswer : stores
+  MockAttempt ||--o| MockResult : yields
+  MockResult ||--o{ MockRating : includes
+```
+
+See the [Prisma schema](prisma/schema.prisma) for composite keys and constraints, [route guide](docs/ROUTES.md) for feature coverage and [curriculum notes](docs/CURRICULUM.md) for snapshot checks. The committed catalog and schedule are sufficient for setup. Private audit inputs are excluded.
+
+## Local setup
+
+Use Windows PowerShell, Node.js 22 LTS with npm, and PostgreSQL with its command-line tools on PATH. The local guard expects D:\StridePrep. In each fresh shell run the first two lines below. The helper isolates caches and clears inherited database and environment mode settings.
+
+```powershell
+Set-Location D:\StridePrep
+. .\scripts\local.ps1
+npm.cmd ci
+npm.cmd run generate
+```
+
+For a **fresh cluster only**, choose a unique owner password at the prompt. Keep the cluster private and bound to loopback.
+
+```powershell
+initdb -D .local/pg -U postgres -A scram-sha-256 -W -E UTF8
+pg_ctl -D .local/pg -l .tmp/postgres.log -o "-h 127.0.0.1 -p 55433" start
+createdb -h 127.0.0.1 -p 55433 -U postgres strideprep_dev
+```
+
+Create a private UTF-8 file at `.local/owner.env` with one line, replacing the placeholder with the URL-encoded password.
+
+```dotenv
+DATABASE_URL=postgresql://postgres:REPLACE_ME@127.0.0.1:55433/strideprep_dev
+```
+
+```powershell
+npm.cmd run migrate
+npm.cmd run seed
+node scripts/runtime.mjs
+npm.cmd run dev
+```
+
+Run runtime.mjs once on a fresh install. It verifies the cluster, creates the restricted login and writes the runtime .env. Keep all credentials outside Git. For subsequent starts, start the existing cluster if stopped using the pg_ctl line above and run npm.cmd run dev. Open [StridePrep locally](http://127.0.0.1:5173). Vite proxies /api to loopback port 3001.
+
+## Verification
+
+With the isolated database running and both app ports free, run the following from the initialized shell.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run e2e
+```
+
+Check for skipped database tests. Full integration coverage needs both local roles. Playwright starts both servers and uses installed Chrome at the path in [playwright.config.ts](playwright.config.ts). The journey exercises two synthetic accounts, calendar changes, saved practice, mocks, analytics, isolation and mobile navigation. Never run this suite against hosted data.
+
+## HTTP API
+
+Use relative URLs. Send JSON with Content-Type application/json on POST. Browser requests must originate from the configured site. Keep the session cookie in the browser. For example, GET /api/catalog?day=1 returns the first day and its questions in slot order.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | /api/health | Process liveness only |
+| GET | /api/catalog | Full catalog or one day using day=1 through 90 |
+| GET | /api/auth/session | Current user or null and recovery availability |
+| POST | /api/auth/{register,login,logout} | Create account or manage session |
+| POST | /api/auth/{profile,password,forgot,reset} | Account updates and recovery |
+| GET | /api/auth/challenge | Current plan and revision |
+| POST | /api/auth/challenge/{preview,confirm,complete} | Preview and commit changes or record completion |
+| GET, POST | /api/auth/challenge/practice | Read or update practice, bookmarks, notes and reviews |
+| GET, POST | /api/auth/challenge/interviews | Read attempts, save responses and submit mocks |
+| GET | /api/auth/challenge/analytics | Account progress and activity |
+
+Challenge routes require sign-in. Send the current revision and action for calendar writes. Return the preview token with the same revision and action on confirmation. Refresh stale state before retrying. See [calendar actions](api/calendar.ts), [account fields](api/auth.ts), [practice](api/practice.ts) and [interview commands](api/interviews.ts) for exact payloads. Handle invalid input (400), expired sessions (401), rejected origins (403), conflicts (409), throttling (429) and temporary failures (503).
+
+## Production runbook
+
+No deployment has been performed. Use a dedicated hosted PostgreSQL database, one API process and a single public HTTPS origin.
+
+| Variable | Production value |
+| --- | --- |
+| NODE_ENV | production for the API and seed job |
+| DATABASE_URL | Secret PostgreSQL URI with encoded credentials, explicit database and sslmode=require. Use strideprep_runtime for the API |
+| APP_ORIGIN | Exact public origin such as https://prep.example.org without a path or trailing slash |
+| PORT | API listener port from 1 through 65535 |
+
+1. Build from the repository root with npm ci --include=dev, npm run generate and npm run build. Keep the generated Prisma client, runtime dependencies, api/dist and curriculum directory together. Publish only web/dist as static content. Never expose environment files or put secrets in Vite variables.
+2. Back up the target and verify the database identity and provider TLS certificate settings. In a separate release job inject the migration owner URL and run `npx --no-install prisma migrate deploy`. With a separate catalog reader/writer or the release owner, run `node api/dist/seed.js` in production mode. This verifies the immutable v1 snapshot and inserts it only when absent. Stop on mismatch. The npm migrate and seed shortcuts are local only.
+3. Provision strideprep_runtime separately. Adapt the explicit GRANT statements in [runtime.mjs](scripts/runtime.mjs) to the hosted database. Deny ownership, schema creation, elevated roles and catalog writes. Restrict updates to the listed columns and deletes to sessions and reset tokens. Check public grants after migrations. Keep owner credentials out of the running service.
+4. Inject all four variables and run `node api/dist/server.js`. Restrict the listener to trusted ingress. Forward /api and /api/* unchanged before SPA fallback, preserving Origin, Cookie and Set-Cookie. Disable API caching. Serve known client routes with index.html and return 404 for unknown pages. Terminate HTTPS at ingress. Production uses a host-only __Host-stride cookie with Secure, HttpOnly, SameSite=Lax and Path=/.
+5. Before launch, verify HTTPS, cookie flags, foreign-origin rejection, catalog reads, registration, logout, persistence after restart, skip confirmation, mock submission, review scheduling and account isolation with synthetic data. Check backup recovery, resource limits and proxy throttling. The API uses process-local counters and preview keys. Shared proxy IPs can pool limits and restarts invalidate previews. Review trusted proxy configuration before scaling.
+
+Password recovery needs an optional delivery adapter. No email provider is configured. Legacy progress import is unavailable. Public repository review, interactive handover and hosted smoke tests remain open.

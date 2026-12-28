@@ -1,3 +1,4 @@
+import { productionDatabase } from "./config.js";
 import { PrismaClient, type Prisma } from "@prisma/client";
 import dotenv from "dotenv";
 import { existsSync, readFileSync } from "node:fs";
@@ -7,7 +8,8 @@ const root = new URL(
   existsSync(new URL("../curriculum/", import.meta.url)) ? "../" : "../../",
   import.meta.url,
 );
-dotenv.config({ path: new URL(".env", root), quiet: true });
+const production = process.env.NODE_ENV === "production";
+if (!production) dotenv.config({ path: new URL(".env", root), quiet: true });
 export function local(url: string | undefined) {
   if (
     !/^postgresql:\/\/[^@/?#]+@127\.0\.0\.1:55433\/strideprep_dev$/.test(
@@ -17,9 +19,11 @@ export function local(url: string | undefined) {
     throw Error("Expected isolated local database");
   return new PrismaClient({ datasourceUrl: url });
 }
-export const db = process.env.DATABASE_URL
-  ? local(process.env.DATABASE_URL)
-  : new PrismaClient();
+if (production) productionDatabase(process.env.DATABASE_URL);
+export const db =
+  !production && process.env.DATABASE_URL
+    ? local(process.env.DATABASE_URL)
+    : new PrismaClient();
 export const version = 1;
 
 export async function readCatalog(client: Prisma.TransactionClient = db) {
@@ -59,7 +63,13 @@ export function snapshot(): Catalog {
 }
 
 export async function seed(client = db) {
-  if (
+  if (production) {
+    if (
+      productionDatabase(process.env.DATABASE_URL).username ===
+      "strideprep_runtime"
+    )
+      throw Error("Seed role required");
+  } else if (
     !/^postgresql:\/\/[^@/?#]+@127\.0\.0\.1:55433\/strideprep_dev$/.test(
       process.env.DATABASE_URL ?? "",
     )
