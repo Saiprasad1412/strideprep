@@ -121,7 +121,9 @@ export function auth(db: PrismaClient, deliver?: Delivery) {
         return n;
       };
       if (
-        count(String(req.ip)) > 60 ||
+        (path === "/challenge/interviews"
+          ? count(req.ip + path) > 900
+          : count(String(req.ip)) > 60) ||
         (["/login", "/register", "/forgot", "/reset", "/password"].includes(
           path,
         ) &&

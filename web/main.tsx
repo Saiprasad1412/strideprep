@@ -1,3 +1,4 @@
+import { InterviewPages } from "./InterviewPages";
 import { Practice, routes } from "./PracticePages";
 import { Study } from "./StudyPages";
 import { Account, useSession, page } from "./AccountPages";
@@ -235,8 +236,14 @@ function Library({ data }: { data: Catalog }) {
 function App() {
   const session = useSession();
   const personal = Object.hasOwn(routes, page);
+  const interviews = [
+    "core-fundamentals",
+    "mock-interviews",
+    "mock-results",
+  ].includes(page);
   const Pages = personal ? Practice : Study;
   const study =
+    interviews ||
     personal ||
     ["dashboard", "onboarding", "calendar", "my-day"].includes(page);
   const account = ["account", "register", "login", "forgot", "reset"].includes(
@@ -247,7 +254,7 @@ function App() {
     [attempt, retry] = useState(0);
   useEffect(() => {
     fail(false);
-    if (account) return;
+    if (account || interviews) return;
     fetch("/api/catalog", { signal: AbortSignal.timeout(10000) })
       .then((res) => {
         if (!res.ok) throw Error();
@@ -297,6 +304,8 @@ function App() {
           <a className="underline" href="/login">
             Sign in to continue
           </a>
+        ) : interviews ? (
+          <InterviewPages />
         ) : failed ? (
           <button onClick={() => retry(attempt + 1)}>
             Retry loading questions

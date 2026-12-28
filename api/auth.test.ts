@@ -1,3 +1,4 @@
+import { interviewChecks } from "./interviewChecks.js";
 import { practiceChecks } from "./practiceChecks.js";
 import { challengeChecks } from "./challengeChecks.js";
 import { test, expect, afterAll } from "vitest";
@@ -89,6 +90,7 @@ test.skipIf(!process.env.DATABASE_URL)(
       );
       await challengeChecks(a, b);
       await practiceChecks(a, b);
+      await interviewChecks(a, b);
       const profile = { name: "Changed", timeZone: "Asia/Kolkata" };
       await post(
         "profile",

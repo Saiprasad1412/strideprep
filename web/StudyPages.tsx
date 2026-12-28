@@ -1,3 +1,4 @@
+import { InterviewSummary } from "./InterviewPages";
 import { useState, useEffect } from "react";
 import { page } from "./AccountPages";
 import { CalendarDays, CheckCircle2, ArrowUpRight } from "lucide-react";
@@ -170,6 +171,8 @@ export function Study({ questions }: { questions: Question[] }) {
           ["dashboard", "Dashboard"],
           ["my-day", "My Day"],
           ["calendar", "Calendar"],
+          ["core-fundamentals", "Core Fundamentals"],
+          ["mock-interviews", "Mock Interviews"],
           ["dsa", "DSA Practice"],
           ["sql", "SQL Practice"],
           ["smart-revision", "Smart Revision"],
@@ -183,6 +186,7 @@ export function Study({ questions }: { questions: Question[] }) {
           </a>
         ))}
       </nav>
+      {s && <InterviewSummary key={state.revision} />}
       {(page === "dashboard" || page === "my-day") && (
         <a className="underline" href="/smart-revision">
           Smart Revision · {state.reviewCount} due
@@ -350,8 +354,10 @@ export function Study({ questions }: { questions: Question[] }) {
                     Sunday mock reservations ({s.sundays.length})
                   </summary>
                   <p>
-                    Placeholders only. Core tasks stay scheduled. Breaks take
-                    priority.
+                    <a className="underline" href="/mock-interviews#sundays">
+                      View Sunday sets
+                    </a>{" "}
+                    · Optional during breaks.
                   </p>
                   <p>{s.sundays.map(format).join(" · ")}</p>
                 </details>

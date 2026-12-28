@@ -1,3 +1,4 @@
+import { interviews, interviewBody } from "./interviews.js";
 import { practice, practiceBody } from "./practice.js";
 import { Router } from "express";
 import { randomBytes, createHmac } from "node:crypto";
@@ -26,17 +27,25 @@ const body = z
 export function challenge(db: PrismaClient) {
   const router = Router({ strict: true, caseSensitive: true });
   router.all(
-    ["/", "/preview", "/confirm", "/complete", "/practice"],
+    ["/", "/preview", "/confirm", "/complete", "/practice", "/interviews"],
     async (req, res) => {
+      const interview = req.path === "/interviews";
       const personal = req.path === "/practice";
-      const read = (personal || req.path === "/") && req.method === "GET";
+      const read =
+        (interview || personal || req.path === "/") && req.method === "GET";
       const parsed = body.safeParse(req.body);
       if (
         Object.keys(req.query).length ||
         (!read &&
           (req.method !== "POST" ||
             req.path === "/" ||
-            !(personal ? practiceBody.safeParse(req.body) : parsed).success))
+            !(
+              interview
+                ? interviewBody.safeParse(req.body)
+                : personal
+                  ? practiceBody.safeParse(req.body)
+                  : parsed
+            ).success))
       )
         return res.status(400).json({ error: "Check your request." });
       const input = read ? undefined : parsed.data;
@@ -105,6 +114,26 @@ export function challenge(db: PrismaClient) {
               },
             });
           };
+          if (interview) {
+            const schedule = plan
+              ? calendar(plan, done, today, template)
+              : null;
+            return interviews(
+              tx,
+              userId,
+              now,
+              timeZone,
+              today,
+              schedule?.sundays ?? [],
+              !!schedule &&
+                !schedule.paused &&
+                schedule.days.some((d) => d.date === today),
+              createHmac("sha256", key)
+                .update("interviews:" + userId)
+                .digest("hex"),
+              read ? undefined : interviewBody.parse(req.body),
+            );
+          }
           if (personal) {
             const eligible = () => {
               const current =

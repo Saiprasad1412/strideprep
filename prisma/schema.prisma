@@ -74,6 +74,8 @@ model Slot {
 }
 
 model User {
+  lessons      LessonDone[]
+  mocks        MockAttempt[]
   items        PracticeItem[]
   settings     ReviewSettings?
   revisions    ChallengeRevision[]
@@ -180,4 +182,63 @@ model PracticeEvent {
   @@id([userId, revision])
   @@index([userId, itemId, revision])
   @@index([userId, day])
+}
+
+model LessonDone {
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson String
+  at     DateTime @default(now())
+
+  @@id([userId, lesson])
+}
+
+model MockAttempt {
+  userId   String
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id       String       @default(uuid())
+  request  String
+  setKey   String
+  started  DateTime
+  deadline DateTime
+  answers  MockAnswer[]
+  result   MockResult?
+
+  @@id([userId, id])
+  @@unique([userId, request])
+}
+
+model MockAnswer {
+  userId    String
+  attemptId String
+  attempt   MockAttempt @relation(fields: [userId, attemptId], references: [userId, id], onDelete: Cascade)
+  revision  Int
+  question  Int
+  response  String
+  at        DateTime
+
+  @@id([userId, attemptId, revision])
+}
+
+model MockResult {
+  userId    String
+  attemptId String
+  attempt   MockAttempt  @relation(fields: [userId, attemptId], references: [userId, id], onDelete: Cascade)
+  submitted DateTime
+  expired   Boolean
+  correct   Int
+  total     Int
+  ratings   MockRating[]
+
+  @@id([userId, attemptId])
+}
+
+model MockRating {
+  userId    String
+  attemptId String
+  result    MockResult @relation(fields: [userId, attemptId], references: [userId, attemptId], onDelete: Cascade)
+  question  Int
+  rating    String
+
+  @@id([userId, attemptId, question])
 }

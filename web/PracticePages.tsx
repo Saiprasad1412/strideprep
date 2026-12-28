@@ -501,6 +501,8 @@ export function Practice({ questions }: { questions: Question[] }) {
                       </a>
                     )}
                   </>
+                ) : id.startsWith("mock-") ? (
+                  "Mock interview"
                 ) : (
                   "Concept card"
                 )}
@@ -556,7 +558,7 @@ export function Practice({ questions }: { questions: Question[] }) {
                   )}
                 </details>
               ) : null}
-              {!review && (
+              {!review && !id.startsWith("mock-") && (
                 <details>
                   <summary>{cards ? "Edit card" : "Practice & notes"}</summary>
                   {cards ? (
