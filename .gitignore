@@ -1,0 +1,19 @@
+# Private/local inputs and tool data
+source-backup/
+.tmp/
+.editor/
+.codex/
+.npm-cache/
+.local/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite3
+*.db
