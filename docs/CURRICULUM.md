@@ -2,10 +2,11 @@
 
 Run from D:\StridePrep with Node 20.18.0. No dependencies or network required.
 
-    node curriculum/index.mjs
     node --test curriculum/index.test.mjs
+    node curriculum/private-audit.mjs
+    node curriculum/index.mjs
 
-The first command validates before writing catalog.json, schedule.json and movement.json alongside the module. The second checks the saved outputs without rewriting them. All three files use UTF-8 and LF. The tests pin the four original byte hashes, including line endings. Keep the backup private. The importer targets this snapshot's single-line JSON declarations and one physical CSV line per record, including quoted commas and doubled quotes. It never executes the legacy HTML.
+The first command validates the committed UTF-8 LF outputs, including the pinned v1 catalog digest and deterministic schedule and movement report. Only the last two commands require the private backup. The private audit checks four original byte hashes and exact agreement with the catalog. The importer validates before rewriting the three outputs. It reads single-line JSON declarations and one physical CSV line per record, including quoted commas and doubled quotes. It never executes the legacy HTML.
 
 ## Source reconciliation
 

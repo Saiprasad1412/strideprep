@@ -133,7 +133,8 @@ export function schedule(catalog){
 }
 
 export function validate(catalog,days){
- assert.deepEqual(catalog,importCatalog())
+ assert.equal(createHash('sha256').update(JSON.stringify(catalog)).digest('hex'),
+  '277b61657373288b9388452840cdeaa8f92940936a2261ac0d64076c6ab3298c')
  assert.equal(catalog.length,424)
  const byId=new Map(catalog.map(q=>[q.id,q]))
  const unique=values=>assert.equal(new Set(values).size,values.length)

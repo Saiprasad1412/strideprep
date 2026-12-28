@@ -1,0 +1,28 @@
+{
+  "name": "strideprep",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "node --test curriculum/index.test.mjs && vitest run api",
+    "seed": "tsx api/seed.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.27",
+    "concurrently": "9.2.1",
+    "prettier": "3.7.4",
+    "prisma": "6.19.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.6"
+  }
+}

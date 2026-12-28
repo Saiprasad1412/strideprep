@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Curriculum {
+  version   Int         @id
+  questions Question[]
+  days      ActiveDay[]
+}
+
+model Question {
+  version    Int
+  curriculum Curriculum     @relation(fields: [version], references: [version])
+  id         String
+  subject    String
+  sourceDay  Int
+  sourceRow  Int
+  sourceKey  Int
+  concept    String
+  title      String
+  difficulty String
+  url        String
+  extension  String
+  minutes    Int
+  requires   Prerequisite[] @relation("dependent")
+  unlocks    Prerequisite[] @relation("foundation")
+  slots      Slot[]
+
+  @@id([version, id])
+  @@unique([version, sourceRow])
+  @@unique([version, url])
+}
+
+model Prerequisite {
+  version    Int
+  questionId String
+  requiredId String
+  position   Int
+  question   Question @relation("dependent", fields: [version, questionId], references: [version, id])
+  required   Question @relation("foundation", fields: [version, requiredId], references: [version, id])
+
+  @@id([version, questionId, requiredId])
+  @@unique([version, questionId, position])
+  @@index([version, requiredId])
+}
+
+model ActiveDay {
+  version    Int
+  curriculum Curriculum @relation(fields: [version], references: [version])
+  day        Int
+  minutes    Int
+  slots      Slot[]
+
+  @@id([version, day])
+}
+
+model Slot {
+  version    Int
+  day        Int
+  position   Int
+  questionId String
+  activeDay  ActiveDay @relation(fields: [version, day], references: [version, day])
+  question   Question  @relation(fields: [version, questionId], references: [version, id])
+
+  @@id([version, day, position])
+  @@unique([version, questionId])
+}
