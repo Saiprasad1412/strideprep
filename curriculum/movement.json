@@ -1,0 +1,4399 @@
+[
+  {
+    "id": "dsa-lc-1281",
+    "sourcePosition": 1,
+    "position": 1,
+    "sourceDay": 1,
+    "day": 1,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-258",
+    "sourcePosition": 2,
+    "position": 2,
+    "sourceDay": 1,
+    "day": 1,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-9",
+    "sourcePosition": 3,
+    "position": 3,
+    "sourceDay": 1,
+    "day": 1,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-349",
+    "sourcePosition": 4,
+    "position": 4,
+    "sourceDay": 2,
+    "day": 2,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-217",
+    "sourcePosition": 5,
+    "position": 5,
+    "sourceDay": 2,
+    "day": 2,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1",
+    "sourcePosition": 6,
+    "position": 6,
+    "sourceDay": 2,
+    "day": 2,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-121",
+    "sourcePosition": 7,
+    "position": 7,
+    "sourceDay": 3,
+    "day": 3,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-53",
+    "sourcePosition": 8,
+    "position": 8,
+    "sourceDay": 3,
+    "day": 3,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-905",
+    "sourcePosition": 9,
+    "position": 9,
+    "sourceDay": 4,
+    "day": 3,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-283",
+    "sourcePosition": 10,
+    "position": 10,
+    "sourceDay": 4,
+    "day": 4,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-88",
+    "sourcePosition": 11,
+    "position": 11,
+    "sourceDay": 4,
+    "day": 4,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-27",
+    "sourcePosition": 12,
+    "position": 12,
+    "sourceDay": 5,
+    "day": 4,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-26",
+    "sourcePosition": 13,
+    "position": 13,
+    "sourceDay": 5,
+    "day": 5,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-2460",
+    "sourcePosition": 14,
+    "position": 14,
+    "sourceDay": 5,
+    "day": 5,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1365",
+    "sourcePosition": 15,
+    "position": 15,
+    "sourceDay": 6,
+    "day": 5,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-268",
+    "sourcePosition": 16,
+    "position": 16,
+    "sourceDay": 6,
+    "day": 6,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-169",
+    "sourcePosition": 17,
+    "position": 17,
+    "sourceDay": 6,
+    "day": 6,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-724",
+    "sourcePosition": 18,
+    "position": 18,
+    "sourceDay": 7,
+    "day": 6,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-238",
+    "sourcePosition": 19,
+    "position": 19,
+    "sourceDay": 7,
+    "day": 7,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1929",
+    "sourcePosition": 20,
+    "position": 20,
+    "sourceDay": 8,
+    "day": 7,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1480",
+    "sourcePosition": 21,
+    "position": 21,
+    "sourceDay": 8,
+    "day": 7,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1299",
+    "sourcePosition": 22,
+    "position": 22,
+    "sourceDay": 8,
+    "day": 8,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-389",
+    "sourcePosition": 23,
+    "position": 23,
+    "sourceDay": 9,
+    "day": 8,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-383",
+    "sourcePosition": 24,
+    "position": 24,
+    "sourceDay": 9,
+    "day": 8,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-242",
+    "sourcePosition": 25,
+    "position": 25,
+    "sourceDay": 9,
+    "day": 9,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-49",
+    "sourcePosition": 30,
+    "position": 26,
+    "sourceDay": 11,
+    "day": 9,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-344",
+      "dsa-lc-345",
+      "dsa-lc-125",
+      "dsa-lc-205"
+    ]
+  },
+  {
+    "id": "dsa-lc-344",
+    "sourcePosition": 26,
+    "position": 27,
+    "sourceDay": 10,
+    "day": 10,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-30",
+    "sourcePosition": 35,
+    "position": 28,
+    "sourceDay": 13,
+    "day": 10,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-345",
+      "dsa-lc-125",
+      "dsa-lc-205",
+      "dsa-lc-58",
+      "dsa-lc-14",
+      "dsa-lc-28",
+      "dsa-lc-387"
+    ]
+  },
+  {
+    "id": "dsa-lc-345",
+    "sourcePosition": 27,
+    "position": 29,
+    "sourceDay": 10,
+    "day": 11,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-167",
+    "sourcePosition": 40,
+    "position": 30,
+    "sourceDay": 16,
+    "day": 11,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-125",
+      "dsa-lc-205",
+      "dsa-lc-58",
+      "dsa-lc-14",
+      "dsa-lc-28",
+      "dsa-lc-387",
+      "dsa-lc-36",
+      "dsa-lc-128",
+      "dsa-lc-409",
+      "dsa-lc-451"
+    ]
+  },
+  {
+    "id": "dsa-lc-125",
+    "sourcePosition": 28,
+    "position": 31,
+    "sourceDay": 10,
+    "day": 12,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-205",
+    "sourcePosition": 29,
+    "position": 32,
+    "sourceDay": 11,
+    "day": 12,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-58",
+    "sourcePosition": 31,
+    "position": 33,
+    "sourceDay": 12,
+    "day": 13,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-42",
+    "sourcePosition": 41,
+    "position": 34,
+    "sourceDay": 16,
+    "day": 13,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-14",
+      "dsa-lc-28",
+      "dsa-lc-387",
+      "dsa-lc-36",
+      "dsa-lc-128",
+      "dsa-lc-409",
+      "dsa-lc-451"
+    ]
+  },
+  {
+    "id": "dsa-lc-14",
+    "sourcePosition": 32,
+    "position": 35,
+    "sourceDay": 12,
+    "day": 14,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-28",
+    "sourcePosition": 33,
+    "position": 36,
+    "sourceDay": 12,
+    "day": 14,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-3",
+    "sourcePosition": 45,
+    "position": 37,
+    "sourceDay": 18,
+    "day": 15,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-387",
+      "dsa-lc-36",
+      "dsa-lc-560",
+      "dsa-lc-128",
+      "dsa-lc-409",
+      "dsa-lc-451",
+      "dsa-lc-977",
+      "dsa-lc-15"
+    ]
+  },
+  {
+    "id": "dsa-lc-387",
+    "sourcePosition": 34,
+    "position": 38,
+    "sourceDay": 13,
+    "day": 15,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-36",
+    "sourcePosition": 36,
+    "position": 39,
+    "sourceDay": 14,
+    "day": 15,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-560",
+    "sourcePosition": 44,
+    "position": 40,
+    "sourceDay": 18,
+    "day": 16,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-128",
+      "dsa-lc-409",
+      "dsa-lc-451",
+      "dsa-lc-977",
+      "dsa-lc-15"
+    ]
+  },
+  {
+    "id": "dsa-lc-128",
+    "sourcePosition": 37,
+    "position": 41,
+    "sourceDay": 14,
+    "day": 16,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-76",
+    "sourcePosition": 49,
+    "position": 42,
+    "sourceDay": 20,
+    "day": 16,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-409",
+      "dsa-lc-209",
+      "dsa-lc-451",
+      "dsa-lc-977",
+      "dsa-lc-15",
+      "dsa-lc-904",
+      "dsa-lc-424"
+    ]
+  },
+  {
+    "id": "dsa-lc-409",
+    "sourcePosition": 38,
+    "position": 43,
+    "sourceDay": 15,
+    "day": 17,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-209",
+    "sourcePosition": 46,
+    "position": 44,
+    "sourceDay": 19,
+    "day": 17,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-451",
+      "dsa-lc-977",
+      "dsa-lc-15"
+    ]
+  },
+  {
+    "id": "dsa-lc-995",
+    "sourcePosition": 51,
+    "position": 45,
+    "sourceDay": 21,
+    "day": 17,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-451",
+      "dsa-lc-977",
+      "dsa-lc-15",
+      "dsa-lc-904",
+      "dsa-lc-424",
+      "dsa-lc-525"
+    ]
+  },
+  {
+    "id": "dsa-lc-451",
+    "sourcePosition": 39,
+    "position": 46,
+    "sourceDay": 15,
+    "day": 18,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-239",
+    "sourcePosition": 53,
+    "position": 47,
+    "sourceDay": 22,
+    "day": 18,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-977",
+      "dsa-lc-15",
+      "dsa-lc-904",
+      "dsa-lc-424",
+      "dsa-lc-525",
+      "dsa-lc-1456"
+    ]
+  },
+  {
+    "id": "dsa-lc-977",
+    "sourcePosition": 42,
+    "position": 48,
+    "sourceDay": 17,
+    "day": 19,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-15",
+    "sourcePosition": 43,
+    "position": 49,
+    "sourceDay": 17,
+    "day": 19,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-704",
+    "sourcePosition": 54,
+    "position": 50,
+    "sourceDay": 23,
+    "day": 19,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-904",
+      "dsa-lc-424",
+      "dsa-lc-525",
+      "dsa-lc-1456"
+    ]
+  },
+  {
+    "id": "dsa-lc-153",
+    "sourcePosition": 59,
+    "position": 51,
+    "sourceDay": 25,
+    "day": 20,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-904",
+      "dsa-lc-424",
+      "dsa-lc-525",
+      "dsa-lc-35",
+      "dsa-lc-1456",
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "dsa-lc-34"
+    ]
+  },
+  {
+    "id": "dsa-lc-904",
+    "sourcePosition": 47,
+    "position": 52,
+    "sourceDay": 19,
+    "day": 20,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-424",
+    "sourcePosition": 48,
+    "position": 53,
+    "sourceDay": 20,
+    "day": 21,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-154",
+    "sourcePosition": 60,
+    "position": 54,
+    "sourceDay": 25,
+    "day": 21,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-525",
+      "dsa-lc-35",
+      "dsa-lc-1456",
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "dsa-lc-34"
+    ]
+  },
+  {
+    "id": "dsa-lc-525",
+    "sourcePosition": 50,
+    "position": 55,
+    "sourceDay": 21,
+    "day": 22,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-35",
+    "sourcePosition": 55,
+    "position": 56,
+    "sourceDay": 23,
+    "day": 22,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1456"
+    ]
+  },
+  {
+    "id": "dsa-lc-875",
+    "sourcePosition": 63,
+    "position": 57,
+    "sourceDay": 27,
+    "day": 22,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1456",
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "dsa-lc-34",
+      "dsa-lc-278",
+      "dsa-lc-74"
+    ]
+  },
+  {
+    "id": "dsa-lc-1456",
+    "sourcePosition": 52,
+    "position": 58,
+    "sourceDay": 22,
+    "day": 23,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-852",
+    "sourcePosition": 65,
+    "position": 59,
+    "sourceDay": 28,
+    "day": 23,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-410",
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "dsa-lc-34",
+      "dsa-lc-278",
+      "dsa-lc-74"
+    ]
+  },
+  {
+    "id": "dsa-lc-410",
+    "sourcePosition": 64,
+    "position": 60,
+    "sourceDay": 27,
+    "day": 23,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "dsa-lc-34",
+      "dsa-lc-278",
+      "dsa-lc-74"
+    ]
+  },
+  {
+    "id": "dsa-lc-367",
+    "sourcePosition": 56,
+    "position": 61,
+    "sourceDay": 23,
+    "day": 24,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-69",
+    "sourcePosition": 57,
+    "position": 62,
+    "sourceDay": 24,
+    "day": 24,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1095",
+    "sourcePosition": 66,
+    "position": 63,
+    "sourceDay": 28,
+    "day": 24,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-34",
+      "dsa-lc-278",
+      "dsa-lc-74"
+    ]
+  },
+  {
+    "id": "dsa-lc-34",
+    "sourcePosition": 58,
+    "position": 64,
+    "sourceDay": 24,
+    "day": 25,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-278",
+    "sourcePosition": 61,
+    "position": 65,
+    "sourceDay": 26,
+    "day": 25,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-74",
+    "sourcePosition": 62,
+    "position": 66,
+    "sourceDay": 26,
+    "day": 25,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-206",
+    "sourcePosition": 69,
+    "position": 67,
+    "sourceDay": 30,
+    "day": 26,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-744",
+      "dsa-lc-2300"
+    ]
+  },
+  {
+    "id": "dsa-lc-143",
+    "sourcePosition": 71,
+    "position": 68,
+    "sourceDay": 31,
+    "day": 26,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-744",
+      "dsa-lc-2300",
+      "dsa-lc-21"
+    ]
+  },
+  {
+    "id": "dsa-lc-744",
+    "sourcePosition": 67,
+    "position": 69,
+    "sourceDay": 29,
+    "day": 27,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-2300",
+    "sourcePosition": 68,
+    "position": 70,
+    "sourceDay": 29,
+    "day": 27,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-21",
+    "sourcePosition": 70,
+    "position": 71,
+    "sourceDay": 30,
+    "day": 28,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-82",
+    "sourcePosition": 72,
+    "position": 72,
+    "sourceDay": 31,
+    "day": 28,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-25",
+    "sourcePosition": 78,
+    "position": 73,
+    "sourceDay": 34,
+    "day": 28,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-141",
+      "dsa-lc-142",
+      "dsa-lc-19",
+      "dsa-lc-61",
+      "dsa-lc-234"
+    ]
+  },
+  {
+    "id": "dsa-lc-141",
+    "sourcePosition": 73,
+    "position": 74,
+    "sourceDay": 32,
+    "day": 29,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-142",
+    "sourcePosition": 74,
+    "position": 75,
+    "sourceDay": 32,
+    "day": 29,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-20",
+    "sourcePosition": 83,
+    "position": 76,
+    "sourceDay": 37,
+    "day": 29,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-19",
+      "dsa-lc-61",
+      "dsa-lc-234",
+      "dsa-lc-24",
+      "dsa-lc-2",
+      "dsa-lc-1721",
+      "dsa-lc-92"
+    ]
+  },
+  {
+    "id": "dsa-lc-150",
+    "sourcePosition": 87,
+    "position": 77,
+    "sourceDay": 39,
+    "day": 30,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-19",
+      "dsa-lc-61",
+      "dsa-lc-234",
+      "dsa-lc-24",
+      "dsa-lc-2",
+      "dsa-lc-232",
+      "dsa-lc-155",
+      "dsa-lc-1721",
+      "dsa-lc-92",
+      "dsa-lc-946"
+    ]
+  },
+  {
+    "id": "dsa-lc-19",
+    "sourcePosition": 75,
+    "position": 78,
+    "sourceDay": 33,
+    "day": 30,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-61",
+    "sourcePosition": 76,
+    "position": 79,
+    "sourceDay": 33,
+    "day": 31,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-739",
+    "sourcePosition": 89,
+    "position": 80,
+    "sourceDay": 40,
+    "day": 31,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-234",
+      "dsa-lc-24",
+      "dsa-lc-2",
+      "dsa-lc-224",
+      "dsa-lc-232",
+      "dsa-lc-155",
+      "dsa-lc-1721",
+      "dsa-lc-92",
+      "dsa-lc-946"
+    ]
+  },
+  {
+    "id": "dsa-lc-234",
+    "sourcePosition": 77,
+    "position": 81,
+    "sourceDay": 34,
+    "day": 32,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-24",
+    "sourcePosition": 79,
+    "position": 82,
+    "sourceDay": 35,
+    "day": 32,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-2",
+    "sourcePosition": 80,
+    "position": 83,
+    "sourceDay": 35,
+    "day": 33,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-224",
+    "sourcePosition": 88,
+    "position": 84,
+    "sourceDay": 39,
+    "day": 33,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-232",
+      "dsa-lc-155",
+      "dsa-lc-1721",
+      "dsa-lc-92",
+      "dsa-lc-946"
+    ]
+  },
+  {
+    "id": "dsa-lc-232",
+    "sourcePosition": 85,
+    "position": 85,
+    "sourceDay": 38,
+    "day": 34,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-155",
+      "dsa-lc-1721",
+      "dsa-lc-92"
+    ]
+  },
+  {
+    "id": "dsa-lc-155",
+    "sourcePosition": 84,
+    "position": 86,
+    "sourceDay": 37,
+    "day": 34,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1721",
+      "dsa-lc-92"
+    ]
+  },
+  {
+    "id": "dsa-lc-1944",
+    "sourcePosition": 90,
+    "position": 87,
+    "sourceDay": 40,
+    "day": 34,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-1721",
+      "dsa-lc-92",
+      "dsa-lc-946"
+    ]
+  },
+  {
+    "id": "dsa-lc-1721",
+    "sourcePosition": 81,
+    "position": 88,
+    "sourceDay": 36,
+    "day": 35,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-92",
+    "sourcePosition": 82,
+    "position": 89,
+    "sourceDay": 36,
+    "day": 35,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-703",
+    "sourcePosition": 112,
+    "position": 90,
+    "sourceDay": 51,
+    "day": 36,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-895",
+      "dsa-lc-946",
+      "dsa-lc-104",
+      "dsa-lc-480",
+      "dsa-lc-102",
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-687",
+      "dsa-lc-901",
+      "dsa-lc-1047",
+      "dsa-lc-297",
+      "dsa-lc-226",
+      "dsa-lc-98",
+      "dsa-lc-968",
+      "dsa-lc-199",
+      "dsa-lc-1373",
+      "dsa-lc-951",
+      "dsa-lc-235",
+      "dsa-lc-437",
+      "dsa-lc-1028",
+      "dsa-lc-129",
+      "dsa-lc-1046"
+    ]
+  },
+  {
+    "id": "dsa-lc-215",
+    "sourcePosition": 113,
+    "position": 91,
+    "sourceDay": 52,
+    "day": 36,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-895",
+      "dsa-lc-946",
+      "dsa-lc-104",
+      "dsa-lc-480",
+      "dsa-lc-102",
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-687",
+      "dsa-lc-901",
+      "dsa-lc-1047",
+      "dsa-lc-297",
+      "dsa-lc-226",
+      "dsa-lc-98",
+      "dsa-lc-968",
+      "dsa-lc-199",
+      "dsa-lc-1373",
+      "dsa-lc-951",
+      "dsa-lc-235",
+      "dsa-lc-437",
+      "dsa-lc-1028",
+      "dsa-lc-129",
+      "dsa-lc-1046"
+    ]
+  },
+  {
+    "id": "dsa-lc-895",
+    "sourcePosition": 94,
+    "position": 92,
+    "sourceDay": 42,
+    "day": 36,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-946",
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-901"
+    ]
+  },
+  {
+    "id": "dsa-lc-946",
+    "sourcePosition": 86,
+    "position": 93,
+    "sourceDay": 38,
+    "day": 37,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-104",
+    "sourcePosition": 97,
+    "position": 94,
+    "sourceDay": 44,
+    "day": 37,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-480",
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-901",
+      "dsa-lc-1047"
+    ]
+  },
+  {
+    "id": "dsa-lc-480",
+    "sourcePosition": 96,
+    "position": 95,
+    "sourceDay": 43,
+    "day": 37,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-901",
+      "dsa-lc-1047"
+    ]
+  },
+  {
+    "id": "dsa-lc-102",
+    "sourcePosition": 101,
+    "position": 96,
+    "sourceDay": 46,
+    "day": 38,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1209",
+      "dsa-lc-71",
+      "dsa-lc-901",
+      "dsa-lc-1047",
+      "dsa-lc-226",
+      "dsa-lc-199",
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-1209",
+    "sourcePosition": 91,
+    "position": 97,
+    "sourceDay": 41,
+    "day": 38,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-71",
+    "sourcePosition": 92,
+    "position": 98,
+    "sourceDay": 41,
+    "day": 39,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-687",
+    "sourcePosition": 103,
+    "position": 99,
+    "sourceDay": 47,
+    "day": 39,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-901",
+      "dsa-lc-1047",
+      "dsa-lc-297",
+      "dsa-lc-226",
+      "dsa-lc-199",
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-901",
+    "sourcePosition": 93,
+    "position": 100,
+    "sourceDay": 42,
+    "day": 40,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1047",
+    "sourcePosition": 95,
+    "position": 101,
+    "sourceDay": 43,
+    "day": 40,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-297",
+    "sourcePosition": 102,
+    "position": 102,
+    "sourceDay": 46,
+    "day": 40,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-226",
+      "dsa-lc-199",
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-226",
+    "sourcePosition": 99,
+    "position": 103,
+    "sourceDay": 45,
+    "day": 41,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-199"
+    ]
+  },
+  {
+    "id": "dsa-lc-98",
+    "sourcePosition": 105,
+    "position": 104,
+    "sourceDay": 48,
+    "day": 41,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-968",
+      "dsa-lc-199",
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-968",
+    "sourcePosition": 104,
+    "position": 105,
+    "sourceDay": 47,
+    "day": 41,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-199",
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-199",
+    "sourcePosition": 98,
+    "position": 106,
+    "sourceDay": 44,
+    "day": 42,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1373",
+    "sourcePosition": 106,
+    "position": 107,
+    "sourceDay": 48,
+    "day": 42,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-951"
+    ]
+  },
+  {
+    "id": "dsa-lc-951",
+    "sourcePosition": 100,
+    "position": 108,
+    "sourceDay": 45,
+    "day": 43,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-235",
+    "sourcePosition": 107,
+    "position": 109,
+    "sourceDay": 49,
+    "day": 43,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-437",
+    "sourcePosition": 108,
+    "position": 110,
+    "sourceDay": 49,
+    "day": 44,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1028",
+    "sourcePosition": 110,
+    "position": 111,
+    "sourceDay": 50,
+    "day": 44,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-129"
+    ]
+  },
+  {
+    "id": "dsa-lc-129",
+    "sourcePosition": 109,
+    "position": 112,
+    "sourceDay": 50,
+    "day": 45,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1046",
+    "sourcePosition": 111,
+    "position": 113,
+    "sourceDay": 51,
+    "day": 45,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-56",
+    "sourcePosition": 117,
+    "position": 114,
+    "sourceDay": 54,
+    "day": 46,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-347",
+      "dsa-lc-973",
+      "dsa-lc-621"
+    ]
+  },
+  {
+    "id": "dsa-lc-347",
+    "sourcePosition": 114,
+    "position": 115,
+    "sourceDay": 52,
+    "day": 46,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-973",
+    "sourcePosition": 115,
+    "position": 116,
+    "sourceDay": 53,
+    "day": 47,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-621",
+    "sourcePosition": 116,
+    "position": 117,
+    "sourceDay": 53,
+    "day": 47,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-57",
+    "sourcePosition": 118,
+    "position": 118,
+    "sourceDay": 54,
+    "day": 48,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1326",
+    "sourcePosition": 120,
+    "position": 119,
+    "sourceDay": 55,
+    "day": 48,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-435"
+    ]
+  },
+  {
+    "id": "dsa-lc-435",
+    "sourcePosition": 119,
+    "position": 120,
+    "sourceDay": 55,
+    "day": 49,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-733",
+    "sourcePosition": 125,
+    "position": 121,
+    "sourceDay": 58,
+    "day": 49,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-55",
+      "dsa-lc-45",
+      "dsa-lc-658",
+      "dsa-lc-692"
+    ]
+  },
+  {
+    "id": "dsa-lc-695",
+    "sourcePosition": 128,
+    "position": 122,
+    "sourceDay": 59,
+    "day": 50,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-55",
+      "dsa-lc-45",
+      "dsa-lc-658",
+      "dsa-lc-692",
+      "dsa-lc-1971",
+      "dsa-lc-200"
+    ]
+  },
+  {
+    "id": "dsa-lc-55",
+    "sourcePosition": 121,
+    "position": 123,
+    "sourceDay": 56,
+    "day": 50,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-45",
+    "sourcePosition": 122,
+    "position": 124,
+    "sourceDay": 56,
+    "day": 51,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-658",
+    "sourcePosition": 123,
+    "position": 125,
+    "sourceDay": 57,
+    "day": 51,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-692",
+    "sourcePosition": 124,
+    "position": 126,
+    "sourceDay": 57,
+    "day": 52,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-827",
+    "sourcePosition": 129,
+    "position": 127,
+    "sourceDay": 59,
+    "day": 52,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-1971",
+      "dsa-lc-200"
+    ]
+  },
+  {
+    "id": "dsa-lc-1971",
+    "sourcePosition": 126,
+    "position": 128,
+    "sourceDay": 58,
+    "day": 53,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-207",
+    "sourcePosition": 132,
+    "position": 129,
+    "sourceDay": 61,
+    "day": 53,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-200",
+      "dsa-lc-994",
+      "dsa-lc-133"
+    ]
+  },
+  {
+    "id": "dsa-lc-200",
+    "sourcePosition": 127,
+    "position": 130,
+    "sourceDay": 58,
+    "day": 53,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-994",
+    "sourcePosition": 130,
+    "position": 131,
+    "sourceDay": 60,
+    "day": 54,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-2050",
+    "sourcePosition": 133,
+    "position": 132,
+    "sourceDay": 61,
+    "day": 54,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-133"
+    ]
+  },
+  {
+    "id": "dsa-lc-133",
+    "sourcePosition": 131,
+    "position": 133,
+    "sourceDay": 60,
+    "day": 55,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-547",
+    "sourcePosition": 134,
+    "position": 134,
+    "sourceDay": 62,
+    "day": 55,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-684",
+    "sourcePosition": 135,
+    "position": 135,
+    "sourceDay": 62,
+    "day": 56,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-778",
+    "sourcePosition": 137,
+    "position": 136,
+    "sourceDay": 63,
+    "day": 56,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-130"
+    ]
+  },
+  {
+    "id": "dsa-lc-78",
+    "sourcePosition": 140,
+    "position": 137,
+    "sourceDay": 65,
+    "day": 57,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-130",
+      "dsa-lc-841",
+      "dsa-lc-1020"
+    ]
+  },
+  {
+    "id": "dsa-lc-130",
+    "sourcePosition": 136,
+    "position": 138,
+    "sourceDay": 63,
+    "day": 57,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-841",
+    "sourcePosition": 138,
+    "position": 139,
+    "sourceDay": 64,
+    "day": 58,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-39",
+    "sourcePosition": 142,
+    "position": 140,
+    "sourceDay": 66,
+    "day": 58,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1020",
+      "dsa-lc-90"
+    ]
+  },
+  {
+    "id": "dsa-lc-1020",
+    "sourcePosition": 139,
+    "position": 141,
+    "sourceDay": 64,
+    "day": 59,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-60",
+    "sourcePosition": 143,
+    "position": 142,
+    "sourceDay": 66,
+    "day": 59,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-90"
+    ]
+  },
+  {
+    "id": "dsa-lc-90",
+    "sourcePosition": 141,
+    "position": 143,
+    "sourceDay": 65,
+    "day": 60,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-79",
+    "sourcePosition": 148,
+    "position": 144,
+    "sourceDay": 69,
+    "day": 60,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-51",
+      "dsa-lc-40",
+      "dsa-lc-17",
+      "dsa-lc-22"
+    ]
+  },
+  {
+    "id": "dsa-lc-51",
+    "sourcePosition": 145,
+    "position": 145,
+    "sourceDay": 67,
+    "day": 60,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-40"
+    ]
+  },
+  {
+    "id": "dsa-lc-40",
+    "sourcePosition": 144,
+    "position": 146,
+    "sourceDay": 67,
+    "day": 61,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-17",
+    "sourcePosition": 146,
+    "position": 147,
+    "sourceDay": 68,
+    "day": 61,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-22",
+    "sourcePosition": 147,
+    "position": 148,
+    "sourceDay": 68,
+    "day": 62,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-37",
+    "sourcePosition": 149,
+    "position": 149,
+    "sourceDay": 69,
+    "day": 62,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-216",
+    "sourcePosition": 152,
+    "position": 150,
+    "sourceDay": 71,
+    "day": 63,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-70",
+      "dsa-lc-50"
+    ]
+  },
+  {
+    "id": "dsa-lc-70",
+    "sourcePosition": 150,
+    "position": 151,
+    "sourceDay": 70,
+    "day": 63,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-50",
+    "sourcePosition": 151,
+    "position": 152,
+    "sourceDay": 70,
+    "day": 63,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-198",
+    "sourcePosition": 154,
+    "position": 153,
+    "sourceDay": 72,
+    "day": 64,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-282"
+    ]
+  },
+  {
+    "id": "dsa-lc-282",
+    "sourcePosition": 153,
+    "position": 154,
+    "sourceDay": 71,
+    "day": 64,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-213",
+    "sourcePosition": 155,
+    "position": 155,
+    "sourceDay": 72,
+    "day": 65,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-518",
+    "sourcePosition": 156,
+    "position": 156,
+    "sourceDay": 73,
+    "day": 65,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-322",
+    "sourcePosition": 158,
+    "position": 157,
+    "sourceDay": 74,
+    "day": 66,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-123"
+    ]
+  },
+  {
+    "id": "dsa-lc-123",
+    "sourcePosition": 157,
+    "position": 158,
+    "sourceDay": 73,
+    "day": 66,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-62",
+    "sourcePosition": 160,
+    "position": 159,
+    "sourceDay": 75,
+    "day": 67,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-1235"
+    ]
+  },
+  {
+    "id": "dsa-lc-1235",
+    "sourcePosition": 159,
+    "position": 160,
+    "sourceDay": 74,
+    "day": 67,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-64",
+    "sourcePosition": 161,
+    "position": 161,
+    "sourceDay": 75,
+    "day": 68,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-300",
+    "sourcePosition": 162,
+    "position": 162,
+    "sourceDay": 76,
+    "day": 68,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-139",
+    "sourcePosition": 164,
+    "position": 163,
+    "sourceDay": 77,
+    "day": 69,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-115"
+    ]
+  },
+  {
+    "id": "dsa-lc-115",
+    "sourcePosition": 163,
+    "position": 164,
+    "sourceDay": 76,
+    "day": 69,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-416",
+    "sourcePosition": 165,
+    "position": 165,
+    "sourceDay": 77,
+    "day": 70,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-91",
+    "sourcePosition": 166,
+    "position": 166,
+    "sourceDay": 78,
+    "day": 70,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-136",
+    "sourcePosition": 168,
+    "position": 167,
+    "sourceDay": 79,
+    "day": 70,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-552"
+    ]
+  },
+  {
+    "id": "dsa-lc-191",
+    "sourcePosition": 169,
+    "position": 168,
+    "sourceDay": 79,
+    "day": 71,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-552"
+    ]
+  },
+  {
+    "id": "dsa-lc-137",
+    "sourcePosition": 170,
+    "position": 169,
+    "sourceDay": 79,
+    "day": 71,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-552"
+    ]
+  },
+  {
+    "id": "dsa-lc-552",
+    "sourcePosition": 167,
+    "position": 170,
+    "sourceDay": 78,
+    "day": 71,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-338",
+    "sourcePosition": 171,
+    "position": 171,
+    "sourceDay": 80,
+    "day": 72,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-201",
+    "sourcePosition": 175,
+    "position": 172,
+    "sourceDay": 82,
+    "day": 72,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-190",
+      "dsa-lc-208",
+      "dsa-lc-211"
+    ]
+  },
+  {
+    "id": "dsa-lc-190",
+    "sourcePosition": 172,
+    "position": 173,
+    "sourceDay": 80,
+    "day": 72,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-208",
+    "sourcePosition": 173,
+    "position": 174,
+    "sourceDay": 81,
+    "day": 73,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-189",
+    "sourcePosition": 177,
+    "position": 175,
+    "sourceDay": 83,
+    "day": 73,
+    "reason": "Foundation",
+    "overtook": [
+      "dsa-lc-1611",
+      "dsa-lc-211"
+    ]
+  },
+  {
+    "id": "dsa-lc-1611",
+    "sourcePosition": 176,
+    "position": 176,
+    "sourceDay": 82,
+    "day": 73,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-211"
+    ]
+  },
+  {
+    "id": "dsa-lc-211",
+    "sourcePosition": 174,
+    "position": 177,
+    "sourceDay": 81,
+    "day": 74,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-41",
+    "sourcePosition": 178,
+    "position": 178,
+    "sourceDay": 83,
+    "day": 74,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-48",
+    "sourcePosition": 179,
+    "position": 179,
+    "sourceDay": 84,
+    "day": 75,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-212",
+    "sourcePosition": 180,
+    "position": 180,
+    "sourceDay": 84,
+    "day": 75,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-231",
+    "sourcePosition": 181,
+    "position": 181,
+    "sourceDay": 85,
+    "day": 76,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-477",
+    "sourcePosition": 182,
+    "position": 182,
+    "sourceDay": 85,
+    "day": 76,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-763",
+    "sourcePosition": 183,
+    "position": 183,
+    "sourceDay": 86,
+    "day": 76,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-394",
+    "sourcePosition": 185,
+    "position": 184,
+    "sourceDay": 87,
+    "day": 77,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-135"
+    ]
+  },
+  {
+    "id": "dsa-lc-135",
+    "sourcePosition": 184,
+    "position": 185,
+    "sourceDay": 86,
+    "day": 77,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-227",
+    "sourcePosition": 186,
+    "position": 186,
+    "sourceDay": 87,
+    "day": 78,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-236",
+    "sourcePosition": 187,
+    "position": 187,
+    "sourceDay": 88,
+    "day": 78,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-287",
+    "sourcePosition": 189,
+    "position": 188,
+    "sourceDay": 89,
+    "day": 79,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-987"
+    ]
+  },
+  {
+    "id": "dsa-lc-987",
+    "sourcePosition": 188,
+    "position": 189,
+    "sourceDay": 88,
+    "day": 79,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-583",
+    "sourcePosition": 191,
+    "position": 190,
+    "sourceDay": 90,
+    "day": 80,
+    "reason": "Regular sequence",
+    "overtook": [
+      "dsa-lc-220"
+    ]
+  },
+  {
+    "id": "dsa-lc-220",
+    "sourcePosition": 190,
+    "position": 191,
+    "sourceDay": 89,
+    "day": 80,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-72",
+    "sourcePosition": 192,
+    "position": 192,
+    "sourceDay": 90,
+    "day": 81,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-73",
+    "sourcePosition": 193,
+    "position": 193,
+    "sourceDay": 91,
+    "day": 81,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-289",
+    "sourcePosition": 194,
+    "position": 194,
+    "sourceDay": 91,
+    "day": 82,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-309",
+    "sourcePosition": 195,
+    "position": 195,
+    "sourceDay": 92,
+    "day": 82,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-714",
+    "sourcePosition": 196,
+    "position": 196,
+    "sourceDay": 92,
+    "day": 83,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-743",
+    "sourcePosition": 197,
+    "position": 197,
+    "sourceDay": 93,
+    "day": 83,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-787",
+    "sourcePosition": 198,
+    "position": 198,
+    "sourceDay": 93,
+    "day": 84,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1697",
+    "sourcePosition": 200,
+    "position": 199,
+    "sourceDay": 94,
+    "day": 84,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-721"
+    ]
+  },
+  {
+    "id": "dsa-lc-721",
+    "sourcePosition": 199,
+    "position": 200,
+    "sourceDay": 94,
+    "day": 85,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-295",
+    "sourcePosition": 202,
+    "position": 201,
+    "sourceDay": 95,
+    "day": 85,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-146"
+    ]
+  },
+  {
+    "id": "dsa-lc-146",
+    "sourcePosition": 201,
+    "position": 202,
+    "sourceDay": 95,
+    "day": 86,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-1004",
+    "sourcePosition": 203,
+    "position": 203,
+    "sourceDay": 96,
+    "day": 86,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-567",
+    "sourcePosition": 204,
+    "position": 204,
+    "sourceDay": 96,
+    "day": 87,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-84",
+    "sourcePosition": 206,
+    "position": 205,
+    "sourceDay": 97,
+    "day": 87,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-682"
+    ]
+  },
+  {
+    "id": "dsa-lc-682",
+    "sourcePosition": 205,
+    "position": 206,
+    "sourceDay": 97,
+    "day": 88,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-124",
+    "sourcePosition": 208,
+    "position": 207,
+    "sourceDay": 98,
+    "day": 88,
+    "reason": "Hard sequence",
+    "overtook": [
+      "dsa-lc-100"
+    ]
+  },
+  {
+    "id": "dsa-lc-100",
+    "sourcePosition": 207,
+    "position": 208,
+    "sourceDay": 98,
+    "day": 89,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-46",
+    "sourcePosition": 209,
+    "position": 209,
+    "sourceDay": 99,
+    "day": 89,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-131",
+    "sourcePosition": 210,
+    "position": 210,
+    "sourceDay": 99,
+    "day": 89,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-11",
+    "sourcePosition": 211,
+    "position": 211,
+    "sourceDay": 100,
+    "day": 90,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "dsa-lc-23",
+    "sourcePosition": 212,
+    "position": 212,
+    "sourceDay": 100,
+    "day": 90,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-512555b00b1bfd685a5516f7",
+    "sourcePosition": 1,
+    "position": 1,
+    "sourceDay": 1,
+    "day": 1,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-8afa859f1f68784248ff677c",
+    "sourcePosition": 2,
+    "position": 2,
+    "sourceDay": 1,
+    "day": 1,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-bcdd46fe0a7aed1669975f5d",
+    "sourcePosition": 3,
+    "position": 3,
+    "sourceDay": 2,
+    "day": 2,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-22885f21ac31137d4bb950ca",
+    "sourcePosition": 4,
+    "position": 4,
+    "sourceDay": 2,
+    "day": 2,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-b6fd00626d06e2b9030e77bd",
+    "sourcePosition": 5,
+    "position": 5,
+    "sourceDay": 2,
+    "day": 3,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1302af3fd702c1c1668ea4c6",
+    "sourcePosition": 6,
+    "position": 6,
+    "sourceDay": 3,
+    "day": 3,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3476e606c35021b18b0de5c7",
+    "sourcePosition": 7,
+    "position": 7,
+    "sourceDay": 3,
+    "day": 4,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-d58a3c28fb7b47355db4caa4",
+    "sourcePosition": 8,
+    "position": 8,
+    "sourceDay": 4,
+    "day": 4,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-15c4747a0cad2c556ae55bd7",
+    "sourcePosition": 9,
+    "position": 9,
+    "sourceDay": 4,
+    "day": 5,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1c45f5d808f8a116d9422606",
+    "sourcePosition": 10,
+    "position": 10,
+    "sourceDay": 4,
+    "day": 5,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-f38dddccfd4e8678a7263c73",
+    "sourcePosition": 11,
+    "position": 11,
+    "sourceDay": 5,
+    "day": 6,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-bb1af599963d40b7c0b95c64",
+    "sourcePosition": 12,
+    "position": 12,
+    "sourceDay": 5,
+    "day": 6,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-aaf6b220528d0053205e8a76",
+    "sourcePosition": 13,
+    "position": 13,
+    "sourceDay": 6,
+    "day": 7,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-24eddf6f12a358e28b1c4991",
+    "sourcePosition": 14,
+    "position": 14,
+    "sourceDay": 6,
+    "day": 7,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0134025a2ef44ff8c0b7c476",
+    "sourcePosition": 15,
+    "position": 15,
+    "sourceDay": 6,
+    "day": 8,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-59a64432587ba03dfed4e29d",
+    "sourcePosition": 16,
+    "position": 16,
+    "sourceDay": 7,
+    "day": 8,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3a9d85e8a6cb449fce33efbe",
+    "sourcePosition": 17,
+    "position": 17,
+    "sourceDay": 7,
+    "day": 9,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-e375d32e6333bc798f73d744",
+    "sourcePosition": 18,
+    "position": 18,
+    "sourceDay": 8,
+    "day": 9,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1196cd7e9c832307dfde7b03",
+    "sourcePosition": 19,
+    "position": 19,
+    "sourceDay": 8,
+    "day": 9,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-4aee93541661aa7be96e3691",
+    "sourcePosition": 20,
+    "position": 20,
+    "sourceDay": 8,
+    "day": 10,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-d87783bcf3894183bc379b36",
+    "sourcePosition": 21,
+    "position": 21,
+    "sourceDay": 9,
+    "day": 10,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-919fb431d4aa88202f671005",
+    "sourcePosition": 22,
+    "position": 22,
+    "sourceDay": 9,
+    "day": 10,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-5416c580566114118edd9777",
+    "sourcePosition": 23,
+    "position": 23,
+    "sourceDay": 10,
+    "day": 11,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-e42d0afcd227aa7a2251a660",
+    "sourcePosition": 24,
+    "position": 24,
+    "sourceDay": 10,
+    "day": 11,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-a0516e37212e7d83b070e2ae",
+    "sourcePosition": 25,
+    "position": 25,
+    "sourceDay": 10,
+    "day": 11,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-0365e3cb333df24ea615c0d3",
+    "sourcePosition": 26,
+    "position": 26,
+    "sourceDay": 11,
+    "day": 12,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-985c4fe07d7b659805c3849a",
+    "sourcePosition": 27,
+    "position": 27,
+    "sourceDay": 11,
+    "day": 12,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-d80fa3d20b9f46e8aea9e363",
+    "sourcePosition": 34,
+    "position": 28,
+    "sourceDay": 14,
+    "day": 12,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-606c749e15d12f006c97c167",
+      "sql-4adae214afed9948d0cd1f4d",
+      "sql-aed677ffb4465b0bd7481464",
+      "sql-8d98e4f275158caba41233f8",
+      "sql-43a8b2ad2d2c917688e397ae",
+      "sql-9d24b255c7a2c3ae719e762b"
+    ]
+  },
+  {
+    "id": "sql-606c749e15d12f006c97c167",
+    "sourcePosition": 28,
+    "position": 29,
+    "sourceDay": 12,
+    "day": 13,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-4adae214afed9948d0cd1f4d",
+    "sourcePosition": 29,
+    "position": 30,
+    "sourceDay": 12,
+    "day": 13,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-aed677ffb4465b0bd7481464",
+    "sourcePosition": 30,
+    "position": 31,
+    "sourceDay": 12,
+    "day": 13,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-8d98e4f275158caba41233f8",
+    "sourcePosition": 31,
+    "position": 32,
+    "sourceDay": 13,
+    "day": 14,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-16e1d4a8e15b13c3d50f420a",
+    "sourcePosition": 39,
+    "position": 33,
+    "sourceDay": 16,
+    "day": 14,
+    "reason": "Foundation",
+    "overtook": [
+      "sql-43a8b2ad2d2c917688e397ae",
+      "sql-9d24b255c7a2c3ae719e762b",
+      "sql-d28fd37e0da7b049c310e4ce",
+      "sql-feb73893fe887a06d88349b4",
+      "sql-d80b8347a68cbb0be0f0f8bb",
+      "sql-03a4e212780322f8297acdf9"
+    ]
+  },
+  {
+    "id": "sql-8e7c81cde95f02483add6080",
+    "sourcePosition": 41,
+    "position": 34,
+    "sourceDay": 17,
+    "day": 14,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-43a8b2ad2d2c917688e397ae",
+      "sql-9d24b255c7a2c3ae719e762b",
+      "sql-d28fd37e0da7b049c310e4ce",
+      "sql-feb73893fe887a06d88349b4",
+      "sql-d80b8347a68cbb0be0f0f8bb",
+      "sql-03a4e212780322f8297acdf9",
+      "sql-e5468b2ce9517d88eb2b2ffd"
+    ]
+  },
+  {
+    "id": "sql-43a8b2ad2d2c917688e397ae",
+    "sourcePosition": 32,
+    "position": 35,
+    "sourceDay": 13,
+    "day": 15,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-fd39f4be3fb7bf33fd4096de",
+    "sourcePosition": 45,
+    "position": 36,
+    "sourceDay": 19,
+    "day": 15,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-9d24b255c7a2c3ae719e762b",
+      "sql-d28fd37e0da7b049c310e4ce",
+      "sql-feb73893fe887a06d88349b4",
+      "sql-d80b8347a68cbb0be0f0f8bb",
+      "sql-03a4e212780322f8297acdf9",
+      "sql-e5468b2ce9517d88eb2b2ffd",
+      "sql-0844279b6cbf51186817c796",
+      "sql-ee7d813b005dbafef355dc65",
+      "sql-0d158b6256853c07f1fb3499"
+    ]
+  },
+  {
+    "id": "sql-9d24b255c7a2c3ae719e762b",
+    "sourcePosition": 33,
+    "position": 37,
+    "sourceDay": 14,
+    "day": 16,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-d28fd37e0da7b049c310e4ce",
+    "sourcePosition": 35,
+    "position": 38,
+    "sourceDay": 15,
+    "day": 16,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-feb73893fe887a06d88349b4",
+    "sourcePosition": 36,
+    "position": 39,
+    "sourceDay": 15,
+    "day": 17,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-d80b8347a68cbb0be0f0f8bb",
+    "sourcePosition": 37,
+    "position": 40,
+    "sourceDay": 16,
+    "day": 17,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-03a4e212780322f8297acdf9",
+    "sourcePosition": 38,
+    "position": 41,
+    "sourceDay": 16,
+    "day": 18,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-e5468b2ce9517d88eb2b2ffd",
+    "sourcePosition": 40,
+    "position": 42,
+    "sourceDay": 17,
+    "day": 18,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-2f381887e3bafef59e6cf7b6",
+    "sourcePosition": 49,
+    "position": 43,
+    "sourceDay": 21,
+    "day": 18,
+    "reason": "Foundation",
+    "overtook": [
+      "sql-0844279b6cbf51186817c796",
+      "sql-ee7d813b005dbafef355dc65",
+      "sql-0d158b6256853c07f1fb3499",
+      "sql-a631d95d5d4a4173433a3248",
+      "sql-71a834c97e45189595d928dd",
+      "sql-477f0ddbe3a3e9af4082691b"
+    ]
+  },
+  {
+    "id": "sql-0844279b6cbf51186817c796",
+    "sourcePosition": 42,
+    "position": 44,
+    "sourceDay": 18,
+    "day": 19,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c0de0af3c4156ca04f49a259",
+    "sourcePosition": 52,
+    "position": 45,
+    "sourceDay": 23,
+    "day": 19,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-ee7d813b005dbafef355dc65",
+      "sql-0d158b6256853c07f1fb3499",
+      "sql-a631d95d5d4a4173433a3248",
+      "sql-71a834c97e45189595d928dd",
+      "sql-477f0ddbe3a3e9af4082691b",
+      "sql-ec2df7c6b850f40a85d36852",
+      "sql-b8af33ddf1f40e5873eb652b"
+    ]
+  },
+  {
+    "id": "sql-ee7d813b005dbafef355dc65",
+    "sourcePosition": 43,
+    "position": 46,
+    "sourceDay": 18,
+    "day": 20,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0d158b6256853c07f1fb3499",
+    "sourcePosition": 44,
+    "position": 47,
+    "sourceDay": 19,
+    "day": 20,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-a234f62d5b075317014e8a8f",
+    "sourcePosition": 55,
+    "position": 48,
+    "sourceDay": 24,
+    "day": 20,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-a631d95d5d4a4173433a3248",
+      "sql-71a834c97e45189595d928dd",
+      "sql-477f0ddbe3a3e9af4082691b",
+      "sql-ec2df7c6b850f40a85d36852",
+      "sql-b8af33ddf1f40e5873eb652b",
+      "sql-1bc8bb99bccac0adf5fa1027",
+      "sql-f24e3491adbd25eb72f41fb4"
+    ]
+  },
+  {
+    "id": "sql-a631d95d5d4a4173433a3248",
+    "sourcePosition": 46,
+    "position": 49,
+    "sourceDay": 20,
+    "day": 21,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-71a834c97e45189595d928dd",
+    "sourcePosition": 47,
+    "position": 50,
+    "sourceDay": 20,
+    "day": 21,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-477f0ddbe3a3e9af4082691b",
+    "sourcePosition": 48,
+    "position": 51,
+    "sourceDay": 21,
+    "day": 21,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-ec2df7c6b850f40a85d36852",
+    "sourcePosition": 50,
+    "position": 52,
+    "sourceDay": 22,
+    "day": 22,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-833a51b5bd899f82a16643b8",
+    "sourcePosition": 59,
+    "position": 53,
+    "sourceDay": 26,
+    "day": 22,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-b8af33ddf1f40e5873eb652b",
+      "sql-1bc8bb99bccac0adf5fa1027",
+      "sql-f24e3491adbd25eb72f41fb4",
+      "sql-f81006af75310eae0b70a1ca",
+      "sql-3888d428f497dbe4e6524b45",
+      "sql-9f3f6b0dc7bba4cf332a870d"
+    ]
+  },
+  {
+    "id": "sql-b8af33ddf1f40e5873eb652b",
+    "sourcePosition": 51,
+    "position": 54,
+    "sourceDay": 22,
+    "day": 23,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1bc8bb99bccac0adf5fa1027",
+    "sourcePosition": 53,
+    "position": 55,
+    "sourceDay": 23,
+    "day": 23,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-f24e3491adbd25eb72f41fb4",
+    "sourcePosition": 54,
+    "position": 56,
+    "sourceDay": 24,
+    "day": 24,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-f81006af75310eae0b70a1ca",
+    "sourcePosition": 56,
+    "position": 57,
+    "sourceDay": 25,
+    "day": 24,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3888d428f497dbe4e6524b45",
+    "sourcePosition": 57,
+    "position": 58,
+    "sourceDay": 25,
+    "day": 25,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-22150ea894f806291df65bb9",
+    "sourcePosition": 66,
+    "position": 59,
+    "sourceDay": 29,
+    "day": 25,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-9f3f6b0dc7bba4cf332a870d",
+      "sql-ce0a7a6a7e8f64abd3a24cd6",
+      "sql-d1e5d81b5aa87196e014e176",
+      "sql-5c6e000a450a5549eaf6ed6e",
+      "sql-468371fe68765e40b5a7f4e5",
+      "sql-37d66beffa442c584eebc13c",
+      "sql-1aa173550cf80c800b8ce8df"
+    ]
+  },
+  {
+    "id": "sql-9f3f6b0dc7bba4cf332a870d",
+    "sourcePosition": 58,
+    "position": 60,
+    "sourceDay": 26,
+    "day": 26,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-ce0a7a6a7e8f64abd3a24cd6",
+    "sourcePosition": 60,
+    "position": 61,
+    "sourceDay": 27,
+    "day": 26,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-85320632abf6ce846d4d0be9",
+    "sourcePosition": 70,
+    "position": 62,
+    "sourceDay": 31,
+    "day": 26,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-d1e5d81b5aa87196e014e176",
+      "sql-5c6e000a450a5549eaf6ed6e",
+      "sql-468371fe68765e40b5a7f4e5",
+      "sql-37d66beffa442c584eebc13c",
+      "sql-1aa173550cf80c800b8ce8df",
+      "sql-d0b5f9658fd710f19bda3018",
+      "sql-89dab46bbd24df990eb9c37f",
+      "sql-87f9379262895111aa9d2faf"
+    ]
+  },
+  {
+    "id": "sql-d1e5d81b5aa87196e014e176",
+    "sourcePosition": 61,
+    "position": 63,
+    "sourceDay": 27,
+    "day": 27,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-5c6e000a450a5549eaf6ed6e",
+    "sourcePosition": 62,
+    "position": 64,
+    "sourceDay": 27,
+    "day": 27,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-764c57a5ed18a0f568604381",
+    "sourcePosition": 74,
+    "position": 65,
+    "sourceDay": 33,
+    "day": 27,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-468371fe68765e40b5a7f4e5",
+      "sql-37d66beffa442c584eebc13c",
+      "sql-1aa173550cf80c800b8ce8df",
+      "sql-d0b5f9658fd710f19bda3018",
+      "sql-89dab46bbd24df990eb9c37f",
+      "sql-87f9379262895111aa9d2faf",
+      "sql-1da95f4eea4299d4dcd1fe1f",
+      "sql-1e65ad9dcdb21a00997f6959",
+      "sql-759f954133406a7c50b16024"
+    ]
+  },
+  {
+    "id": "sql-468371fe68765e40b5a7f4e5",
+    "sourcePosition": 63,
+    "position": 66,
+    "sourceDay": 28,
+    "day": 28,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-37d66beffa442c584eebc13c",
+    "sourcePosition": 64,
+    "position": 67,
+    "sourceDay": 28,
+    "day": 28,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-1aa173550cf80c800b8ce8df",
+    "sourcePosition": 65,
+    "position": 68,
+    "sourceDay": 29,
+    "day": 29,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-595e053fdb540fd40fe4c5ed",
+    "sourcePosition": 78,
+    "position": 69,
+    "sourceDay": 35,
+    "day": 29,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-d0b5f9658fd710f19bda3018",
+      "sql-89dab46bbd24df990eb9c37f",
+      "sql-87f9379262895111aa9d2faf",
+      "sql-1da95f4eea4299d4dcd1fe1f",
+      "sql-1e65ad9dcdb21a00997f6959",
+      "sql-759f954133406a7c50b16024",
+      "sql-eb82af7166f92f0265ee240c",
+      "sql-4920b623e4295a71bf18562e",
+      "sql-89ec5b8f58e2ee9efc91e71e"
+    ]
+  },
+  {
+    "id": "sql-d0b5f9658fd710f19bda3018",
+    "sourcePosition": 67,
+    "position": 70,
+    "sourceDay": 30,
+    "day": 30,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-adb5a0ccc4248e5fbb0ac948",
+    "sourcePosition": 79,
+    "position": 71,
+    "sourceDay": 36,
+    "day": 30,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-89dab46bbd24df990eb9c37f",
+      "sql-87f9379262895111aa9d2faf",
+      "sql-1da95f4eea4299d4dcd1fe1f",
+      "sql-1e65ad9dcdb21a00997f6959",
+      "sql-759f954133406a7c50b16024",
+      "sql-eb82af7166f92f0265ee240c",
+      "sql-4920b623e4295a71bf18562e",
+      "sql-89ec5b8f58e2ee9efc91e71e"
+    ]
+  },
+  {
+    "id": "sql-89dab46bbd24df990eb9c37f",
+    "sourcePosition": 68,
+    "position": 72,
+    "sourceDay": 30,
+    "day": 31,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-87f9379262895111aa9d2faf",
+    "sourcePosition": 69,
+    "position": 73,
+    "sourceDay": 31,
+    "day": 31,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3013c0edd8bb632300a28eb7",
+    "sourcePosition": 82,
+    "position": 74,
+    "sourceDay": 37,
+    "day": 31,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-1da95f4eea4299d4dcd1fe1f",
+      "sql-1e65ad9dcdb21a00997f6959",
+      "sql-759f954133406a7c50b16024",
+      "sql-eb82af7166f92f0265ee240c",
+      "sql-4920b623e4295a71bf18562e",
+      "sql-89ec5b8f58e2ee9efc91e71e",
+      "sql-63a795fdff6241c759287e63",
+      "sql-c251d3d3d4910eda0e5d9ea7"
+    ]
+  },
+  {
+    "id": "sql-1da95f4eea4299d4dcd1fe1f",
+    "sourcePosition": 71,
+    "position": 75,
+    "sourceDay": 32,
+    "day": 32,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1e65ad9dcdb21a00997f6959",
+    "sourcePosition": 72,
+    "position": 76,
+    "sourceDay": 32,
+    "day": 32,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-abe0d09bd2154bc1409f7b12",
+    "sourcePosition": 84,
+    "position": 77,
+    "sourceDay": 38,
+    "day": 32,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-759f954133406a7c50b16024",
+      "sql-eb82af7166f92f0265ee240c",
+      "sql-4920b623e4295a71bf18562e",
+      "sql-89ec5b8f58e2ee9efc91e71e",
+      "sql-63a795fdff6241c759287e63",
+      "sql-c251d3d3d4910eda0e5d9ea7",
+      "sql-292fc04f56d134409c609a47"
+    ]
+  },
+  {
+    "id": "sql-759f954133406a7c50b16024",
+    "sourcePosition": 73,
+    "position": 78,
+    "sourceDay": 33,
+    "day": 33,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-eb82af7166f92f0265ee240c",
+    "sourcePosition": 75,
+    "position": 79,
+    "sourceDay": 34,
+    "day": 33,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-4920b623e4295a71bf18562e",
+    "sourcePosition": 76,
+    "position": 80,
+    "sourceDay": 34,
+    "day": 33,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-89ec5b8f58e2ee9efc91e71e",
+    "sourcePosition": 77,
+    "position": 81,
+    "sourceDay": 35,
+    "day": 34,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-63a795fdff6241c759287e63",
+    "sourcePosition": 80,
+    "position": 82,
+    "sourceDay": 36,
+    "day": 34,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c251d3d3d4910eda0e5d9ea7",
+    "sourcePosition": 81,
+    "position": 83,
+    "sourceDay": 37,
+    "day": 35,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-292fc04f56d134409c609a47",
+    "sourcePosition": 83,
+    "position": 84,
+    "sourceDay": 38,
+    "day": 35,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-08a4ec7ee9b1954ebf84575a",
+    "sourcePosition": 91,
+    "position": 85,
+    "sourceDay": 41,
+    "day": 35,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-98eca25d79323c116a097fdd",
+      "sql-56151fa93ab8305b361eb9b7",
+      "sql-20d7d13e871047f7f705f017",
+      "sql-c054532142d9cd6796ca961d",
+      "sql-baa9f95bbe1edf29e2c972a2",
+      "sql-ba9ecf165b7091c7bf2b77ce"
+    ]
+  },
+  {
+    "id": "sql-98eca25d79323c116a097fdd",
+    "sourcePosition": 85,
+    "position": 86,
+    "sourceDay": 39,
+    "day": 36,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-56151fa93ab8305b361eb9b7",
+    "sourcePosition": 86,
+    "position": 87,
+    "sourceDay": 39,
+    "day": 36,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-20d7d13e871047f7f705f017",
+    "sourcePosition": 87,
+    "position": 88,
+    "sourceDay": 39,
+    "day": 37,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-c054532142d9cd6796ca961d",
+    "sourcePosition": 88,
+    "position": 89,
+    "sourceDay": 40,
+    "day": 37,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-baa9f95bbe1edf29e2c972a2",
+    "sourcePosition": 89,
+    "position": 90,
+    "sourceDay": 40,
+    "day": 38,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-88200dc54f5d68360edfc03f",
+    "sourcePosition": 97,
+    "position": 91,
+    "sourceDay": 44,
+    "day": 38,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-ba9ecf165b7091c7bf2b77ce",
+      "sql-623c48e40cddda6a2cb16215",
+      "sql-403dd90dc0bcc1a4b2f7cc07",
+      "sql-8b10fc27001ed88d004d9a00",
+      "sql-c75c8ce0966fe80d07a4b744",
+      "sql-94fbe6229fd085380be9b5de"
+    ]
+  },
+  {
+    "id": "sql-ba9ecf165b7091c7bf2b77ce",
+    "sourcePosition": 90,
+    "position": 92,
+    "sourceDay": 41,
+    "day": 39,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-c08c7f0a75f70ca404f59eee",
+    "sourcePosition": 99,
+    "position": 93,
+    "sourceDay": 45,
+    "day": 39,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-623c48e40cddda6a2cb16215",
+      "sql-403dd90dc0bcc1a4b2f7cc07",
+      "sql-8b10fc27001ed88d004d9a00",
+      "sql-c75c8ce0966fe80d07a4b744",
+      "sql-94fbe6229fd085380be9b5de",
+      "sql-17434b42728d3553ab78e774"
+    ]
+  },
+  {
+    "id": "sql-623c48e40cddda6a2cb16215",
+    "sourcePosition": 92,
+    "position": 94,
+    "sourceDay": 42,
+    "day": 40,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-403dd90dc0bcc1a4b2f7cc07",
+    "sourcePosition": 93,
+    "position": 95,
+    "sourceDay": 42,
+    "day": 40,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-8b10fc27001ed88d004d9a00",
+    "sourcePosition": 94,
+    "position": 96,
+    "sourceDay": 43,
+    "day": 41,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c75c8ce0966fe80d07a4b744",
+    "sourcePosition": 95,
+    "position": 97,
+    "sourceDay": 43,
+    "day": 41,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-94fbe6229fd085380be9b5de",
+    "sourcePosition": 96,
+    "position": 98,
+    "sourceDay": 44,
+    "day": 42,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-17434b42728d3553ab78e774",
+    "sourcePosition": 98,
+    "position": 99,
+    "sourceDay": 45,
+    "day": 42,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-51bf76eef3aa77e72f1e82ad",
+    "sourcePosition": 100,
+    "position": 100,
+    "sourceDay": 46,
+    "day": 42,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-04f4e6d4b249fae91e3225ad",
+    "sourcePosition": 101,
+    "position": 101,
+    "sourceDay": 46,
+    "day": 43,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-f367dc0c3736eedf90cf4bc1",
+    "sourcePosition": 102,
+    "position": 102,
+    "sourceDay": 47,
+    "day": 43,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-7725c6f4e6b92cdee64c61e8",
+    "sourcePosition": 107,
+    "position": 103,
+    "sourceDay": 49,
+    "day": 43,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-5c9001396026aed7a1bc3cfa",
+      "sql-803fcf99341af61df371c7a8",
+      "sql-436be9e95a6c164a5274b9a8",
+      "sql-6daef8e5de53949554f16053"
+    ]
+  },
+  {
+    "id": "sql-5c9001396026aed7a1bc3cfa",
+    "sourcePosition": 103,
+    "position": 104,
+    "sourceDay": 47,
+    "day": 44,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-803fcf99341af61df371c7a8",
+    "sourcePosition": 104,
+    "position": 105,
+    "sourceDay": 48,
+    "day": 44,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-436be9e95a6c164a5274b9a8",
+    "sourcePosition": 105,
+    "position": 106,
+    "sourceDay": 48,
+    "day": 45,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-6daef8e5de53949554f16053",
+    "sourcePosition": 106,
+    "position": 107,
+    "sourceDay": 49,
+    "day": 45,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b499a61e844c7abece7a6829",
+    "sourcePosition": 114,
+    "position": 108,
+    "sourceDay": 52,
+    "day": 45,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-f6d65f1df026086101d60c2c",
+      "sql-0c7c057716d766008460ba3c",
+      "sql-f2cd1648a77a64b433a03840",
+      "sql-8d9c3d02ad1dd32bb3223d24",
+      "sql-ecb610b89e83161a7e56e649",
+      "sql-f2ba8a6363e16c3d4ae7dfa2"
+    ]
+  },
+  {
+    "id": "sql-f6d65f1df026086101d60c2c",
+    "sourcePosition": 108,
+    "position": 109,
+    "sourceDay": 50,
+    "day": 46,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0c7c057716d766008460ba3c",
+    "sourcePosition": 109,
+    "position": 110,
+    "sourceDay": 50,
+    "day": 46,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-fc1c2783510f0f7e47981374",
+    "sourcePosition": 116,
+    "position": 111,
+    "sourceDay": 53,
+    "day": 46,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-f2cd1648a77a64b433a03840",
+      "sql-8d9c3d02ad1dd32bb3223d24",
+      "sql-ecb610b89e83161a7e56e649",
+      "sql-f2ba8a6363e16c3d4ae7dfa2",
+      "sql-4c8977741e62ff6be35ab712"
+    ]
+  },
+  {
+    "id": "sql-f2cd1648a77a64b433a03840",
+    "sourcePosition": 110,
+    "position": 112,
+    "sourceDay": 51,
+    "day": 47,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-6353a44353709c8835d56b62",
+    "sourcePosition": 117,
+    "position": 113,
+    "sourceDay": 54,
+    "day": 47,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-8d9c3d02ad1dd32bb3223d24",
+      "sql-ecb610b89e83161a7e56e649",
+      "sql-f2ba8a6363e16c3d4ae7dfa2",
+      "sql-4c8977741e62ff6be35ab712"
+    ]
+  },
+  {
+    "id": "sql-8d9c3d02ad1dd32bb3223d24",
+    "sourcePosition": 111,
+    "position": 114,
+    "sourceDay": 51,
+    "day": 48,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-ecb610b89e83161a7e56e649",
+    "sourcePosition": 112,
+    "position": 115,
+    "sourceDay": 51,
+    "day": 48,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-f2ba8a6363e16c3d4ae7dfa2",
+    "sourcePosition": 113,
+    "position": 116,
+    "sourceDay": 52,
+    "day": 49,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-4c8977741e62ff6be35ab712",
+    "sourcePosition": 115,
+    "position": 117,
+    "sourceDay": 53,
+    "day": 49,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-def8a0b07468e420a3622dc9",
+    "sourcePosition": 122,
+    "position": 118,
+    "sourceDay": 56,
+    "day": 49,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-b408856aae6f81254e73f045",
+      "sql-34691afc546ec696f875a0a7",
+      "sql-de2e9817b77a03e61d7b02d3",
+      "sql-a0d61a73b3403c8809d8ee6a"
+    ]
+  },
+  {
+    "id": "sql-b408856aae6f81254e73f045",
+    "sourcePosition": 118,
+    "position": 119,
+    "sourceDay": 54,
+    "day": 50,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-34691afc546ec696f875a0a7",
+    "sourcePosition": 119,
+    "position": 120,
+    "sourceDay": 55,
+    "day": 50,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b6a3599d9d32684d1112e1ae",
+    "sourcePosition": 124,
+    "position": 121,
+    "sourceDay": 57,
+    "day": 50,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-de2e9817b77a03e61d7b02d3",
+      "sql-a0d61a73b3403c8809d8ee6a",
+      "sql-29a2feca18d9495d0e549103"
+    ]
+  },
+  {
+    "id": "sql-de2e9817b77a03e61d7b02d3",
+    "sourcePosition": 120,
+    "position": 122,
+    "sourceDay": 55,
+    "day": 51,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-2686a3b8cc4ff86a02476098",
+    "sourcePosition": 126,
+    "position": 123,
+    "sourceDay": 58,
+    "day": 51,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-a0d61a73b3403c8809d8ee6a",
+      "sql-29a2feca18d9495d0e549103",
+      "sql-aea6033fb20135ee314671c9"
+    ]
+  },
+  {
+    "id": "sql-a0d61a73b3403c8809d8ee6a",
+    "sourcePosition": 121,
+    "position": 124,
+    "sourceDay": 56,
+    "day": 52,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-29a2feca18d9495d0e549103",
+    "sourcePosition": 123,
+    "position": 125,
+    "sourceDay": 57,
+    "day": 52,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-aea6033fb20135ee314671c9",
+    "sourcePosition": 125,
+    "position": 126,
+    "sourceDay": 58,
+    "day": 52,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-ce831a74bbef3b8b57854351",
+    "sourcePosition": 127,
+    "position": 127,
+    "sourceDay": 59,
+    "day": 53,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-82d36876e90bea78e6bfbac0",
+    "sourcePosition": 130,
+    "position": 128,
+    "sourceDay": 60,
+    "day": 53,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-c8e711ccf1e92a85dc2f3b87",
+      "sql-0eadacc649874fe895c97d0c"
+    ]
+  },
+  {
+    "id": "sql-c8e711ccf1e92a85dc2f3b87",
+    "sourcePosition": 128,
+    "position": 129,
+    "sourceDay": 59,
+    "day": 54,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0eadacc649874fe895c97d0c",
+    "sourcePosition": 129,
+    "position": 130,
+    "sourceDay": 60,
+    "day": 54,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-22d94f68623f897cfa8f00fd",
+    "sourcePosition": 131,
+    "position": 131,
+    "sourceDay": 61,
+    "day": 54,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-418e7494073a581c9918312f",
+    "sourcePosition": 132,
+    "position": 132,
+    "sourceDay": 61,
+    "day": 55,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-7f4640d86b421853bb266338",
+    "sourcePosition": 134,
+    "position": 133,
+    "sourceDay": 62,
+    "day": 55,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-e1332f9f57bd9a2611771f40"
+    ]
+  },
+  {
+    "id": "sql-e1332f9f57bd9a2611771f40",
+    "sourcePosition": 133,
+    "position": 134,
+    "sourceDay": 62,
+    "day": 56,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-6d826b4e58953be146a54c4b",
+    "sourcePosition": 135,
+    "position": 135,
+    "sourceDay": 63,
+    "day": 56,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-d6c312cc3686c98943c276dc",
+    "sourcePosition": 136,
+    "position": 136,
+    "sourceDay": 63,
+    "day": 56,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b186665c76a5ce3a4cb5a776",
+    "sourcePosition": 137,
+    "position": 137,
+    "sourceDay": 63,
+    "day": 57,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-9961b566b967fbc0a837b1c5",
+    "sourcePosition": 139,
+    "position": 138,
+    "sourceDay": 64,
+    "day": 57,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-88b51a2f538d4f57dabbd8df"
+    ]
+  },
+  {
+    "id": "sql-88b51a2f538d4f57dabbd8df",
+    "sourcePosition": 138,
+    "position": 139,
+    "sourceDay": 64,
+    "day": 58,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-a74c09ee0a2782800b15603c",
+    "sourcePosition": 141,
+    "position": 140,
+    "sourceDay": 65,
+    "day": 58,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-5fd30f971dc341e3a5f2ff50"
+    ]
+  },
+  {
+    "id": "sql-5fd30f971dc341e3a5f2ff50",
+    "sourcePosition": 140,
+    "position": 141,
+    "sourceDay": 65,
+    "day": 59,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-2a15744c9a0931cc861da4f6",
+    "sourcePosition": 142,
+    "position": 142,
+    "sourceDay": 66,
+    "day": 59,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-1875958ac4ca1633869ed26c",
+    "sourcePosition": 143,
+    "position": 143,
+    "sourceDay": 66,
+    "day": 60,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-41a9a47545606490e2133b1e",
+    "sourcePosition": 144,
+    "position": 144,
+    "sourceDay": 67,
+    "day": 60,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-666593ba29b023329d39525f",
+    "sourcePosition": 145,
+    "position": 145,
+    "sourceDay": 67,
+    "day": 61,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-fbdbd964ca8fdfc31a3c4eb3",
+    "sourcePosition": 147,
+    "position": 146,
+    "sourceDay": 68,
+    "day": 61,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-2f1fccaa5eb17ffb856386ec"
+    ]
+  },
+  {
+    "id": "sql-2f1fccaa5eb17ffb856386ec",
+    "sourcePosition": 146,
+    "position": 147,
+    "sourceDay": 68,
+    "day": 62,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-64caf8f12da152c4f643ff43",
+    "sourcePosition": 148,
+    "position": 148,
+    "sourceDay": 69,
+    "day": 62,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-91c59be81e799c3b9769711c",
+    "sourcePosition": 149,
+    "position": 149,
+    "sourceDay": 69,
+    "day": 63,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0e6ad09cca88338bce6c433b",
+    "sourcePosition": 151,
+    "position": 150,
+    "sourceDay": 70,
+    "day": 63,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-d793c4afe5334817383a09c0"
+    ]
+  },
+  {
+    "id": "sql-d793c4afe5334817383a09c0",
+    "sourcePosition": 150,
+    "position": 151,
+    "sourceDay": 70,
+    "day": 64,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-38fceff7497ba79a8f68da00",
+    "sourcePosition": 152,
+    "position": 152,
+    "sourceDay": 71,
+    "day": 64,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b7ebcff401156bc87bfaf20f",
+    "sourcePosition": 153,
+    "position": 153,
+    "sourceDay": 71,
+    "day": 64,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-f14d8e5030ff0f68d49964cf",
+    "sourcePosition": 154,
+    "position": 154,
+    "sourceDay": 72,
+    "day": 65,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-9b3a7d89c33049c91e4562f0",
+    "sourcePosition": 156,
+    "position": 155,
+    "sourceDay": 73,
+    "day": 65,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-a6fcfc49b46dd88351eeefe2"
+    ]
+  },
+  {
+    "id": "sql-a6fcfc49b46dd88351eeefe2",
+    "sourcePosition": 155,
+    "position": 156,
+    "sourceDay": 72,
+    "day": 65,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1aab433e71c1f3b293e6bddf",
+    "sourcePosition": 157,
+    "position": 157,
+    "sourceDay": 73,
+    "day": 66,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b138bf13ae27d5584ae3c0f0",
+    "sourcePosition": 158,
+    "position": 158,
+    "sourceDay": 74,
+    "day": 66,
+    "reason": "Foundation",
+    "overtook": []
+  },
+  {
+    "id": "sql-85bcaee3749f8f534111fe3e",
+    "sourcePosition": 159,
+    "position": 159,
+    "sourceDay": 74,
+    "day": 67,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-273cad88f9d485f56e1c5632",
+    "sourcePosition": 161,
+    "position": 160,
+    "sourceDay": 75,
+    "day": 67,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-805aace176e2655e3f50ff0b"
+    ]
+  },
+  {
+    "id": "sql-a37649e545295ac8e2b993b5",
+    "sourcePosition": 162,
+    "position": 161,
+    "sourceDay": 76,
+    "day": 67,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-805aace176e2655e3f50ff0b"
+    ]
+  },
+  {
+    "id": "sql-3f3cf8c92f550a587037c48d",
+    "sourcePosition": 163,
+    "position": 162,
+    "sourceDay": 76,
+    "day": 68,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-805aace176e2655e3f50ff0b"
+    ]
+  },
+  {
+    "id": "sql-805aace176e2655e3f50ff0b",
+    "sourcePosition": 160,
+    "position": 163,
+    "sourceDay": 75,
+    "day": 68,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-a381664ad7e03fb55a52d8f4",
+    "sourcePosition": 164,
+    "position": 164,
+    "sourceDay": 77,
+    "day": 69,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-2823a22abad0088c447ff821",
+    "sourcePosition": 166,
+    "position": 165,
+    "sourceDay": 78,
+    "day": 69,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-96b8cba06bd03193b3aec4dc"
+    ]
+  },
+  {
+    "id": "sql-1729f733f6d542113e1fcbb8",
+    "sourcePosition": 167,
+    "position": 166,
+    "sourceDay": 78,
+    "day": 69,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-96b8cba06bd03193b3aec4dc"
+    ]
+  },
+  {
+    "id": "sql-cb74fb2038e5f28ebb1958da",
+    "sourcePosition": 168,
+    "position": 167,
+    "sourceDay": 79,
+    "day": 70,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-96b8cba06bd03193b3aec4dc"
+    ]
+  },
+  {
+    "id": "sql-96b8cba06bd03193b3aec4dc",
+    "sourcePosition": 165,
+    "position": 168,
+    "sourceDay": 77,
+    "day": 70,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-5694c07ecbfd51d330d5c164",
+    "sourcePosition": 169,
+    "position": 169,
+    "sourceDay": 79,
+    "day": 71,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-61b20b55c75eb2839c22c3fe",
+    "sourcePosition": 170,
+    "position": 170,
+    "sourceDay": 80,
+    "day": 71,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b0183c46e91f7289a3fd61cf",
+    "sourcePosition": 172,
+    "position": 171,
+    "sourceDay": 81,
+    "day": 72,
+    "reason": "Regular sequence",
+    "overtook": [
+      "sql-7952c1254f516fc1227b7b77"
+    ]
+  },
+  {
+    "id": "sql-7952c1254f516fc1227b7b77",
+    "sourcePosition": 171,
+    "position": 172,
+    "sourceDay": 80,
+    "day": 72,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3b21ea72eb7b4e811dda0738",
+    "sourcePosition": 173,
+    "position": 173,
+    "sourceDay": 81,
+    "day": 73,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-be0253cb019d26d0cb57ce47",
+    "sourcePosition": 174,
+    "position": 174,
+    "sourceDay": 82,
+    "day": 73,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-10fde42c390031077d2097ad",
+    "sourcePosition": 175,
+    "position": 175,
+    "sourceDay": 82,
+    "day": 74,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-7bf4c721032eadf3c76169a8",
+    "sourcePosition": 176,
+    "position": 176,
+    "sourceDay": 82,
+    "day": 74,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-ef2bc253268375df2cc80a8a",
+    "sourcePosition": 177,
+    "position": 177,
+    "sourceDay": 83,
+    "day": 75,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-78946634e6b50b7155a252af",
+    "sourcePosition": 178,
+    "position": 178,
+    "sourceDay": 83,
+    "day": 75,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c69d731c8c07c67d33e1960f",
+    "sourcePosition": 179,
+    "position": 179,
+    "sourceDay": 84,
+    "day": 75,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-194e3ae2b17a0ea1ac67e036",
+    "sourcePosition": 180,
+    "position": 180,
+    "sourceDay": 84,
+    "day": 76,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-0f10c02ebf80fe34799b1b54",
+    "sourcePosition": 182,
+    "position": 181,
+    "sourceDay": 85,
+    "day": 76,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-afb09cf054dff2c570413d7c"
+    ]
+  },
+  {
+    "id": "sql-afb09cf054dff2c570413d7c",
+    "sourcePosition": 181,
+    "position": 182,
+    "sourceDay": 85,
+    "day": 77,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-dca7c606e1ed75f6ed74a029",
+    "sourcePosition": 183,
+    "position": 183,
+    "sourceDay": 86,
+    "day": 77,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b8bcd389f16fc9e715f37204",
+    "sourcePosition": 184,
+    "position": 184,
+    "sourceDay": 86,
+    "day": 78,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-74b48a7d470c2c906dbfa7ec",
+    "sourcePosition": 186,
+    "position": 185,
+    "sourceDay": 87,
+    "day": 78,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-53708440ce28f3256ddea9df"
+    ]
+  },
+  {
+    "id": "sql-53708440ce28f3256ddea9df",
+    "sourcePosition": 185,
+    "position": 186,
+    "sourceDay": 87,
+    "day": 79,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-3994c68a2bc94f10e9843544",
+    "sourcePosition": 187,
+    "position": 187,
+    "sourceDay": 88,
+    "day": 79,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-29a5877b838bb69f91bc4fcb",
+    "sourcePosition": 188,
+    "position": 188,
+    "sourceDay": 88,
+    "day": 79,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-035b2664c9100b9af8b38a40",
+    "sourcePosition": 189,
+    "position": 189,
+    "sourceDay": 89,
+    "day": 80,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-1b75d9275b6899b9b74ad1e7",
+    "sourcePosition": 190,
+    "position": 190,
+    "sourceDay": 89,
+    "day": 80,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-23c6ada1910c696aedec5a18",
+    "sourcePosition": 191,
+    "position": 191,
+    "sourceDay": 90,
+    "day": 81,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-33ef4f1c21a005c575799f0a",
+    "sourcePosition": 192,
+    "position": 192,
+    "sourceDay": 90,
+    "day": 81,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-f158604d21ff6eaa85ff0c06",
+    "sourcePosition": 193,
+    "position": 193,
+    "sourceDay": 91,
+    "day": 82,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-fc46b362f739d068bb0116fd",
+    "sourcePosition": 196,
+    "position": 194,
+    "sourceDay": 92,
+    "day": 82,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-a9b4964d83d0e80498a18f13",
+      "sql-a49f298b19be3f41f2b5d7d3"
+    ]
+  },
+  {
+    "id": "sql-a9b4964d83d0e80498a18f13",
+    "sourcePosition": 194,
+    "position": 195,
+    "sourceDay": 91,
+    "day": 83,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-fb7703515ca9ea13ad45c4d9",
+    "sourcePosition": 198,
+    "position": 196,
+    "sourceDay": 93,
+    "day": 83,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-a49f298b19be3f41f2b5d7d3",
+      "sql-48d336edc385e914f40a005e"
+    ]
+  },
+  {
+    "id": "sql-a49f298b19be3f41f2b5d7d3",
+    "sourcePosition": 195,
+    "position": 197,
+    "sourceDay": 92,
+    "day": 84,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-48d336edc385e914f40a005e",
+    "sourcePosition": 197,
+    "position": 198,
+    "sourceDay": 93,
+    "day": 84,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-48960269127d568bf5611c68",
+    "sourcePosition": 199,
+    "position": 199,
+    "sourceDay": 94,
+    "day": 84,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b4ed2f9cc0f0e7bf1dd56bc9",
+    "sourcePosition": 200,
+    "position": 200,
+    "sourceDay": 94,
+    "day": 85,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-5d68e487eeb61fb4c7369a68",
+    "sourcePosition": 201,
+    "position": 201,
+    "sourceDay": 95,
+    "day": 85,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-2b1667a4513e82c6406874e4",
+    "sourcePosition": 202,
+    "position": 202,
+    "sourceDay": 95,
+    "day": 86,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-b9b9185713123b030bab1d7c",
+    "sourcePosition": 204,
+    "position": 203,
+    "sourceDay": 96,
+    "day": 86,
+    "reason": "Hard sequence",
+    "overtook": [
+      "sql-f28791ff75ad1e6eed41468a"
+    ]
+  },
+  {
+    "id": "sql-f28791ff75ad1e6eed41468a",
+    "sourcePosition": 203,
+    "position": 204,
+    "sourceDay": 96,
+    "day": 87,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-01bb8bcc445c3e6628c7a0c4",
+    "sourcePosition": 205,
+    "position": 205,
+    "sourceDay": 97,
+    "day": 87,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-7d07d62293495987b6097639",
+    "sourcePosition": 206,
+    "position": 206,
+    "sourceDay": 97,
+    "day": 88,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c12756c8925eaa4924bc8a68",
+    "sourcePosition": 207,
+    "position": 207,
+    "sourceDay": 98,
+    "day": 88,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-e28bfb1266306b76ba17aa80",
+    "sourcePosition": 208,
+    "position": 208,
+    "sourceDay": 98,
+    "day": 88,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-97e05c068370e1deb79a7764",
+    "sourcePosition": 209,
+    "position": 209,
+    "sourceDay": 99,
+    "day": 89,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c0558ea6f4463b4e02992437",
+    "sourcePosition": 210,
+    "position": 210,
+    "sourceDay": 99,
+    "day": 89,
+    "reason": "Hard sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-4ae0cb879737a4c6a7abff92",
+    "sourcePosition": 211,
+    "position": 211,
+    "sourceDay": 100,
+    "day": 90,
+    "reason": "Regular sequence",
+    "overtook": []
+  },
+  {
+    "id": "sql-c127e6fa8fc0934f39a7eacb",
+    "sourcePosition": 212,
+    "position": 212,
+    "sourceDay": 100,
+    "day": 90,
+    "reason": "Regular sequence",
+    "overtook": []
+  }
+]

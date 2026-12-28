@@ -1,0 +1,966 @@
+[
+  {
+    "day": 1,
+    "minutes": 100,
+    "ids": [
+      "dsa-lc-1281",
+      "dsa-lc-258",
+      "dsa-lc-9",
+      "sql-512555b00b1bfd685a5516f7",
+      "sql-8afa859f1f68784248ff677c"
+    ]
+  },
+  {
+    "day": 2,
+    "minutes": 100,
+    "ids": [
+      "dsa-lc-349",
+      "dsa-lc-217",
+      "dsa-lc-1",
+      "sql-bcdd46fe0a7aed1669975f5d",
+      "sql-22885f21ac31137d4bb950ca"
+    ]
+  },
+  {
+    "day": 3,
+    "minutes": 105,
+    "ids": [
+      "dsa-lc-121",
+      "dsa-lc-53",
+      "dsa-lc-905",
+      "sql-b6fd00626d06e2b9030e77bd",
+      "sql-1302af3fd702c1c1668ea4c6"
+    ]
+  },
+  {
+    "day": 4,
+    "minutes": 90,
+    "ids": [
+      "dsa-lc-283",
+      "dsa-lc-88",
+      "dsa-lc-27",
+      "sql-3476e606c35021b18b0de5c7",
+      "sql-d58a3c28fb7b47355db4caa4"
+    ]
+  },
+  {
+    "day": 5,
+    "minutes": 90,
+    "ids": [
+      "dsa-lc-26",
+      "dsa-lc-2460",
+      "dsa-lc-1365",
+      "sql-15c4747a0cad2c556ae55bd7",
+      "sql-1c45f5d808f8a116d9422606"
+    ]
+  },
+  {
+    "day": 6,
+    "minutes": 100,
+    "ids": [
+      "dsa-lc-268",
+      "dsa-lc-169",
+      "dsa-lc-724",
+      "sql-f38dddccfd4e8678a7263c73",
+      "sql-bb1af599963d40b7c0b95c64"
+    ]
+  },
+  {
+    "day": 7,
+    "minutes": 105,
+    "ids": [
+      "dsa-lc-238",
+      "dsa-lc-1929",
+      "dsa-lc-1480",
+      "sql-aaf6b220528d0053205e8a76",
+      "sql-24eddf6f12a358e28b1c4991"
+    ]
+  },
+  {
+    "day": 8,
+    "minutes": 90,
+    "ids": [
+      "dsa-lc-1299",
+      "dsa-lc-389",
+      "dsa-lc-383",
+      "sql-0134025a2ef44ff8c0b7c476",
+      "sql-59a64432587ba03dfed4e29d"
+    ]
+  },
+  {
+    "day": 9,
+    "minutes": 110,
+    "ids": [
+      "dsa-lc-242",
+      "dsa-lc-49",
+      "sql-3a9d85e8a6cb449fce33efbe",
+      "sql-e375d32e6333bc798f73d744",
+      "sql-1196cd7e9c832307dfde7b03"
+    ]
+  },
+  {
+    "day": 10,
+    "minutes": 120,
+    "ids": [
+      "dsa-lc-344",
+      "sql-4aee93541661aa7be96e3691",
+      "sql-d87783bcf3894183bc379b36",
+      "sql-919fb431d4aa88202f671005",
+      "dsa-lc-30"
+    ]
+  },
+  {
+    "day": 11,
+    "minutes": 110,
+    "ids": [
+      "dsa-lc-345",
+      "dsa-lc-167",
+      "sql-5416c580566114118edd9777",
+      "sql-e42d0afcd227aa7a2251a660",
+      "sql-a0516e37212e7d83b070e2ae"
+    ]
+  },
+  {
+    "day": 12,
+    "minutes": 120,
+    "ids": [
+      "dsa-lc-125",
+      "dsa-lc-205",
+      "sql-0365e3cb333df24ea615c0d3",
+      "sql-985c4fe07d7b659805c3849a",
+      "sql-d80fa3d20b9f46e8aea9e363"
+    ]
+  },
+  {
+    "day": 13,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-58",
+      "sql-606c749e15d12f006c97c167",
+      "sql-4adae214afed9948d0cd1f4d",
+      "sql-aed677ffb4465b0bd7481464",
+      "dsa-lc-42"
+    ]
+  },
+  {
+    "day": 14,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-14",
+      "dsa-lc-28",
+      "sql-8d98e4f275158caba41233f8",
+      "sql-16e1d4a8e15b13c3d50f420a",
+      "sql-8e7c81cde95f02483add6080"
+    ]
+  },
+  {
+    "day": 15,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-3",
+      "dsa-lc-387",
+      "dsa-lc-36",
+      "sql-43a8b2ad2d2c917688e397ae",
+      "sql-fd39f4be3fb7bf33fd4096de"
+    ]
+  },
+  {
+    "day": 16,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-560",
+      "dsa-lc-128",
+      "sql-9d24b255c7a2c3ae719e762b",
+      "sql-d28fd37e0da7b049c310e4ce",
+      "dsa-lc-76"
+    ]
+  },
+  {
+    "day": 17,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-409",
+      "dsa-lc-209",
+      "sql-feb73893fe887a06d88349b4",
+      "sql-d80b8347a68cbb0be0f0f8bb",
+      "dsa-lc-995"
+    ]
+  },
+  {
+    "day": 18,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-451",
+      "sql-03a4e212780322f8297acdf9",
+      "sql-e5468b2ce9517d88eb2b2ffd",
+      "sql-2f381887e3bafef59e6cf7b6",
+      "dsa-lc-239"
+    ]
+  },
+  {
+    "day": 19,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-977",
+      "dsa-lc-15",
+      "dsa-lc-704",
+      "sql-0844279b6cbf51186817c796",
+      "sql-c0de0af3c4156ca04f49a259"
+    ]
+  },
+  {
+    "day": 20,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-153",
+      "dsa-lc-904",
+      "sql-ee7d813b005dbafef355dc65",
+      "sql-0d158b6256853c07f1fb3499",
+      "sql-a234f62d5b075317014e8a8f"
+    ]
+  },
+  {
+    "day": 21,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-424",
+      "sql-a631d95d5d4a4173433a3248",
+      "sql-71a834c97e45189595d928dd",
+      "sql-477f0ddbe3a3e9af4082691b",
+      "dsa-lc-154"
+    ]
+  },
+  {
+    "day": 22,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-525",
+      "dsa-lc-35",
+      "dsa-lc-875",
+      "sql-ec2df7c6b850f40a85d36852",
+      "sql-833a51b5bd899f82a16643b8"
+    ]
+  },
+  {
+    "day": 23,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-1456",
+      "dsa-lc-852",
+      "sql-b8af33ddf1f40e5873eb652b",
+      "sql-1bc8bb99bccac0adf5fa1027",
+      "dsa-lc-410"
+    ]
+  },
+  {
+    "day": 24,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-367",
+      "dsa-lc-69",
+      "sql-f24e3491adbd25eb72f41fb4",
+      "sql-f81006af75310eae0b70a1ca",
+      "dsa-lc-1095"
+    ]
+  },
+  {
+    "day": 25,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-34",
+      "dsa-lc-278",
+      "dsa-lc-74",
+      "sql-3888d428f497dbe4e6524b45",
+      "sql-22150ea894f806291df65bb9"
+    ]
+  },
+  {
+    "day": 26,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-206",
+      "dsa-lc-143",
+      "sql-9f3f6b0dc7bba4cf332a870d",
+      "sql-ce0a7a6a7e8f64abd3a24cd6",
+      "sql-85320632abf6ce846d4d0be9"
+    ]
+  },
+  {
+    "day": 27,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-744",
+      "dsa-lc-2300",
+      "sql-d1e5d81b5aa87196e014e176",
+      "sql-5c6e000a450a5549eaf6ed6e",
+      "sql-764c57a5ed18a0f568604381"
+    ]
+  },
+  {
+    "day": 28,
+    "minutes": 150,
+    "ids": [
+      "dsa-lc-21",
+      "dsa-lc-82",
+      "sql-468371fe68765e40b5a7f4e5",
+      "sql-37d66beffa442c584eebc13c",
+      "dsa-lc-25"
+    ]
+  },
+  {
+    "day": 29,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-141",
+      "dsa-lc-142",
+      "dsa-lc-20",
+      "sql-1aa173550cf80c800b8ce8df",
+      "sql-595e053fdb540fd40fe4c5ed"
+    ]
+  },
+  {
+    "day": 30,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-150",
+      "dsa-lc-19",
+      "sql-d0b5f9658fd710f19bda3018",
+      "sql-adb5a0ccc4248e5fbb0ac948"
+    ]
+  },
+  {
+    "day": 31,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-61",
+      "dsa-lc-739",
+      "sql-89dab46bbd24df990eb9c37f",
+      "sql-87f9379262895111aa9d2faf",
+      "sql-3013c0edd8bb632300a28eb7"
+    ]
+  },
+  {
+    "day": 32,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-234",
+      "dsa-lc-24",
+      "sql-1da95f4eea4299d4dcd1fe1f",
+      "sql-1e65ad9dcdb21a00997f6959",
+      "sql-abe0d09bd2154bc1409f7b12"
+    ]
+  },
+  {
+    "day": 33,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-2",
+      "sql-759f954133406a7c50b16024",
+      "sql-eb82af7166f92f0265ee240c",
+      "sql-4920b623e4295a71bf18562e",
+      "dsa-lc-224"
+    ]
+  },
+  {
+    "day": 34,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-232",
+      "dsa-lc-155",
+      "sql-89ec5b8f58e2ee9efc91e71e",
+      "sql-63a795fdff6241c759287e63",
+      "dsa-lc-1944"
+    ]
+  },
+  {
+    "day": 35,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-1721",
+      "dsa-lc-92",
+      "sql-c251d3d3d4910eda0e5d9ea7",
+      "sql-292fc04f56d134409c609a47",
+      "sql-08a4ec7ee9b1954ebf84575a"
+    ]
+  },
+  {
+    "day": 36,
+    "minutes": 150,
+    "ids": [
+      "dsa-lc-703",
+      "dsa-lc-215",
+      "sql-98eca25d79323c116a097fdd",
+      "sql-56151fa93ab8305b361eb9b7",
+      "dsa-lc-895"
+    ]
+  },
+  {
+    "day": 37,
+    "minutes": 150,
+    "ids": [
+      "dsa-lc-946",
+      "dsa-lc-104",
+      "sql-20d7d13e871047f7f705f017",
+      "sql-c054532142d9cd6796ca961d",
+      "dsa-lc-480"
+    ]
+  },
+  {
+    "day": 38,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-102",
+      "dsa-lc-1209",
+      "sql-baa9f95bbe1edf29e2c972a2",
+      "sql-88200dc54f5d68360edfc03f"
+    ]
+  },
+  {
+    "day": 39,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-71",
+      "dsa-lc-687",
+      "sql-ba9ecf165b7091c7bf2b77ce",
+      "sql-c08c7f0a75f70ca404f59eee"
+    ]
+  },
+  {
+    "day": 40,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-901",
+      "dsa-lc-1047",
+      "sql-623c48e40cddda6a2cb16215",
+      "sql-403dd90dc0bcc1a4b2f7cc07",
+      "dsa-lc-297"
+    ]
+  },
+  {
+    "day": 41,
+    "minutes": 150,
+    "ids": [
+      "dsa-lc-226",
+      "dsa-lc-98",
+      "sql-8b10fc27001ed88d004d9a00",
+      "sql-c75c8ce0966fe80d07a4b744",
+      "dsa-lc-968"
+    ]
+  },
+  {
+    "day": 42,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-199",
+      "sql-94fbe6229fd085380be9b5de",
+      "sql-17434b42728d3553ab78e774",
+      "sql-51bf76eef3aa77e72f1e82ad",
+      "dsa-lc-1373"
+    ]
+  },
+  {
+    "day": 43,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-951",
+      "dsa-lc-235",
+      "sql-04f4e6d4b249fae91e3225ad",
+      "sql-f367dc0c3736eedf90cf4bc1",
+      "sql-7725c6f4e6b92cdee64c61e8"
+    ]
+  },
+  {
+    "day": 44,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-437",
+      "sql-5c9001396026aed7a1bc3cfa",
+      "sql-803fcf99341af61df371c7a8",
+      "dsa-lc-1028"
+    ]
+  },
+  {
+    "day": 45,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-129",
+      "dsa-lc-1046",
+      "sql-436be9e95a6c164a5274b9a8",
+      "sql-6daef8e5de53949554f16053",
+      "sql-b499a61e844c7abece7a6829"
+    ]
+  },
+  {
+    "day": 46,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-56",
+      "dsa-lc-347",
+      "sql-f6d65f1df026086101d60c2c",
+      "sql-0c7c057716d766008460ba3c",
+      "sql-fc1c2783510f0f7e47981374"
+    ]
+  },
+  {
+    "day": 47,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-973",
+      "dsa-lc-621",
+      "sql-f2cd1648a77a64b433a03840",
+      "sql-6353a44353709c8835d56b62"
+    ]
+  },
+  {
+    "day": 48,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-57",
+      "sql-8d9c3d02ad1dd32bb3223d24",
+      "sql-ecb610b89e83161a7e56e649",
+      "dsa-lc-1326"
+    ]
+  },
+  {
+    "day": 49,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-435",
+      "dsa-lc-733",
+      "sql-f2ba8a6363e16c3d4ae7dfa2",
+      "sql-4c8977741e62ff6be35ab712",
+      "sql-def8a0b07468e420a3622dc9"
+    ]
+  },
+  {
+    "day": 50,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-695",
+      "dsa-lc-55",
+      "sql-b408856aae6f81254e73f045",
+      "sql-34691afc546ec696f875a0a7",
+      "sql-b6a3599d9d32684d1112e1ae"
+    ]
+  },
+  {
+    "day": 51,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-45",
+      "dsa-lc-658",
+      "sql-de2e9817b77a03e61d7b02d3",
+      "sql-2686a3b8cc4ff86a02476098"
+    ]
+  },
+  {
+    "day": 52,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-692",
+      "sql-a0d61a73b3403c8809d8ee6a",
+      "sql-29a2feca18d9495d0e549103",
+      "sql-aea6033fb20135ee314671c9",
+      "dsa-lc-827"
+    ]
+  },
+  {
+    "day": 53,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-1971",
+      "dsa-lc-207",
+      "dsa-lc-200",
+      "sql-ce831a74bbef3b8b57854351",
+      "sql-82d36876e90bea78e6bfbac0"
+    ]
+  },
+  {
+    "day": 54,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-994",
+      "sql-c8e711ccf1e92a85dc2f3b87",
+      "sql-0eadacc649874fe895c97d0c",
+      "sql-22d94f68623f897cfa8f00fd",
+      "dsa-lc-2050"
+    ]
+  },
+  {
+    "day": 55,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-133",
+      "dsa-lc-547",
+      "sql-418e7494073a581c9918312f",
+      "sql-7f4640d86b421853bb266338"
+    ]
+  },
+  {
+    "day": 56,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-684",
+      "sql-e1332f9f57bd9a2611771f40",
+      "sql-6d826b4e58953be146a54c4b",
+      "sql-d6c312cc3686c98943c276dc",
+      "dsa-lc-778"
+    ]
+  },
+  {
+    "day": 57,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-78",
+      "dsa-lc-130",
+      "sql-b186665c76a5ce3a4cb5a776",
+      "sql-9961b566b967fbc0a837b1c5"
+    ]
+  },
+  {
+    "day": 58,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-841",
+      "dsa-lc-39",
+      "sql-88b51a2f538d4f57dabbd8df",
+      "sql-a74c09ee0a2782800b15603c"
+    ]
+  },
+  {
+    "day": 59,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-1020",
+      "sql-5fd30f971dc341e3a5f2ff50",
+      "sql-2a15744c9a0931cc861da4f6",
+      "dsa-lc-60"
+    ]
+  },
+  {
+    "day": 60,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-90",
+      "dsa-lc-79",
+      "sql-1875958ac4ca1633869ed26c",
+      "sql-41a9a47545606490e2133b1e",
+      "dsa-lc-51"
+    ]
+  },
+  {
+    "day": 61,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-40",
+      "dsa-lc-17",
+      "sql-666593ba29b023329d39525f",
+      "sql-fbdbd964ca8fdfc31a3c4eb3"
+    ]
+  },
+  {
+    "day": 62,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-22",
+      "sql-2f1fccaa5eb17ffb856386ec",
+      "sql-64caf8f12da152c4f643ff43",
+      "dsa-lc-37"
+    ]
+  },
+  {
+    "day": 63,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-216",
+      "dsa-lc-70",
+      "dsa-lc-50",
+      "sql-91c59be81e799c3b9769711c",
+      "sql-0e6ad09cca88338bce6c433b"
+    ]
+  },
+  {
+    "day": 64,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-198",
+      "sql-d793c4afe5334817383a09c0",
+      "sql-38fceff7497ba79a8f68da00",
+      "sql-b7ebcff401156bc87bfaf20f",
+      "dsa-lc-282"
+    ]
+  },
+  {
+    "day": 65,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-213",
+      "dsa-lc-518",
+      "sql-f14d8e5030ff0f68d49964cf",
+      "sql-9b3a7d89c33049c91e4562f0",
+      "sql-a6fcfc49b46dd88351eeefe2"
+    ]
+  },
+  {
+    "day": 66,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-322",
+      "sql-1aab433e71c1f3b293e6bddf",
+      "sql-b138bf13ae27d5584ae3c0f0",
+      "dsa-lc-123"
+    ]
+  },
+  {
+    "day": 67,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-62",
+      "sql-85bcaee3749f8f534111fe3e",
+      "sql-273cad88f9d485f56e1c5632",
+      "sql-a37649e545295ac8e2b993b5",
+      "dsa-lc-1235"
+    ]
+  },
+  {
+    "day": 68,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-64",
+      "dsa-lc-300",
+      "sql-3f3cf8c92f550a587037c48d",
+      "sql-805aace176e2655e3f50ff0b"
+    ]
+  },
+  {
+    "day": 69,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-139",
+      "sql-a381664ad7e03fb55a52d8f4",
+      "sql-2823a22abad0088c447ff821",
+      "sql-1729f733f6d542113e1fcbb8",
+      "dsa-lc-115"
+    ]
+  },
+  {
+    "day": 70,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-416",
+      "dsa-lc-91",
+      "dsa-lc-136",
+      "sql-cb74fb2038e5f28ebb1958da",
+      "sql-96b8cba06bd03193b3aec4dc"
+    ]
+  },
+  {
+    "day": 71,
+    "minutes": 150,
+    "ids": [
+      "dsa-lc-191",
+      "dsa-lc-137",
+      "sql-5694c07ecbfd51d330d5c164",
+      "sql-61b20b55c75eb2839c22c3fe",
+      "dsa-lc-552"
+    ]
+  },
+  {
+    "day": 72,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-338",
+      "dsa-lc-201",
+      "dsa-lc-190",
+      "sql-b0183c46e91f7289a3fd61cf",
+      "sql-7952c1254f516fc1227b7b77"
+    ]
+  },
+  {
+    "day": 73,
+    "minutes": 155,
+    "ids": [
+      "dsa-lc-208",
+      "dsa-lc-189",
+      "sql-3b21ea72eb7b4e811dda0738",
+      "sql-be0253cb019d26d0cb57ce47",
+      "dsa-lc-1611"
+    ]
+  },
+  {
+    "day": 74,
+    "minutes": 140,
+    "ids": [
+      "dsa-lc-211",
+      "sql-10fde42c390031077d2097ad",
+      "sql-7bf4c721032eadf3c76169a8",
+      "dsa-lc-41"
+    ]
+  },
+  {
+    "day": 75,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-48",
+      "sql-ef2bc253268375df2cc80a8a",
+      "sql-78946634e6b50b7155a252af",
+      "sql-c69d731c8c07c67d33e1960f",
+      "dsa-lc-212"
+    ]
+  },
+  {
+    "day": 76,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-231",
+      "dsa-lc-477",
+      "dsa-lc-763",
+      "sql-194e3ae2b17a0ea1ac67e036",
+      "sql-0f10c02ebf80fe34799b1b54"
+    ]
+  },
+  {
+    "day": 77,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-394",
+      "sql-afb09cf054dff2c570413d7c",
+      "sql-dca7c606e1ed75f6ed74a029",
+      "dsa-lc-135"
+    ]
+  },
+  {
+    "day": 78,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-227",
+      "dsa-lc-236",
+      "sql-b8bcd389f16fc9e715f37204",
+      "sql-74b48a7d470c2c906dbfa7ec"
+    ]
+  },
+  {
+    "day": 79,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-287",
+      "sql-53708440ce28f3256ddea9df",
+      "sql-3994c68a2bc94f10e9843544",
+      "sql-29a5877b838bb69f91bc4fcb",
+      "dsa-lc-987"
+    ]
+  },
+  {
+    "day": 80,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-583",
+      "sql-035b2664c9100b9af8b38a40",
+      "sql-1b75d9275b6899b9b74ad1e7",
+      "dsa-lc-220"
+    ]
+  },
+  {
+    "day": 81,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-72",
+      "dsa-lc-73",
+      "sql-23c6ada1910c696aedec5a18",
+      "sql-33ef4f1c21a005c575799f0a"
+    ]
+  },
+  {
+    "day": 82,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-289",
+      "dsa-lc-309",
+      "sql-f158604d21ff6eaa85ff0c06",
+      "sql-fc46b362f739d068bb0116fd"
+    ]
+  },
+  {
+    "day": 83,
+    "minutes": 125,
+    "ids": [
+      "dsa-lc-714",
+      "dsa-lc-743",
+      "sql-a9b4964d83d0e80498a18f13",
+      "sql-fb7703515ca9ea13ad45c4d9"
+    ]
+  },
+  {
+    "day": 84,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-787",
+      "sql-a49f298b19be3f41f2b5d7d3",
+      "sql-48d336edc385e914f40a005e",
+      "sql-48960269127d568bf5611c68",
+      "dsa-lc-1697"
+    ]
+  },
+  {
+    "day": 85,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-721",
+      "sql-b4ed2f9cc0f0e7bf1dd56bc9",
+      "sql-5d68e487eeb61fb4c7369a68",
+      "dsa-lc-295"
+    ]
+  },
+  {
+    "day": 86,
+    "minutes": 135,
+    "ids": [
+      "dsa-lc-146",
+      "dsa-lc-1004",
+      "sql-2b1667a4513e82c6406874e4",
+      "sql-b9b9185713123b030bab1d7c"
+    ]
+  },
+  {
+    "day": 87,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-567",
+      "sql-f28791ff75ad1e6eed41468a",
+      "sql-01bb8bcc445c3e6628c7a0c4",
+      "dsa-lc-84"
+    ]
+  },
+  {
+    "day": 88,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-682",
+      "sql-7d07d62293495987b6097639",
+      "sql-c12756c8925eaa4924bc8a68",
+      "sql-e28bfb1266306b76ba17aa80",
+      "dsa-lc-124"
+    ]
+  },
+  {
+    "day": 89,
+    "minutes": 145,
+    "ids": [
+      "dsa-lc-100",
+      "dsa-lc-46",
+      "dsa-lc-131",
+      "sql-97e05c068370e1deb79a7764",
+      "sql-c0558ea6f4463b4e02992437"
+    ]
+  },
+  {
+    "day": 90,
+    "minutes": 130,
+    "ids": [
+      "dsa-lc-11",
+      "sql-4ae0cb879737a4c6a7abff92",
+      "sql-c127e6fa8fc0934f39a7eacb",
+      "dsa-lc-23"
+    ]
+  }
+]
