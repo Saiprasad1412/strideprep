@@ -1,3 +1,4 @@
+import { Study } from "./StudyPages";
 import { Account, useSession, page } from "./AccountPages";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -232,6 +233,9 @@ function Library({ data }: { data: Catalog }) {
 
 function App() {
   const session = useSession();
+  const study = ["dashboard", "onboarding", "calendar", "my-day"].includes(
+    page,
+  );
   const account = ["account", "register", "login", "forgot", "reset"].includes(
     page,
   );
@@ -274,9 +278,35 @@ function App() {
         >
           {session.state?.user ? "Account" : "Sign in"}
         </a>
+        {session.state?.user && (
+          <a className="text-sm font-semibold" href="/dashboard">
+            Dashboard
+          </a>
+        )}
         <Theme />
       </header>
-      {account ? (
+      {study ? (
+        session.error ? (
+          <p role="alert">Could not verify session. Reload to retry.</p>
+        ) : !session.state ? (
+          <p>Checking session…</p>
+        ) : !session.state.user ? (
+          <a className="underline" href="/login">
+            Sign in to continue
+          </a>
+        ) : failed ? (
+          <button onClick={() => retry(attempt + 1)}>
+            Retry loading questions
+          </button>
+        ) : data ? (
+          <Study
+            key={JSON.stringify(session.state.user)}
+            questions={data.questions}
+          />
+        ) : (
+          <p>Loading…</p>
+        )
+      ) : account ? (
         <Account session={session} />
       ) : (
         <>

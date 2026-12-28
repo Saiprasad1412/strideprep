@@ -1,3 +1,4 @@
+import { challenge } from "./challenge.js";
 import { Router, json, type Response } from "express";
 import { randomBytes, scrypt, timingSafeEqual, createHash } from "node:crypto";
 import { Prisma, type PrismaClient } from "@prisma/client";
@@ -137,6 +138,7 @@ export function auth(db: PrismaClient, deliver?: Delivery) {
     hash: res.locals.hash as string,
     expiresAt: { gt: new Date() },
   });
+  router.use("/challenge", challenge(db));
   router.get("/session", async (_, res) => {
     const session = await db.session.findFirst({
       where: active(res),

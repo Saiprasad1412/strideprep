@@ -30,6 +30,7 @@ try {
       "GRANT CONNECT ON DATABASE strideprep_dev TO strideprep_runtime",
       "GRANT USAGE ON SCHEMA public TO strideprep_runtime",
       'GRANT SELECT ON "Curriculum","ActiveDay","Slot","Question","Prerequisite" TO strideprep_runtime',
+      'GRANT SELECT,INSERT ON "ChallengeRevision","Completion" TO strideprep_runtime',
       'GRANT SELECT,INSERT ON "User","Preferences" TO strideprep_runtime',
       'GRANT UPDATE ("name","passwordHash") ON "User" TO strideprep_runtime',
       'GRANT UPDATE ("timeZone") ON "Preferences" TO strideprep_runtime',

@@ -91,7 +91,15 @@ export function Account({
         return;
       }
       location.replace(
-        data.user ? "/account" : action === "logout" ? "/" : "/login?updated",
+        data.user
+          ? action === "register"
+            ? "/onboarding"
+            : action === "login"
+              ? "/dashboard"
+              : "/account"
+          : action === "logout"
+            ? "/"
+            : "/login?updated",
       );
     } catch {
       report(

@@ -63,3 +63,42 @@
 .account select {
   @apply bg-transparent border rounded-xl h-12 px-3 text-base font-normal w-full min-w-0 focus:ring-2 focus:ring-emerald-500;
 }
+.study .panel {
+  @apply bg-white dark:bg-white/5 border rounded-3xl p-5 sm:p-7 min-w-0;
+}
+.study h2 {
+  @apply font-bold text-xl tracking-tight;
+}
+.study button,
+.study nav a {
+  @apply rounded-full border px-4 py-2 font-semibold text-sm;
+}
+.study button.primary,
+.study nav a[aria-current] {
+  @apply bg-[#12483b] text-white dark:bg-[#dbfa86] dark:text-[#103c35] border-transparent;
+}
+.study button:disabled {
+  @apply opacity-60;
+}
+.study summary {
+  @apply cursor-pointer font-semibold py-2;
+}
+.study form {
+  @apply flex flex-wrap items-end gap-4 mt-4;
+}
+.study label {
+  @apply grid gap-2 flex-1 min-w-0 basis-48 text-sm font-semibold;
+}
+.study input,
+.study select {
+  @apply bg-transparent border rounded-xl h-12 px-3 w-full min-w-0 text-base font-normal;
+}
+.study .dates button {
+  @apply rounded-lg px-0 min-w-0;
+}
+.study .dates button[aria-pressed="true"] {
+  @apply bg-[#12483b] text-white dark:bg-[#dbfa86] dark:text-[#103c35];
+}
+.study .dates button:disabled {
+  @apply opacity-50 border-transparent;
+}

@@ -14,22 +14,23 @@ model Curriculum {
 }
 
 model Question {
-  version    Int
-  curriculum Curriculum     @relation(fields: [version], references: [version])
-  id         String
-  subject    String
-  sourceDay  Int
-  sourceRow  Int
-  sourceKey  Int
-  concept    String
-  title      String
-  difficulty String
-  url        String
-  extension  String
-  minutes    Int
-  requires   Prerequisite[] @relation("dependent")
-  unlocks    Prerequisite[] @relation("foundation")
-  slots      Slot[]
+  completions Completion[]
+  version     Int
+  curriculum  Curriculum     @relation(fields: [version], references: [version])
+  id          String
+  subject     String
+  sourceDay   Int
+  sourceRow   Int
+  sourceKey   Int
+  concept     String
+  title       String
+  difficulty  String
+  url         String
+  extension   String
+  minutes     Int
+  requires    Prerequisite[] @relation("dependent")
+  unlocks     Prerequisite[] @relation("foundation")
+  slots       Slot[]
 
   @@id([version, id])
   @@unique([version, sourceRow])
@@ -72,8 +73,9 @@ model Slot {
 }
 
 model User {
-  id           String       @id @default(uuid())
-  email        String       @unique
+  revisions    ChallengeRevision[]
+  id           String              @id @default(uuid())
+  email        String              @unique
   name         String
   passwordHash String
   preferences  Preferences?
@@ -102,4 +104,29 @@ model ResetToken {
   userId    String   @unique
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
+}
+
+model ChallengeRevision {
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revision    Int
+  plan        Json
+  action      Json
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  completions Completion[]
+
+  @@id([userId, revision])
+}
+
+model Completion {
+  userId      String
+  run         Int
+  challenge   ChallengeRevision @relation(fields: [userId, run], references: [userId, revision], onDelete: Cascade)
+  version     Int
+  questionId  String
+  question    Question          @relation(fields: [version, questionId], references: [version, id])
+  assigned    DateTime          @db.Date
+  completedAt DateTime          @db.Timestamptz(3)
+
+  @@id([userId, run, questionId])
 }
