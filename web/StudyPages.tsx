@@ -1,8 +1,12 @@
+import { lazy, Suspense } from "react";
+const Insights = lazy(() => import("./Insights"));
+const analysis = page === "analytics";
+const overview = analysis || page === "dashboard";
 import { InterviewSummary } from "./InterviewPages";
 import { useState, useEffect } from "react";
 import { page } from "./AccountPages";
 import { CalendarDays, CheckCircle2, ArrowUpRight } from "lucide-react";
-type Question = {
+export type Question = {
   id: string;
   title: string;
   url: string;
@@ -10,7 +14,8 @@ type Question = {
   subject: string;
   minutes: number;
 };
-type View = {
+export type View = {
+  analytics?: Awaited<ReturnType<typeof import("../api/analytics").analytics>>;
   today: string;
   timeZone: string;
   revision: number;
@@ -59,7 +64,9 @@ export function Study({ questions }: { questions: Question[] }) {
     report("");
     try {
       const path = !action
-        ? ""
+        ? overview
+          ? "/analytics"
+          : ""
         : token
           ? "/confirm"
           : action.type === "complete"
@@ -117,7 +124,7 @@ export function Study({ questions }: { questions: Question[] }) {
   const current = s?.days.find((d) => d.date === today);
   const day =
     s?.days.find((d) => d.day === selected) ??
-    (page === "calendar" ? current : undefined) ??
+    (page === "calendar" || page === "dashboard" ? current : undefined) ??
     next ??
     s?.days.at(-1);
   const title = !s
@@ -169,6 +176,7 @@ export function Study({ questions }: { questions: Question[] }) {
       <nav className="flex flex-wrap gap-2">
         {[
           ["dashboard", "Dashboard"],
+          ["analytics", "Analytics"],
           ["my-day", "My Day"],
           ["calendar", "Calendar"],
           ["core-fundamentals", "Core Fundamentals"],
@@ -186,18 +194,25 @@ export function Study({ questions }: { questions: Question[] }) {
           </a>
         ))}
       </nav>
-      {s && <InterviewSummary key={state.revision} />}
-      {(page === "dashboard" || page === "my-day") && (
+      {s && !overview && <InterviewSummary key={state.revision} />}
+      {page === "my-day" && (
         <a className="underline" href="/smart-revision">
           Smart Revision · {state.reviewCount} due
         </a>
       )}
       <header className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="text-4xl tracking-tight font-bold">{title}</h1>
+        <h1 className="text-4xl tracking-tight font-bold">
+          {analysis ? "Progress analytics" : title}
+        </h1>
         <a href="/account" className="text-sm underline">
           {format(today)} · {timeZone}
         </a>
       </header>
+      {!s && overview && state.analytics && (
+        <Suspense fallback={<p role="status">Loading analytics…</p>}>
+          <Insights state={state} questions={questions} full={analysis} />
+        </Suspense>
+      )}
       <fieldset disabled={busy} className="space-y-5 min-w-0">
         {alert}
         {preview && preview.view.schedule ? (
@@ -298,37 +313,47 @@ export function Study({ questions }: { questions: Question[] }) {
                 <p className="text-xl font-semibold my-2">{format(s.finish)}</p>
                 {s.paused
                   ? "If you resume tomorrow"
-                  : "Started or planned for " + format(s.start)}
+                  : "Start · " + format(s.start)}
               </div>
+              {overview && (
+                <div className="sm:col-span-2">
+                  <div className="rounded-full h-2 bg-white/20 overflow-hidden">
+                    <div
+                      className="bg-[#dbfa86] h-full rounded-full"
+                      style={{
+                        width: (100 * done.length) / tasks.length + "%",
+                      }}
+                    />
+                  </div>
+                  {!analysis && (
+                    <div className="flex flex-wrap mt-5 gap-3 items-center justify-between">
+                      <span>
+                        {current && !s.paused
+                          ? "Today · " +
+                            current.tasks.filter((t) => !t.completedAt).length +
+                            " questions remaining"
+                          : "View your preparation plan"}
+                      </span>
+                      <a
+                        href={current && !s.paused ? "#tasks" : "/calendar"}
+                        className="rounded-full px-5 py-2 bg-[#dbfa86] text-[#103c35] font-semibold"
+                      >
+                        {current && !s.paused
+                          ? "Open tasks ↓"
+                          : "Open calendar ↗"}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
-            {page !== "calendar" && page !== "my-day" && (
-              <div className="grid sm:grid-cols-2 gap-4">
-                {["DSA", "SQL"].map((subject) => {
-                  const total = questions.filter(
-                    (q) => q.subject === subject,
-                  ).length;
-                  const count = done.filter(
-                    (t) => byId.get(t.id)?.subject === subject,
-                  ).length;
-                  return (
-                    <div key={subject} className="panel">
-                      <h2>
-                        {subject}{" "}
-                        <span className="float-right">
-                          {count} / {total}
-                        </span>
-                      </h2>
-                      <progress
-                        className="w-full accent-emerald-600 mt-3"
-                        value={count}
-                        max={total}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+            {overview && state.analytics && (
+              <Suspense fallback={<p role="status">Loading analytics…</p>}>
+                <Insights state={state} questions={questions} full={analysis} />
+              </Suspense>
             )}
+            {page === "dashboard" && <InterviewSummary key={state.revision} />}
             {page === "calendar" && (
               <div className="panel space-y-4 break-words">
                 <h2>Study dates</h2>
@@ -369,10 +394,15 @@ export function Study({ questions }: { questions: Question[] }) {
                 ))}
               </div>
             )}
-            {day && (
+            {!analysis && day && (
               <div className="panel space-y-4 break-words">
-                <h2>
-                  {day === next ? "Next unfinished · " : ""}Day {day.day} of 90
+                <h2 id="tasks" tabIndex={-1}>
+                  {page === "dashboard" && day === current
+                    ? "Today · "
+                    : day === next
+                      ? "Next unfinished · "
+                      : ""}
+                  Day {day.day} of 90
                 </h2>
                 <p>
                   {format(day.date)} ·{" "}
@@ -463,55 +493,57 @@ export function Study({ questions }: { questions: Question[] }) {
                 )}
               </div>
             )}
-            <div className="panel space-y-5">
-              <h2>Manage challenge</h2>
-              <div className="flex gap-3 flex-wrap">
-                {next && (
-                  <button
-                    onClick={() =>
-                      request({ type: s.paused ? "resume" : "pause" })
-                    }
-                  >
-                    {s.paused ? "Resume" : "Pause"}
-                  </button>
+            {!analysis && (
+              <div className="panel space-y-5">
+                <h2>Manage challenge</h2>
+                <div className="flex gap-3 flex-wrap">
+                  {next && (
+                    <button
+                      onClick={() =>
+                        request({ type: s.paused ? "resume" : "pause" })
+                      }
+                    >
+                      {s.paused ? "Resume" : "Pause"}
+                    </button>
+                  )}
+                  {s.undo && (
+                    <button onClick={() => request({ type: "undo" })}>
+                      Undo skip · {format(s.undo)}
+                    </button>
+                  )}
+                </div>
+                {next && !s.paused && (
+                  <details>
+                    <summary>Plan a break</summary>
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const f = new FormData(e.currentTarget);
+                        request({
+                          type: "break",
+                          date: String(f.get("date")),
+                          end: String(f.get("end")),
+                        });
+                      }}
+                    >
+                      <label>
+                        From
+                        <input type="date" required name="date" min={today} />
+                      </label>
+                      <label>
+                        Through
+                        <input type="date" required name="end" min={today} />
+                      </label>
+                      <button>Preview break</button>
+                    </form>
+                  </details>
                 )}
-                {s.undo && (
-                  <button onClick={() => request({ type: "undo" })}>
-                    Undo skip · {format(s.undo)}
-                  </button>
-                )}
-              </div>
-              {next && !s.paused && (
                 <details>
-                  <summary>Plan a break</summary>
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      const f = new FormData(e.currentTarget);
-                      request({
-                        type: "break",
-                        date: String(f.get("date")),
-                        end: String(f.get("end")),
-                      });
-                    }}
-                  >
-                    <label>
-                      From
-                      <input type="date" required name="date" min={today} />
-                    </label>
-                    <label>
-                      Through
-                      <input type="date" required name="end" min={today} />
-                    </label>
-                    <button>Preview break</button>
-                  </form>
+                  <summary>Restart challenge</summary>
+                  {start}
                 </details>
-              )}
-              <details>
-                <summary>Restart challenge</summary>
-                {start}
-              </details>
-            </div>
+              </div>
+            )}
           </>
         )}
       </fieldset>

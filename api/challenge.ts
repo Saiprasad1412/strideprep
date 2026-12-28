@@ -1,3 +1,4 @@
+import { analytics } from "./analytics.js";
 import { interviews, interviewBody } from "./interviews.js";
 import { practice, practiceBody } from "./practice.js";
 import { Router } from "express";
@@ -27,12 +28,23 @@ const body = z
 export function challenge(db: PrismaClient) {
   const router = Router({ strict: true, caseSensitive: true });
   router.all(
-    ["/", "/preview", "/confirm", "/complete", "/practice", "/interviews"],
+    [
+      "/",
+      "/analytics",
+      "/preview",
+      "/confirm",
+      "/complete",
+      "/practice",
+      "/interviews",
+    ],
     async (req, res) => {
+      const insights = req.path === "/analytics";
+      if (insights && req.method !== "GET") return res.sendStatus(405);
       const interview = req.path === "/interviews";
       const personal = req.path === "/practice";
       const read =
-        (interview || personal || req.path === "/") && req.method === "GET";
+        (insights || interview || personal || req.path === "/") &&
+        req.method === "GET";
       const parsed = body.safeParse(req.body);
       if (
         Object.keys(req.query).length ||
@@ -219,6 +231,10 @@ export function challenge(db: PrismaClient) {
           }
           return {
             status: 200,
+            analytics:
+              insights || (input && req.path !== "/preview")
+                ? await analytics(tx, userId, today, timeZone)
+                : undefined,
             reviewCount: await tx.practiceItem.count({
               where: { userId, due: { lte: new Date(today) } },
             }),

@@ -27,6 +27,17 @@ export async function practiceChecks(a: string, b: string) {
   await app.get(path).expect(401);
   await app.post(path).set("Cookie", a).send({}).expect(403);
   expect(view.items[0].state).toBe("Solved");
+  const report = base + "/analytics";
+  const empty = (await get(b, report)).analytics;
+  expect(empty).toMatchObject({
+    current: 0,
+    longest: 0,
+    topics: [],
+    reviewed: 0,
+    mocks: 0,
+  });
+  expect(empty.days.every((d: { count: number }) => d.count === 0)).toBe(true);
+  const baseline = (await get(a, report)).analytics.days.at(-1).count;
   const id = view.eligible[1],
     future = snapshot().days[89].ids[0];
   const details = {
@@ -59,6 +70,16 @@ export async function practiceChecks(a: string, b: string) {
     due: plus(view.today),
   });
   expect(item().events).toHaveLength(2);
+  const real = await get(a, report);
+  expect(real.analytics.days.at(-1).count).toBe(baseline + 3);
+  expect(
+    real.analytics.topics.reduce(
+      (n: number, t: { weak: number }) => n + t.weak,
+      0,
+    ),
+  ).toBe(2);
+  expect(real.schedule).toEqual(after.schedule);
+  expect((await get(b, report)).analytics).toEqual(empty);
   await save({ ...attempt, state: "Needs Revision" });
   expect(view.weak.length).toBeGreaterThan(0);
   await save({ type: "settings", daily: 1, intervals: [1, 3, 7, 14, 30] });

@@ -105,3 +105,19 @@
 .practice textarea {
   @apply bg-transparent border rounded-xl p-3 w-full min-w-0 text-base font-normal min-h-28;
 }
+.study :focus-visible {
+  outline: 3px solid #0d9980;
+  outline-offset: 3px;
+}
+.coverage {
+  @apply appearance-none w-full h-2 overflow-hidden rounded-full bg-emerald-950/10 dark:bg-white/15;
+}
+.coverage::-webkit-progress-bar {
+  background: transparent;
+}
+.coverage::-webkit-progress-value {
+  @apply rounded-full bg-emerald-600 dark:bg-lime-300;
+}
+.coverage::-moz-progress-bar {
+  @apply rounded-full bg-emerald-600 dark:bg-lime-300;
+}

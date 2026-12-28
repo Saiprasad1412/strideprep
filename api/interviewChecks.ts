@@ -130,6 +130,17 @@ export async function interviewChecks(a: string, b: string) {
     vi.useRealTimers();
   }
   expect((await send(result)).body.attempt).toEqual(saved.attempt);
+  const url = base + "/analytics";
+  await app.get(url).expect(401);
+  const first = (await get(a, url)).analytics,
+    second = (await get(b, url)).analytics;
+  expect(first).toMatchObject({ mocks: 2, correct: 1, total: 2 });
+  expect(first.ratings[1].count).toBe(2);
+  expect(first.subjects).toHaveLength(7);
+  expect(first.subjects[0].done).toBe(1);
+  expect(first.reviewed).toBeGreaterThan(0);
+  expect(second).toMatchObject({ mocks: 0, correct: 0, total: 0 });
+  expect(second.subjects[0].done).toBe(0);
   expect((await get(b)).history).toEqual([]);
   expect(
     (await get(b, practice)).items.some((i: { id: string }) =>

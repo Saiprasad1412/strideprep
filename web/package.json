@@ -8,17 +8,19 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "lucide-react": "0.562.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "lucide-react": "0.562.0"
+    "react-is": "19.2.4",
+    "recharts": "3.7.0"
   },
   "devDependencies": {
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "vite": "6.4.3",
     "@vitejs/plugin-react": "4.7.0",
-    "tailwindcss": "3.4.19",
+    "autoprefixer": "10.4.23",
     "postcss": "8.5.10",
-    "autoprefixer": "10.4.23"
+    "tailwindcss": "3.4.19",
+    "vite": "6.4.3"
   }
 }

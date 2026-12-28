@@ -245,7 +245,9 @@ function App() {
   const study =
     interviews ||
     personal ||
-    ["dashboard", "onboarding", "calendar", "my-day"].includes(page);
+    ["dashboard", "analytics", "onboarding", "calendar", "my-day"].includes(
+      page,
+    );
   const account = ["account", "register", "login", "forgot", "reset"].includes(
     page,
   );
