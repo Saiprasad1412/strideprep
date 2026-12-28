@@ -13,6 +13,7 @@ type View = {
   today: string;
   timeZone: string;
   revision: number;
+  reviewCount: number;
   progressToken: string;
   token?: string;
   schedule: null | {
@@ -169,6 +170,9 @@ export function Study({ questions }: { questions: Question[] }) {
           ["dashboard", "Dashboard"],
           ["my-day", "My Day"],
           ["calendar", "Calendar"],
+          ["dsa", "DSA Practice"],
+          ["sql", "SQL Practice"],
+          ["smart-revision", "Smart Revision"],
         ].map(([url, label]) => (
           <a
             key={url}
@@ -179,6 +183,11 @@ export function Study({ questions }: { questions: Question[] }) {
           </a>
         ))}
       </nav>
+      {(page === "dashboard" || page === "my-day") && (
+        <a className="underline" href="/smart-revision">
+          Smart Revision · {state.reviewCount} due
+        </a>
+      )}
       <header className="flex flex-wrap items-end justify-between gap-2">
         <h1 className="text-4xl tracking-tight font-bold">{title}</h1>
         <a href="/account" className="text-sm underline">

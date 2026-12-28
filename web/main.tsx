@@ -1,3 +1,4 @@
+import { Practice, routes } from "./PracticePages";
 import { Study } from "./StudyPages";
 import { Account, useSession, page } from "./AccountPages";
 import { useState, useEffect } from "react";
@@ -233,9 +234,11 @@ function Library({ data }: { data: Catalog }) {
 
 function App() {
   const session = useSession();
-  const study = ["dashboard", "onboarding", "calendar", "my-day"].includes(
-    page,
-  );
+  const personal = Object.hasOwn(routes, page);
+  const Pages = personal ? Practice : Study;
+  const study =
+    personal ||
+    ["dashboard", "onboarding", "calendar", "my-day"].includes(page);
   const account = ["account", "register", "login", "forgot", "reset"].includes(
     page,
   );
@@ -299,7 +302,7 @@ function App() {
             Retry loading questions
           </button>
         ) : data ? (
-          <Study
+          <Pages
             key={JSON.stringify(session.state.user)}
             questions={data.questions}
           />

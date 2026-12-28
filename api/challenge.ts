@@ -1,3 +1,4 @@
+import { practice, practiceBody } from "./practice.js";
 import { Router } from "express";
 import { randomBytes, createHmac } from "node:crypto";
 import { z } from "zod";
@@ -24,123 +25,189 @@ const body = z
   .strict();
 export function challenge(db: PrismaClient) {
   const router = Router({ strict: true, caseSensitive: true });
-  router.all(["/", "/preview", "/confirm", "/complete"], async (req, res) => {
-    const read = req.path === "/" && req.method === "GET";
-    const parsed = body.safeParse(req.body);
-    if (
-      Object.keys(req.query).length ||
-      (!read && (req.method !== "POST" || req.path === "/" || !parsed.success))
-    )
-      return res.status(400).json({ error: "Check your request." });
-    const input = read ? undefined : parsed.data;
-    try {
-      const result = await db.$transaction(async (tx) => {
-        const hash = res.locals.hash as string;
-        const session = await tx.session.findUnique({ where: { hash } });
-        if (!session) return { status: 401, error: "Sign in first." };
-        const { userId } = session;
-        await tx.$queryRaw`SELECT id FROM "User" WHERE id=${userId} FOR UPDATE`;
-        const now = new Date();
-        if (
-          !(await tx.session.findFirst({
-            where: { hash, userId, expiresAt: { gt: now } },
-          }))
-        )
-          return { status: 401, error: "Sign in again." };
-        const { timeZone } = await tx.preferences.findUniqueOrThrow({
-          where: { userId },
-        });
-        const today = localDay(timeZone, now);
-        const last = await tx.challengeRevision.findFirst({
-          where: { userId },
-          orderBy: { revision: "desc" },
-        });
-        let revision = last?.revision ?? 0;
-        let plan = last?.plan as Plan | null;
-        let done: Done = {};
-        if (plan)
-          for (const c of await tx.completion.findMany({
-            where: { userId, run: plan.run },
-          })) {
-            done[c.questionId] = {
-              assigned: c.assigned.toISOString().slice(0, 10),
-              completedAt: c.completedAt.toISOString(),
-            };
-          }
-        const progressToken = () =>
-          createHmac("sha256", key)
-            .update(JSON.stringify([userId, revision, timeZone, today]))
-            .digest("hex");
-        let token: string | undefined;
-        if (input) {
-          const { action } = input;
-          const conflict = {
-            status: 409,
-            error: "Schedule changed. Reload and review again.",
-          };
+  router.all(
+    ["/", "/preview", "/confirm", "/complete", "/practice"],
+    async (req, res) => {
+      const personal = req.path === "/practice";
+      const read = (personal || req.path === "/") && req.method === "GET";
+      const parsed = body.safeParse(req.body);
+      if (
+        Object.keys(req.query).length ||
+        (!read &&
+          (req.method !== "POST" ||
+            req.path === "/" ||
+            !(personal ? practiceBody.safeParse(req.body) : parsed).success))
+      )
+        return res.status(400).json({ error: "Check your request." });
+      const input = read ? undefined : parsed.data;
+      try {
+        const result = await db.$transaction(async (tx) => {
+          const hash = res.locals.hash as string;
+          const session = await tx.session.findUnique({ where: { hash } });
+          if (!session) return { status: 401, error: "Sign in first." };
+          const { userId } = session;
+          await tx.$queryRaw`SELECT id FROM "User" WHERE id=${userId} FOR UPDATE`;
+          const now = new Date();
           if (
-            input.revision !== revision ||
-            (action.type === "complete" && input.token !== progressToken())
+            !(await tx.session.findFirst({
+              where: { hash, userId, expiresAt: { gt: now } },
+            }))
           )
-            return conflict;
-          if (req.path === "/preview" && input.token)
-            throw new Invalid("Invalid preview.");
-          if ((req.path === "/complete") !== (action.type === "complete"))
-            throw new Invalid("Use the correct action.");
-          const signature = createHmac("sha256", key)
-            .update(JSON.stringify([userId, revision, timeZone, today, action]))
-            .digest("hex");
-          if (
-            action.type !== "complete" &&
-            req.path !== "/preview" &&
-            signature !== input.token
-          )
-            return conflict;
-          const next = apply(
-            plan,
-            done,
-            action,
-            today,
-            revision + 1,
-            template,
-            now,
-          );
-          plan = next.plan;
-          done = next.done;
-          if (req.path === "/preview") token = signature;
-          else {
+            return { status: 401, error: "Sign in again." };
+          const { timeZone } = await tx.preferences.findUniqueOrThrow({
+            where: { userId },
+          });
+          const today = localDay(timeZone, now);
+          const last = await tx.challengeRevision.findFirst({
+            where: { userId },
+            orderBy: { revision: "desc" },
+          });
+          let revision = last?.revision ?? 0;
+          let plan = last?.plan as Plan | null;
+          let done: Done = {};
+          if (plan)
+            for (const c of await tx.completion.findMany({
+              where: { userId, run: plan.run },
+            })) {
+              done[c.questionId] = {
+                assigned: c.assigned.toISOString().slice(0, 10),
+                completedAt: c.completedAt.toISOString(),
+              };
+            }
+          const progressToken = () =>
+            createHmac("sha256", key)
+              .update(JSON.stringify([userId, revision, timeZone, today]))
+              .digest("hex");
+          const record = async (id: string) => {
+            const action = { type: "complete" as const, id };
+            const next = apply(
+              plan,
+              done,
+              action,
+              today,
+              revision + 1,
+              template,
+              now,
+            );
+            plan = next.plan;
+            done = next.done;
             await tx.challengeRevision.create({
               data: { userId, revision: ++revision, plan, action },
             });
-            if (action.type === "complete")
-              await tx.completion.create({
-                data: {
-                  userId,
-                  run: plan.run,
-                  version,
-                  questionId: action.id,
-                  assigned: new Date(done[action.id].assigned + "T00:00:00Z"),
-                  completedAt: now,
-                },
-              });
+            await tx.completion.create({
+              data: {
+                userId,
+                run: plan.run,
+                version,
+                questionId: id,
+                assigned: new Date(done[id].assigned),
+                completedAt: now,
+              },
+            });
+          };
+          if (personal) {
+            const eligible = () => {
+              const current =
+                plan && !plan.paused
+                  ? calendar(plan, done, today, template).days.find((d) =>
+                      d.tasks.some((t) => !t.completedAt),
+                    )
+                  : null;
+              return current && current.date <= today
+                ? current.tasks.filter((t) => !t.completedAt).map((t) => t.id)
+                : [];
+            };
+            const result = await practice(
+              tx,
+              userId,
+              today,
+              now,
+              progressToken,
+              eligible(),
+              record,
+              read ? undefined : practiceBody.parse(req.body),
+            );
+            return { ...result, eligible: eligible(), timeZone };
           }
-        }
-        return {
-          status: 200,
-          progressToken: progressToken(),
-          today,
-          timeZone,
-          revision,
-          token,
-          schedule: plan ? calendar(plan, done, today, template) : null,
-        };
-      });
-      return res.status(result.status).json(result);
-    } catch (e) {
-      if (e instanceof Invalid)
-        return res.status(400).json({ error: e.message });
-      throw e;
-    }
-  });
+          let token: string | undefined;
+          if (input) {
+            const { action } = input;
+            const conflict = {
+              status: 409,
+              error: "Schedule changed. Reload and review again.",
+            };
+            if (
+              input.revision !== revision ||
+              (action.type === "complete" && input.token !== progressToken())
+            )
+              return conflict;
+            if (req.path === "/preview" && input.token)
+              throw new Invalid("Invalid preview.");
+            if ((req.path === "/complete") !== (action.type === "complete"))
+              throw new Invalid("Use the correct action.");
+            const signature = createHmac("sha256", key)
+              .update(
+                JSON.stringify([userId, revision, timeZone, today, action]),
+              )
+              .digest("hex");
+            if (
+              action.type !== "complete" &&
+              req.path !== "/preview" &&
+              signature !== input.token
+            )
+              return conflict;
+            if (action.type === "complete") {
+              await record(action.id);
+              await practice(
+                tx,
+                userId,
+                today,
+                now,
+                progressToken,
+                [],
+                record,
+                undefined,
+                action.id,
+              );
+            } else {
+              const next = apply(
+                plan,
+                done,
+                action,
+                today,
+                revision + 1,
+                template,
+                now,
+              );
+              plan = next.plan;
+              done = next.done;
+              if (req.path === "/preview") token = signature;
+              else
+                await tx.challengeRevision.create({
+                  data: { userId, revision: ++revision, plan, action },
+                });
+            }
+          }
+          return {
+            status: 200,
+            reviewCount: await tx.practiceItem.count({
+              where: { userId, due: { lte: new Date(today) } },
+            }),
+            progressToken: progressToken(),
+            today,
+            timeZone,
+            revision,
+            token,
+            schedule: plan ? calendar(plan, done, today, template) : null,
+          };
+        });
+        return res.status(result.status).json(result);
+      } catch (e) {
+        if (e instanceof Invalid)
+          return res.status(400).json({ error: e.message });
+        throw e;
+      }
+    },
+  );
   return router;
 }

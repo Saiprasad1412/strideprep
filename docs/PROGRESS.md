@@ -110,3 +110,28 @@ npm.cmd test passed 5 Node and 9 Vitest tests, zero skipped. Domain checks inclu
 No supported Playwright installation found in this workspace. Actual browser interaction, responsive layout and theme QA remain pending for parent review. Next milestone covers dedicated practice, expanded dashboard and revision, followed by mocks and core subjects. Wait for Sai's complete preview before GitHub or deployment.
 
 Independent browser QA: synthetic registration/onboarding, start preview and confirmation, mark one question solved, partial skip preview (27 Mar to 28 Mar 2027), confirmation preserved 1/424 and moved four remaining tasks, undo restored 27 Mar without losing the completion. Calendar and 390px layout rendered without horizontal overflow. Logged out and removed only the exact synthetic QA account. All 14 tests and typechecks rerun. Sunday markers remain reservations only.
+
+## 2026-12-28 — Milestone 5 practice and Smart Revision
+
+Based on 604a70a. Uncommitted for parent verification. Reuse the local servers above. The API watcher briefly paused for a locked Prisma DLL. Restored api/server.ts byte for byte and verified health. No publication, external delivery or deployment.
+
+### Local walkthrough
+
+- Sign in at http://127.0.0.1:5173/login. Dashboard and My Day link to /dsa, /sql and /smart-revision and show a database count of due reviews. Practice navigation also connects /bookmarks, /mistake-notebook and /flashcards.
+- Filter by Due in My Day. Record a status and confidence from 1 to 5. Save details separately to bookmark or edit private notes and mistakes without adding an attempt. Clear mistake text to remove the notebook entry. Original URLs and SQL extensions come from the unchanged catalog.
+- Solved on an eligible task writes the same account/run/question completion as My Day. My Day solves also record practice. All other attempts stay personal, including future work, paused runs and repeated solves. Practice persists through restarts. Changing status never undoes a challenge completion.
+- First solve schedules step one. Existing due dates survive further solves. Needs Revision and new user-authored concept cards enter today's queue. Reviews use local calendar labels. Again resets to tomorrow, Hard backs up one step with a floor at step one, Good advances one and Easy advances two. Default steps are 1, 3, 7, 14 and 30 days. Choose five increasing values from 1 to 365. The default daily cap is 10, adjustable from 1 to 50. Overdue work remains visible oldest first. The seven-day outlook counts existing due dates. Weak topics count questions with a latest entry in the last 30 local days of Again, Hard, Needs Revision or confidence at most 2.
+
+### Storage and verification
+
+Applied only 202612280004_practice to isolated 127.0.0.1:55433/strideprep_dev. ReviewSettings, PracticeItem and append-only PracticeEvent use account keys and cascade on fixture deletion. Migration imports previous challenge solves. Runtime has SELECT and INSERT plus column-specific UPDATE only on settings and items. No submitted code execution, grading or external content imports.
+
+GET /api/auth/challenge/practice returns account items, history, queue inputs, eligibility, token and practice revision. POST the token, revision and a strict action of type details, attempt, card, review or settings. Existing Origin, JSON, rate limits, session recheck and account row lock apply. Stale or duplicate writes return 409. Reload after conflicts. The practice view currently loads full personal history and displays lists in batches of 15. Consider server pagination for long histories.
+
+Both typechecks and production builds passed. npm.cmd test passed five Node and ten Vitest tests with no skips. Extended the existing two example.invalid session fixtures with exact teardown. Covered concurrent attempts and reviews, isolation, CSRF, settings, flashcard edits, PostgreSQL history, calendar identity, Kolkata midnight, DST arithmetic, overdue retention and exact catalog/template equality. HTTP smoke checks returned 200 for six routes and 401 for anonymous practice. Parent browser checks remain pending for interactive flows, layouts and both themes.
+
+### Next milestone 6
+
+Build Core Fundamentals for OOP, DBMS, OS, networks and Git, communication exercises and HR preparation with personal progress. Implement the Sunday mock interview system with at least 14 original sets across six modes, timers, autosave, navigation, retakes, history, objective grading, transparent subjective rubrics, explanations and weak-area review tasks. Extend dashboard analytics with streaks, heatmap, weekly trends, workload, difficulty, topic, core and mock breakdowns from persisted events. Keep the immutable question schedule and verify account isolation. Complete local preview and obtain approval before GitHub or deployment.
+
+Independent browser QA: synthetic account started challenge, filtered DSA, saved a private note/mistake/bookmark, verified persistence in Bookmarks, marked Needs Revision with confidence 2, saw 1 due/reviewed Good and next due tomorrow, made an original concept flashcard that entered today's due queue. Dark mobile Smart Revision 390px rendered without overflow. Logged out and removed exact QA account. All 15 tests and typechecks rerun.

@@ -132,7 +132,7 @@ export function auth(db: PrismaClient, deliver?: Delivery) {
           .json({ error: "Too many requests. Try again in 10 minutes." });
       next();
     },
-    json({ limit: "4kb" }),
+    json({ limit: "20kb" }),
   );
   const active = (res: Response) => ({
     hash: res.locals.hash as string,

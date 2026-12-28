@@ -1,3 +1,4 @@
+import { practiceChecks } from "./practiceChecks.js";
 import { challengeChecks } from "./challengeChecks.js";
 import { test, expect, afterAll } from "vitest";
 import request from "supertest";
@@ -87,6 +88,7 @@ test.skipIf(!process.env.DATABASE_URL)(
         await post("register", { ...account, email: second }).expect(200),
       );
       await challengeChecks(a, b);
+      await practiceChecks(a, b);
       const profile = { name: "Changed", timeZone: "Asia/Kolkata" };
       await post(
         "profile",

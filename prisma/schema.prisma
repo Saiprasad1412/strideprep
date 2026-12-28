@@ -14,6 +14,7 @@ model Curriculum {
 }
 
 model Question {
+  items       PracticeItem[]
   completions Completion[]
   version     Int
   curriculum  Curriculum     @relation(fields: [version], references: [version])
@@ -73,6 +74,8 @@ model Slot {
 }
 
 model User {
+  items        PracticeItem[]
+  settings     ReviewSettings?
   revisions    ChallengeRevision[]
   id           String              @id @default(uuid())
   email        String              @unique
@@ -129,4 +132,52 @@ model Completion {
   completedAt DateTime          @db.Timestamptz(3)
 
   @@id([userId, run, questionId])
+}
+
+model ReviewSettings {
+  userId    String @id
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revision  Int    @default(0)
+  daily     Int    @default(10)
+  intervals Int[]  @default([1, 3, 7, 14, 30])
+}
+
+model PracticeItem {
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String
+  version    Int?
+  questionId String?
+  question   Question?       @relation(fields: [version, questionId], references: [version, id])
+  prompt     String?
+  answer     String?
+  state      String          @default("Not Started")
+  notes      String          @default("")
+  bookmark   Boolean         @default(false)
+  mistake    String          @default("")
+  confidence Int?
+  due        DateTime?       @db.Date
+  stage      Int             @default(-1)
+  events     PracticeEvent[]
+
+  @@id([userId, id])
+  @@unique([userId, version, questionId])
+  @@index([userId, due])
+}
+
+model PracticeEvent {
+  userId     String
+  itemId     String
+  item       PracticeItem @relation(fields: [userId, itemId], references: [userId, id], onDelete: Cascade)
+  revision   Int
+  at         DateTime     @db.Timestamptz(3)
+  day        DateTime     @db.Date
+  state      String?
+  confidence Int?
+  rating     String?
+  nextDue    DateTime?    @db.Date
+
+  @@id([userId, revision])
+  @@index([userId, itemId, revision])
+  @@index([userId, day])
 }
