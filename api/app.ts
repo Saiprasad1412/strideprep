@@ -1,3 +1,5 @@
+import { auth, type Delivery } from "./auth.js";
+import { db } from "./data.js";
 import express, { type ErrorRequestHandler } from "express";
 import helmet from "helmet";
 import { z } from "zod";
@@ -10,9 +12,10 @@ const query = z
       .optional(),
   })
   .strict();
-export function createApp(load: () => Promise<Catalog>) {
+export function createApp(load: () => Promise<Catalog>, delivery?: Delivery) {
   const app = express();
   app.use(helmet());
+  app.use("/api/auth", auth(db, delivery));
   app.get("/api/health", (_, res) => {
     res.json({ status: "ok" });
   });

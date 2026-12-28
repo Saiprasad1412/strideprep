@@ -5,6 +5,7 @@ export default defineConfig({
   server: {
     host: "127.0.0.1",
     strictPort: true,
+    fs: { allow: [".", "../node_modules"] },
     proxy: { "/api": "http://127.0.0.1:3001" },
   },
 });

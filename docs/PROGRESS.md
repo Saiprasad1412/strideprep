@@ -53,3 +53,36 @@ Open http://127.0.0.1:5173/ with the API proxied to 127.0.0.1 port 3001. GET /ap
 Browser visual and interaction checks for responsive layouts, theme persistence, filters, links and error recovery remain pending. Provider availability and current difficulty ratings remain unverified. The application currently uses the local cluster owner for development. Separate runtime privileges and production hardening remain future work. Auth and account data, scheduling changes, mocks, revision and additional subjects are deferred.
 
 Independent browser verification: rendered local landing and 424-question catalog; DSA + Two Sum + Easy filter returned exactly one matching assignment. Corrected dark root background/text; reload retained dark theme, light switch worked, 390px mobile viewport had no horizontal overflow. Both typechecks, builds and all 8 tests rerun after fix. Full account-dependent browser acceptance remains pending.
+
+## 2026-12-28 — Milestone 3 local accounts
+
+Based on 92d70b3. Uncommitted for parent review. No remote, deployment, OAuth or external email. Sai should review the complete interactive app locally before publication.
+
+### Preview and startup
+
+Open http://127.0.0.1:5173/register or /login. Use a synthetic address under example.invalid and a unique test passphrase. Account settings at /account save display name and study time zone (initially UTC). Theme stays device-local. /forgot explains disabled delivery and /reset accepts a code. No account fixtures remain.
+
+Reuse existing servers on 5173 and 3001. When stopped, from D:\StridePrep dot-source scripts/local.ps1 and run npm.cmd run dev with the isolated cluster running. Use exactly 127.0.0.1 in the browser. Do not run generate with the API holding the Prisma DLL on Windows. Stop the project watcher first if regeneration is needed.
+
+### Database and files
+
+- prisma/schema.prisma and prisma/migrations/202612280002_accounts/migration.sql add User, Preferences, Session and ResetToken. Reviewed before deploy. Only new tables, indexes and cascading account foreign keys. Original applied migration unchanged. Both applied, none pending. No reset or restore required. Preserve the cluster and ignored credentials. Before any future destructive change, back up the local database and validate a separate restore with explicit authorization.
+- scripts/local.ps1, scripts/runtime.mjs, package.json and .env.example separate credentials. Only 127.0.0.1:55433/strideprep_dev under D:/StridePrep/.local/pg. Already configured here. Root .env uses strideprep_runtime. Ignored .local/owner.env supplies DATABASE_URL for npm.cmd run migrate and npm.cmd run seed, seed regression and synthetic fixture cleanup. Never copy owner credentials into the web or API environment.
+- Fresh isolated local setup only, after creating the database and private owner file, run generate, migrate, seed, then node scripts/runtime.mjs once. Requires the dedicated local cluster administrator. It checks the data directory, creates a random SCRAM login, restricts public creation/temp privileges here, writes ignored .local/runtime.env and replaces .env. Never rerun on the existing cluster or use on a shared server. Catalog SELECT only, user/preference read and insert with column-specific updates, session/reset read, insert and delete. Authorization between accounts is enforced by the API.
+- api/app.ts, auth.ts, data.ts and server.ts implement the API and local runtime guard. api/auth.test.ts and catalog.test.ts verify behavior. web/main.tsx, AccountPages.tsx, style.css and vite.config.ts implement navigation, forms and restricted Vite filesystem access. Keep component filenames distinct from browser routes.
+
+### API and limitations
+
+GET /api/auth/session returns user or null and recovery availability. POST JSON under /api/auth/ requires the configured exact Origin. register takes name, email and password. login takes email and password. profile takes name and timeZone. password takes currentPassword and password. logout and revoke take empty objects for current and all devices respectively. forgot takes email. reset takes token and password. Password changes and resets invalidate all sessions and reset codes. Session identity determines the account.
+
+Salted scrypt uses N=131072, r=8, p=1. Only SHA-256 digests of opaque random tokens are persisted. Sessions expire after seven days, reset codes after 15 minutes. Cookies are HttpOnly and SameSite=Lax with Secure and host prefix in production. Production requires HTTPS APP_ORIGIN. Delivery is injected only in tests. No provider or real email verification. Local per-process IP limits allow 60 writes per ten minutes and 10 per sensitive operation. Shared limits, expiry housekeeping, provider integration and production hosting remain future work.
+
+### Verification
+
+- npm.cmd run typecheck and npm.cmd run build passed for API and web. Vite transformed 1701 modules. npm.cmd test passed 5 Node and 6 Vitest/Supertest tests, zero skipped. Concurrent reset returned one 200 and one 400. Verified runtime restrictions, isolation, invalid input, origin, throttle, expiry and revocation.
+- Prisma generation, migration status and owner seed passed. Two seed reruns plus exact proxied catalog equality with catalog.json and schedule.json confirmed all 424 questions and 90 ordered days.
+- Headless Chrome at 390px verified registration, account, no horizontal overflow on both, saved time zone, theme toggle and persistence, logout, login, persisted preference and global sign-out. Fixed Vite /account module collision. All six page URLs returned HTML 200. Synthetic users cleaned up, zero remaining. Full desktop and tablet visual acceptance pending.
+
+### Next bounded milestone 4
+
+Implement authenticated flexible challenge dates and skip/reschedule only. Use the account time zone, 90 active days, immediate/future start, pause/resume, planned breaks, confirmed restart and projected finish. Preview and confirm changes, preserve completed tasks, carry unfinished work in order, support consecutive and partial skips and undo. Test timezone boundaries, user isolation, Sunday mock alignment, hard caps and exact task preservation. Keep dashboards, full mock content, revision and publication separate.

@@ -1,3 +1,4 @@
+import { Account, useSession, page } from "./AccountPages";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -230,11 +231,16 @@ function Library({ data }: { data: Catalog }) {
 }
 
 function App() {
+  const session = useSession();
+  const account = ["account", "register", "login", "forgot", "reset"].includes(
+    page,
+  );
   const [data, set] = useState<Catalog>(),
     [failed, fail] = useState(false),
     [attempt, retry] = useState(0);
   useEffect(() => {
     fail(false);
+    if (account) return;
     fetch("/api/catalog", { signal: AbortSignal.timeout(10000) })
       .then((res) => {
         if (!res.ok) throw Error();
@@ -245,8 +251,11 @@ function App() {
   }, [attempt]);
   return (
     <main className="max-w-6xl mx-auto px-5 pb-20">
-      <header className="flex items-center gap-5 py-6">
-        <div className="mr-auto flex items-center gap-2 font-bold tracking-tight text-xl">
+      <header className="flex items-center flex-wrap gap-3 sm:gap-5 py-6">
+        <a
+          href="/"
+          className="mr-auto flex items-center gap-2 font-bold tracking-tight text-xl"
+        >
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
             <rect width="34" height="34" rx="10" fill="#12483b" />
             <path
@@ -255,57 +264,74 @@ function App() {
             />
           </svg>
           StridePrep
-        </div>
-        <a className="text-sm font-semibold" href="#catalog">
+        </a>
+        <a className="text-sm font-semibold" href="/#catalog">
           Catalog
+        </a>
+        <a
+          className="border rounded-full px-3 py-2 text-sm font-semibold"
+          href={session.state?.user ? "/account" : "/login"}
+        >
+          {session.state?.user ? "Account" : "Sign in"}
         </a>
         <Theme />
       </header>
-      <section className="relative overflow-hidden rounded-[28px] bg-[#103c35] text-white">
-        <div className="absolute bottom-0 right-0 w-full h-56 md:w-[55%] md:h-full illustration">
-          <Summit />
-        </div>
-        <div className="relative p-7 pb-56 md:p-14">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dbfa86]">
-            90 active days &nbsp; / &nbsp; 424 questions
-          </p>
-          <h1 className="text-[clamp(2.55rem,6vw,4.7rem)] font-bold tracking-[-.055em] leading-[1.02] my-6">
-            Interview prep,
-            <br />
-            one day at a time.
-          </h1>
-          <p className="max-w-sm text-[#d1e2da] leading-relaxed">
-            Build your DSA and SQL skills side by side. Each day pairs four or
-            five questions with a time estimate.
-          </p>
-          <a
-            href="#catalog"
-            className="inline-flex gap-4 items-center bg-[#dbfa86] text-[#103c35] rounded-full px-6 py-3 font-semibold mt-7 hover:bg-white"
-          >
-            Explore questions <ArrowDown size={18} />
-          </a>
-        </div>
-      </section>
-      <section id="catalog" className="pt-12">
-        <h2 className="text-3xl font-bold tracking-tight">Question catalog</h2>
-        {failed ? (
-          <p role="alert" className="my-6">
-            Could not load questions.{" "}
-            <button className="underline" onClick={() => retry(attempt + 1)}>
-              Retry
-            </button>
-          </p>
-        ) : data ? (
-          <Library data={data} />
-        ) : (
-          <div
-            role="status"
-            className="mt-5 p-8 bg-stone-500/10 motion-safe:animate-pulse rounded-xl"
-          >
-            Loading questions...
-          </div>
-        )}
-      </section>
+      {account ? (
+        <Account session={session} />
+      ) : (
+        <>
+          <section className="relative overflow-hidden rounded-[28px] bg-[#103c35] text-white">
+            <div className="absolute bottom-0 right-0 w-full h-56 md:w-[55%] md:h-full illustration">
+              <Summit />
+            </div>
+            <div className="relative p-7 pb-56 md:p-14">
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dbfa86]">
+                90 active days &nbsp; / &nbsp; 424 questions
+              </p>
+              <h1 className="text-[clamp(2.55rem,6vw,4.7rem)] font-bold tracking-[-.055em] leading-[1.02] my-6">
+                Interview prep,
+                <br />
+                one day at a time.
+              </h1>
+              <p className="max-w-sm text-[#d1e2da] leading-relaxed">
+                Build your DSA and SQL skills side by side. Each day pairs four
+                or five questions with a time estimate.
+              </p>
+              <a
+                href="#catalog"
+                className="inline-flex gap-4 items-center bg-[#dbfa86] text-[#103c35] rounded-full px-6 py-3 font-semibold mt-7 hover:bg-white"
+              >
+                Explore questions <ArrowDown size={18} />
+              </a>
+            </div>
+          </section>
+          <section id="catalog" className="pt-12">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Question catalog
+            </h2>
+            {failed ? (
+              <p role="alert" className="my-6">
+                Could not load questions.{" "}
+                <button
+                  className="underline"
+                  onClick={() => retry(attempt + 1)}
+                >
+                  Retry
+                </button>
+              </p>
+            ) : data ? (
+              <Library data={data} />
+            ) : (
+              <div
+                role="status"
+                className="mt-5 p-8 bg-stone-500/10 motion-safe:animate-pulse rounded-xl"
+              >
+                Loading questions...
+              </div>
+            )}
+          </section>
+        </>
+      )}
     </main>
   );
 }

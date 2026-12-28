@@ -11,9 +11,9 @@
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces",
     "test": "node --test curriculum/index.test.mjs && vitest run api",
-    "seed": "tsx api/seed.ts",
+    "seed": "node --env-file=.local/owner.env --import tsx api/seed.ts",
     "generate": "prisma generate",
-    "migrate": "prisma migrate deploy"
+    "migrate": "node --env-file=.local/owner.env node_modules/prisma/build/index.js migrate deploy"
   },
   "devDependencies": {
     "@types/node": "20.19.27",

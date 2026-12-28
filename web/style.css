@@ -53,3 +53,13 @@
     width: auto;
   }
 }
+.account form {
+  @apply grid gap-5 mt-6;
+}
+.account label {
+  @apply grid gap-2 text-sm font-semibold min-w-0;
+}
+.account input,
+.account select {
+  @apply bg-transparent border rounded-xl h-12 px-3 text-base font-normal w-full min-w-0 focus:ring-2 focus:ring-emerald-500;
+}

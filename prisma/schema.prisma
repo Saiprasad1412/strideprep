@@ -70,3 +70,36 @@ model Slot {
   @@id([version, day, position])
   @@unique([version, questionId])
 }
+
+model User {
+  id           String       @id @default(uuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  preferences  Preferences?
+  sessions     Session[]
+  resets       ResetToken[]
+}
+
+model Preferences {
+  userId   String @id
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timeZone String @default("UTC")
+}
+
+model Session {
+  hash      String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ResetToken {
+  hash      String   @id
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}

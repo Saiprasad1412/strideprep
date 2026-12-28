@@ -8,7 +8,18 @@ const root = new URL(
   import.meta.url,
 );
 dotenv.config({ path: new URL(".env", root), quiet: true });
-export const db = new PrismaClient();
+export function local(url: string | undefined) {
+  if (
+    !/^postgresql:\/\/[^@/?#]+@127\.0\.0\.1:55433\/strideprep_dev$/.test(
+      url ?? "",
+    )
+  )
+    throw Error("Expected isolated local database");
+  return new PrismaClient({ datasourceUrl: url });
+}
+export const db = process.env.DATABASE_URL
+  ? local(process.env.DATABASE_URL)
+  : new PrismaClient();
 export const version = 1;
 
 export async function readCatalog(client: Prisma.TransactionClient = db) {
@@ -47,7 +58,7 @@ export function snapshot(): Catalog {
   return { version, questions: json("catalog"), days: json("schedule") };
 }
 
-export async function seed() {
+export async function seed(client = db) {
   if (
     !/^postgresql:\/\/[^@/?#]+@127\.0\.0\.1:55433\/strideprep_dev$/.test(
       process.env.DATABASE_URL ?? "",
@@ -62,7 +73,7 @@ export async function seed() {
   validate(questions, days);
   if (!isDeepStrictEqual(schedule(questions), days))
     throw Error("Schedule mismatch");
-  await db.$transaction(
+  await client.$transaction(
     async (tx) => {
       if (!(await tx.curriculum.findUnique({ where: { version } }))) {
         await tx.curriculum.create({ data: { version } });

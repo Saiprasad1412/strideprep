@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+import { local } from "./data.js";
+import { readFileSync } from "node:fs";
 import { test, expect, afterAll } from "vitest";
 import request from "supertest";
 import { createApp } from "./app.js";
@@ -34,9 +37,16 @@ test("strict query validation and sanitized failures", async () => {
 test.skipIf(!process.env.DATABASE_URL)(
   "two seeds preserve the complete ordered snapshot",
   async () => {
-    for (let i = 0; i < 2; i++) {
-      await seed();
-      expect(await readCatalog()).toEqual(expected);
+    const owner = local(
+      dotenv.parse(readFileSync(".local/owner.env")).DATABASE_URL,
+    );
+    try {
+      for (let i = 0; i < 2; i++) {
+        await seed(owner);
+        expect(await readCatalog()).toEqual(expected);
+      }
+    } finally {
+      await owner.$disconnect();
     }
     await request(createApp(readCatalog))
       .get("/api/catalog")
