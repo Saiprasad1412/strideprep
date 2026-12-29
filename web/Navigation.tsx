@@ -101,7 +101,7 @@ export function Info({ signed }: { signed: boolean }) {
   return (
     <article className="max-w-2xl mx-auto rounded-3xl border bg-white dark:bg-white/5 p-7 sm:p-12 space-y-5 leading-relaxed">
       <p className="text-xs uppercase font-bold tracking-widest text-emerald-700 dark:text-lime-200">
-        {about ? "90 active days" : privacy ? "Local preview" : "404"}
+        {about ? "90 active days" : privacy ? "Data & privacy" : "404"}
       </p>
       <h1 className="font-bold text-4xl tracking-tight">
         {about
@@ -131,8 +131,9 @@ export function Info({ signed }: { signed: boolean }) {
         <>
           <p>
             Registration stores your name, email, password hash and study time
-            zone in the local PostgreSQL database. Your browser uses a session
-            cookie to sign you in and stores your theme choice locally.
+            zone in the PostgreSQL database for this app. The hosted instance uses
+            a cloud database. Your browser uses a session cookie to sign you
+            in and stores your theme choice locally.
           </p>
           <h2 className="text-xl font-bold">Your study records</h2>
           <p>
@@ -143,8 +144,8 @@ export function Info({ signed }: { signed: boolean }) {
           <p>
             Signing out ends access from this session. Records remain in the
             database after sign-out and archived runs remain after restart. This
-            preview has no self-service deletion. Ask the local database
-            administrator about removal.
+            app does not yet have self-service deletion. Contact the service
+            operator privately to request removal.
           </p>
           <p>
             External practice sites receive your visit when you follow their

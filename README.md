@@ -2,7 +2,7 @@
 
 StridePrep turns 424 DSA and SQL questions into a 90-day interview preparation plan. Choose a start date and time zone, preview the effect of skipping a day, then confirm the revised calendar. Mark questions solved, revisit mistakes with spaced reviews and track DSA and SQL progress.
 
-**Release status** · Local application. Hosted infrastructure, publication and live verification are pending.
+**Release status** · Hosted on [StridePrep](https://strideprep.onrender.com/) with a dedicated Neon PostgreSQL database. Free hosting may take a little time to wake after inactivity.
 
 ![Synthetic day-one analytics showing one solved question and one review due](docs/analytics.png)
 
@@ -133,4 +133,4 @@ Use a dedicated hosted PostgreSQL database, one API process and a single public 
 4. Set NODE_ENV=production and the runtime DATABASE_URL with sslmode=require&sslaccept=strict. APP_ORIGIN uses the exact canonical Render HTTPS origin from RENDER_EXTERNAL_URL if not explicitly set. Use Render’s PORT and /api/health health check. Start with `npm start`. Restrict the listener to trusted ingress. Forward /api and /api/* unchanged before SPA fallback, preserving Origin, Cookie and Set-Cookie. Disable API caching. Serve known client routes with index.html and return 404 for unknown pages. Terminate HTTPS at ingress. Production uses a host-only __Host-stride cookie with Secure, HttpOnly, SameSite=Lax and Path=/.
 5. Before launch, verify HTTPS, cookie flags, foreign-origin rejection, catalog reads, registration, logout, persistence after restart, skip confirmation, review scheduling and account isolation with synthetic data. Check backup recovery, resource limits and proxy throttling. The API uses process-local counters and preview keys. Shared proxy IPs can pool limits and restarts invalidate previews. Review trusted proxy configuration before scaling.
 
-Password recovery needs an optional delivery adapter. No email provider is configured. Legacy progress import is unavailable. Public repository review, interactive handover and hosted smoke tests remain open.
+Password recovery needs an optional delivery adapter. No email provider is configured. Legacy progress import is unavailable. Hosted curriculum, two-account registration, secure sessions, practice persistence, analytics, mobile theme and isolation have been smoke tested with synthetic accounts. Password recovery remains disabled.

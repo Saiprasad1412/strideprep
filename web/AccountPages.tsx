@@ -253,7 +253,7 @@ export function Account({
           )}
           {view === "forgot" && !recovery ? (
             <p className="mt-5">
-              Email recovery is disabled in this local preview. No email will be
+              Email recovery is not configured for this instance. No email will be
               sent. If you’re signed in on another device, change your password
               in Account settings.
             </p>
