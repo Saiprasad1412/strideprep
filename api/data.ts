@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import { existsSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 
-const root = new URL(
+export const root = new URL(
   existsSync(new URL("../curriculum/", import.meta.url)) ? "../" : "../../",
   import.meta.url,
 );

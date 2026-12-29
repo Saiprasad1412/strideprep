@@ -9,10 +9,10 @@ export function productionDatabase(value?: string) {
     url.pathname === "/strideprep_dev" ||
     url.searchParams.getAll("sslmode").join() !== "require" ||
     url.searchParams.has("host") ||
-    url.searchParams.has("sslaccept") ||
+    url.searchParams.getAll("sslaccept").join() !== "strict" ||
     url.hash
   )
-    throw Error("Expected dedicated PostgreSQL URL with sslmode=require");
+    throw Error("Expected dedicated PostgreSQL URL with sslmode=require and sslaccept=strict");
   return url;
 }
 

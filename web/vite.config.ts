@@ -52,7 +52,7 @@ export default defineConfig({
   server: {
     host: "127.0.0.1",
     strictPort: true,
-    fs: { allow: [".", "../node_modules"] },
+    fs: { allow: [".", "../node_modules", "../routes.json"] },
     proxy: { "/api": "http://127.0.0.1:3001" },
   },
 });

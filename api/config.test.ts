@@ -4,7 +4,7 @@ import { productionServer } from "./config.js";
 test("production requires dedicated runtime DB, HTTPS origin and port", () => {
   const env = {
     DATABASE_URL:
-      "postgresql://strideprep_runtime:example@db.invalid/app?sslmode=require",
+      "postgresql://strideprep_runtime:example@db.invalid/app?sslmode=require&sslaccept=strict",
     APP_ORIGIN: "https://app.invalid",
     PORT: "8080",
   };
@@ -12,6 +12,8 @@ test("production requires dedicated runtime DB, HTTPS origin and port", () => {
   for (const override of [
     { DATABASE_URL: undefined },
     { DATABASE_URL: env.DATABASE_URL.split("?")[0] },
+    { DATABASE_URL: env.DATABASE_URL.replace("&sslaccept=strict", "") },
+    { DATABASE_URL: env.DATABASE_URL.replace("sslaccept=strict", "sslaccept=accept_invalid_certs") },
     { DATABASE_URL: env.DATABASE_URL.replace("strideprep_runtime", "owner") },
     { DATABASE_URL: env.DATABASE_URL.replace("/app", "/strideprep_dev") },
     { APP_ORIGIN: undefined },

@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k \"npm run dev -w api\" \"npm run dev -w web\"",
+    "start": "node api/dist/server.js",
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces && tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler playwright.config.ts e2e/journey.spec.ts",
     "test": "node --test curriculum/index.test.mjs && vitest run api",

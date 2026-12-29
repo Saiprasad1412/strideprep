@@ -3,6 +3,10 @@ import { readCatalog } from "./data.js";
 import { productionServer } from "./config.js";
 
 const production = process.env.NODE_ENV === "production";
+// Render provides the exact service URL at runtime. Never derive an origin from a request.
+if (production && !process.env.APP_ORIGIN && process.env.RENDER_EXTERNAL_URL) {
+  process.env.APP_ORIGIN = process.env.RENDER_EXTERNAL_URL;
+}
 if (
   !production &&
   !process.env.DATABASE_URL?.startsWith("postgresql://strideprep_runtime:")

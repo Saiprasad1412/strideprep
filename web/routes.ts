@@ -1,30 +1,4 @@
-export const routes: Record<string, string> = {
-  dsa: "DSA Practice",
-  sql: "SQL Practice",
-  bookmarks: "Bookmarks",
-  "mistake-notebook": "Mistake Notebook",
-  "smart-revision": "Smart Revision",
-  flashcards: "Flashcards",
-};
+import pages from "../routes.json";
 
-export const labels: Record<string, string> = {
-  ...routes,
-  "": "Interview preparation",
-  dashboard: "Dashboard",
-  "my-day": "My Day",
-  analytics: "Analytics",
-  calendar: "Calendar",
-  onboarding: "Onboarding",
-  "core-fundamentals": "Core Fundamentals",
-  "mock-interviews": "Mock Interviews",
-  "mock-results": "Mock Results",
-  profile: "Profile",
-  settings: "Settings",
-  account: "Account",
-  register: "Register",
-  login: "Sign in",
-  forgot: "Recover access",
-  reset: "Reset password",
-  about: "About",
-  privacy: "Privacy Policy",
-};
+export const routes: Record<string, string> = pages.routes;
+export const labels: Record<string, string> = { ...routes, ...pages.labels };
