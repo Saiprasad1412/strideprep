@@ -1,123 +1,97 @@
-import { useState } from "react";
-import {
-  Compass,
-  BookOpen,
-  CalendarDays,
-  UserRound,
-  ChevronDown,
-} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown, UserRound, CalendarDays } from "lucide-react";
 import { page } from "./AccountPages";
 import { labels } from "./routes";
-const groups = [
-  {
-    title: "Plan",
-    Icon: CalendarDays,
-    links: ["dashboard", "my-day", "calendar", "analytics"],
-  },
-  {
-    title: "Practice",
-    Icon: BookOpen,
-    links: [
-      "dsa",
-      "sql",
-      "core-fundamentals",
-      "mock-interviews",
-      "mock-results",
-    ],
-  },
-  {
-    title: "Review",
-    Icon: Compass,
-    links: ["smart-revision", "flashcards", "mistake-notebook", "bookmarks"],
-  },
-  {
-    title: "Account",
-    Icon: UserRound,
-    links: ["profile", "settings", "about", "privacy"],
-  },
-];
+
 export function Navigation({ signed }: { signed: boolean }) {
-  const [open, toggle] = useState(false);
-  const active = groups.find((g) => g.links.includes(page));
-  return (
-    <nav
-      aria-label="Main"
-      onKeyDown={(e) => {
-        if (open && e.key === "Escape") {
-          toggle(false);
-          e.currentTarget.querySelector("button")?.focus();
-        }
-      }}
-      className="mb-6 text-sm font-semibold rounded-2xl border bg-white dark:bg-white/5 shadow-sm"
-    >
-      <div className="flex items-center p-2 gap-1 flex-wrap">
+  const [open, set] = useState("");
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!nav.current?.contains(e.target as Node)) set("");
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  const current = ["my-day", "onboarding"].includes(page) ? "dashboard" : page;
+  function link(path: string, name = labels[path]) {
+    return (
+      <a
+        key={path}
+        href={"/" + path}
+        aria-current={current === path ? "page" : undefined}
+      >
+        {name}
+      </a>
+    );
+  }
+  function group(name: string, paths: string[]) {
+    return (
+      <div className="group-links">
         <button
-          className="flex gap-2 items-center mr-auto rounded-xl bg-[#12483b] dark:bg-[#dbfa86] text-white dark:text-[#103c35] px-4 py-3"
-          aria-controls="directory"
-          aria-expanded={open}
-          onClick={() => toggle(!open)}
+          aria-label={name}
+          aria-expanded={open === name}
+          aria-controls={name}
+          data-active={paths.includes(current)}
+          onClick={() => set(open === name ? "" : name)}
         >
-          Menu <ChevronDown size={16} className={open ? "rotate-180" : ""} />
+          {name === "Account" ? <UserRound size={19} /> : name}
+          <ChevronDown size={14} />
         </button>
-        {!signed && (
-          <a className="px-3 sm:hidden" href="/register">
-            Register
-          </a>
-        )}
-        {!signed &&
-          ["about", "privacy"].map((path) => (
-            <a
-              key={path}
-              href={"/" + path}
-              aria-current={page === path ? "page" : undefined}
-              className="hidden sm:block px-4 aria-[current]:underline"
-            >
-              {labels[path]}
-            </a>
-          ))}
-        {signed &&
-          !open &&
-          (active?.links ?? groups[0].links).map((path) => (
-            <a
-              key={path}
-              className="hidden lg:block px-3 py-2 rounded-xl aria-[current]:bg-emerald-100 aria-[current]:text-emerald-950"
-              aria-current={path === page ? "page" : undefined}
-              href={"/" + path}
-            >
-              {labels[path]}
-            </a>
-          ))}
-        {signed && (
-          <span className="lg:hidden px-2 text-center">
-            {active ? labels[page] : "Study space"}
-          </span>
-        )}
-        <a className="px-2 sm:hidden" href="/#catalog">
-          Catalog
-        </a>
-      </div>
-      <div id="directory" hidden={!open}>
-        <div className="border-t grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
-          {groups.map(({ title, Icon, links }) => (
-            <div key={title}>
-              <p className="flex items-center gap-2 text-emerald-700 dark:text-lime-200 mb-2">
-                <Icon size={17} />
-                {title}
-              </p>
-              {links.map((path) => (
-                <a
-                  className="block py-2 aria-[current]:underline"
-                  aria-current={path === page ? "page" : undefined}
-                  key={path}
-                  href={"/" + path}
-                >
-                  {labels[path]}
-                </a>
-              ))}
-            </div>
-          ))}
+        <div hidden={open !== name} id={name}>
+          {paths.map((p) =>
+            link(p, p === "smart-revision" ? "Due revision" : labels[p]),
+          )}
         </div>
       </div>
+    );
+  }
+  return (
+    <nav
+      ref={nav}
+      className="primary-nav"
+      aria-label="Main"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) set("");
+      }}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          nav.current
+            ?.querySelector<HTMLButtonElement>("button[aria-expanded=true]")
+            ?.focus();
+          set("");
+        }
+      }}
+    >
+      {signed ? (
+        <>
+          {link("dashboard", "Today")}
+          {group("Practice", ["dsa", "sql"])}
+          {group("Revision", [
+            "smart-revision",
+            "flashcards",
+            "mistake-notebook",
+            "bookmarks",
+          ])}
+          {link("analytics", "Progress")}
+          <a
+            href="/calendar"
+            aria-label="Calendar"
+            aria-current={page === "calendar" ? "page" : undefined}
+          >
+            <CalendarDays size={18} />
+            <span className="hidden sm:inline">Calendar</span>
+          </a>
+          {group("Account", ["profile", "settings"])}
+        </>
+      ) : (
+        <>
+          <a href="/#catalog">Catalog</a>
+          {link("about")}
+          {link("privacy")}
+          {link("register", "Create account")}
+        </>
+      )}
     </nav>
   );
 }
@@ -146,10 +120,8 @@ export function Info({ signed }: { signed: boolean }) {
           </p>
           <h2 className="text-xl font-bold">Beyond the question list</h2>
           <p>
-            Practice explaining your reasoning in core lessons and timed
-            interviews. Objective answers use fixed checks. Compare written
-            answers with a rubric and bring weak topics back through Smart
-            Revision.
+            Bookmark questions, save notes and revisit mistakes when reviews
+            are due.
           </p>
           <a className="block underline" href="/#catalog">
             Browse all 424 questions
@@ -165,8 +137,8 @@ export function Info({ signed }: { signed: boolean }) {
           <h2 className="text-xl font-bold">Your study records</h2>
           <p>
             The server saves schedules, activity, notes, cards, preferences and
-            interview responses to show progress and plan reviews. Interview
-            drafts can save automatically. Keep secrets out of your answers.
+            responses, including drafts from older features. Keep secrets out
+            of your notes and answers.
           </p>
           <p>
             Signing out ends access from this session. Records remain in the
@@ -189,7 +161,7 @@ export function Info({ signed }: { signed: boolean }) {
         className="inline-block rounded-full px-5 py-3 bg-[#12483b] text-white dark:bg-[#dbfa86] dark:text-[#103c35] font-semibold"
         href={signed ? "/dashboard" : about ? "/register" : "/"}
       >
-        {signed ? "Go to dashboard" : about ? "Create account" : "Back to home"}
+        {signed ? "Go to Today" : about ? "Create account" : "Back to home"}
       </a>
     </article>
   );

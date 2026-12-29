@@ -22,6 +22,8 @@ test("local study journey", async ({ page: p, context }) => {
     if (path === "missing") await expect(main).toContainText("Page not found");
     await expect(main.locator("h1").first()).toBeVisible();
     await expect(main.getByRole("alert")).toHaveCount(0);
+    await expect(p.locator('a[href^="/mock-"], a[href^="/core-fundamentals"]')).toHaveCount(0);
+    await expect(main).not.toContainText(/core fundamentals|mock interviews?|lesson progress|continue lessons|finish a lesson|core lessons/i);
     expect
       .soft(
         await p.evaluate(
@@ -66,17 +68,32 @@ test("local study journey", async ({ page: p, context }) => {
     await expect(p.getByLabel("Personal notes").first()).toHaveValue(
       "QA recall",
     );
-    await check("mock-interviews");
-    await main.getByRole("combobox", { name: "Mode" }).selectOption("Coding");
-    await button("Start interview").click();
-    await main.locator("textarea").fill("QA reasoning");
-    await expect(main.getByText("Saved", { exact: true })).toBeVisible();
-    await p.reload();
-    await expect(main.locator("textarea")).toHaveValue("QA reasoning");
-    p.once("dialog", (d) => d.accept());
-    await button("Submit interview").click();
-    await expect(main).toContainText("Submitted");
-    const result = p.url();
+    await check("dashboard");
+    await expect(
+      main.getByRole("heading", { name: "Today", exact: true }),
+    ).toBeVisible();
+    await expect(main.locator(".action")).toContainText("Continue");
+    await button("Practice").click();
+    await expect(p.locator("#Practice a")).toHaveText(["DSA Practice", "SQL Practice"]);
+    await expect(p.getByRole("link", { name: "SQL Practice" })).toBeVisible();
+    await p.keyboard.press("Escape");
+    // Exercise Sunday rendering without changing the stored plan.
+    await p.route("**/api/auth/challenge", async (route) => {
+      const response = await route.fetch();
+      const view = await response.json();
+      const date = new Date(view.today + "T00:00Z");
+      date.setUTCDate(date.getUTCDate() + ((7 - date.getUTCDay()) % 7));
+      await route.fulfill({
+        response,
+        json: { ...view, today: date.toISOString().slice(0, 10) },
+      });
+    });
+    await check("my-day");
+    await expect(
+      main.getByRole("heading", { name: "Weekly Revision Day" }),
+    ).toBeVisible();
+    await expect(main.locator(".weekly")).toContainText("Saved mistakes");
+    await p.unroute("**/api/auth/challenge");
     await check("analytics");
     await expect(main.getByText("Activity map")).toBeVisible();
     await expect(main).toContainText(/1 \/ 424/);
@@ -90,9 +107,6 @@ test("local study journey", async ({ page: p, context }) => {
       "calendar",
       "dsa",
       "sql",
-      "core-fundamentals",
-      "mock-interviews",
-      "mock-results",
       "smart-revision",
       "flashcards",
       "mistake-notebook",
@@ -103,10 +117,16 @@ test("local study journey", async ({ page: p, context }) => {
     ])
       await check(path);
     await expect(p.locator("html")).toHaveClass(/dark/);
-    await button("Menu").click();
+    for (const path of ["core-fundamentals", "mock-interviews", "mock-results"]) {
+      await p.goto("/" + path);
+      await expect(main.locator("h1").first()).toBeVisible();
+      await expect(main).not.toContainText("Page not found");
+    }
+    await check("settings");
+    await button("Revision").click();
     await p.screenshot({ path: ".tmp/menu.png" });
     await p.keyboard.press("Escape");
-    await expect(button("Menu")).toBeFocused();
+    await expect(button("Revision")).toBeFocused();
     await p.getByLabel("Theme on this browser").selectOption("system");
     await expect(p.locator("html")).not.toHaveClass(/dark/);
     await button("Sign out").click();
@@ -121,9 +141,7 @@ test("local study journey", async ({ page: p, context }) => {
     await expect(p).toHaveURL("/onboarding");
     await check("bookmarks");
     await expect(main).toContainText("No matching questions");
-    await p.goto(result);
-    await expect(main.getByRole("alert")).toBeVisible();
-    await expect(main).not.toContainText("QA reasoning");
+
     await check("settings");
     await button("Sign out").click();
     await expect(p).toHaveURL("/");

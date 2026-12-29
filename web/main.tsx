@@ -281,8 +281,11 @@ function App() {
   useEffect(() => {
     fail(false);
     document.title =
-      (Object.hasOwn(labels, page) ? labels[page] : "Page not found") +
-      " · StridePrep";
+      (["dashboard", "my-day"].includes(page)
+        ? "Today"
+        : Object.hasOwn(labels, page)
+          ? labels[page]
+          : "Page not found") + " · StridePrep";
     if (page && (!study || interviews)) return;
     fetch("/api/catalog", { signal: AbortSignal.timeout(10000) })
       .then((res) => {
@@ -297,7 +300,7 @@ function App() {
       <a href="#content" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
-      <header className="flex items-center flex-wrap gap-3 sm:gap-5 py-6">
+      <header className="flex items-center flex-wrap gap-3 sm:gap-5 py-3">
         <a
           href="/"
           className="mr-auto flex items-center gap-2 font-bold tracking-tight text-xl"
@@ -312,22 +315,15 @@ function App() {
           StridePrep
         </a>
         <div className="flex gap-4 items-center text-sm font-semibold">
-          <a className="hidden sm:block" href="/#catalog">
-            Catalog
-          </a>
-          <a
-            className="hidden sm:block"
-            href={session.state?.user ? "/dashboard" : "/register"}
-          >
-            {session.state?.user ? "Dashboard" : "Create account"}
-          </a>
-          <a href={session.state?.user ? "/profile" : "/login"}>
-            {session.state?.user ? "Profile" : "Sign in"}
-          </a>
+          {session.state && !session.state.user && (
+            <>
+              <a href="/login">Sign in</a>
+            </>
+          )}
           <Theme {...theme} />
         </div>
       </header>
-      <Navigation signed={!!session.state?.user} />
+      {session.state && <Navigation signed={!!session.state.user} />}
       <main id="content" tabIndex={-1}>
         {study ? (
           session.error ? (
@@ -380,7 +376,7 @@ function App() {
                   90 active days &nbsp; / &nbsp; 424 questions
                 </p>
                 <h1 className="text-[clamp(2.55rem,6vw,4.7rem)] font-bold tracking-[-.055em] leading-[1.02] my-6">
-                  Interview prep,
+                  DSA and SQL,
                   <br />
                   one day at a time.
                 </h1>

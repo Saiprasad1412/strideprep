@@ -1,8 +1,7 @@
 import { lazy, Suspense } from "react";
 const Insights = lazy(() => import("./Insights"));
 const analysis = page === "analytics";
-const overview = analysis || page === "dashboard";
-import { InterviewSummary } from "./InterviewPages";
+const daily = !analysis && page !== "calendar";
 import { useState, useEffect } from "react";
 import { page } from "./AccountPages";
 import { CalendarDays, CheckCircle2, ArrowUpRight } from "lucide-react";
@@ -64,7 +63,7 @@ export function Study({ questions }: { questions: Question[] }) {
     report("");
     try {
       const path = !action
-        ? overview
+        ? analysis
           ? "/analytics"
           : ""
         : token
@@ -96,7 +95,20 @@ export function Study({ questions }: { questions: Question[] }) {
       else {
         set(view);
         review(undefined);
-        if (token) choose(0);
+        if (
+          token ||
+          (daily &&
+            action?.type === "complete" &&
+            view.schedule?.days
+              .find(
+                (d: NonNullable<View["schedule"]>["days"][number]) =>
+                  d.day === selected,
+              )
+              ?.tasks.every(
+                (t: { completedAt: string | null }) => t.completedAt,
+              ))
+        )
+          choose(0);
       }
     } catch {
       report("Unable to verify your schedule. Reload before continuing.");
@@ -124,16 +136,28 @@ export function Study({ questions }: { questions: Question[] }) {
   const current = s?.days.find((d) => d.date === today);
   const day =
     s?.days.find((d) => d.day === selected) ??
-    (page === "calendar" || page === "dashboard" ? current : undefined) ??
+    current ??
     next ??
     s?.days.at(-1);
   const title = !s
     ? "Plan your first day"
     : page === "calendar"
       ? "Calendar"
-      : page === "my-day"
-        ? "My Day"
-        : "Dashboard";
+      : "Today";
+  const sunday = new Date(today + "T00:00Z").getUTCDay() === 0;
+  const ready = !s?.paused && next && next.date <= today ? next : undefined;
+  const pending = tasks.filter((t) => !t.completedAt && t.date <= today);
+  const first = ready?.tasks.find((t) => !t.completedAt);
+  const weekStart = new Date(today + "T00:00Z");
+  weekStart.setUTCDate(
+    weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7),
+  );
+  const week = done.filter(
+    (t) =>
+      new Date(t.completedAt!).toLocaleDateString("sv-SE", { timeZone }) >=
+      weekStart.toISOString().slice(0, 10),
+  );
+
   const start = (
     <form
       onSubmit={(e) => {
@@ -173,21 +197,15 @@ export function Study({ questions }: { questions: Question[] }) {
   );
   return (
     <section className="study space-y-6">
-      {s && !overview && <InterviewSummary key={state.revision} />}
-      {page === "my-day" && (
-        <a className="underline" href="/smart-revision">
-          Smart Revision · {state.reviewCount} due
-        </a>
-      )}
       <header className="flex flex-wrap items-end justify-between gap-2">
         <h1 className="text-4xl tracking-tight font-bold">
           {analysis ? "Progress analytics" : title}
         </h1>
-        <a href="/profile" className="text-sm underline">
+        <span className="text-sm muted">
           {format(today)} · {timeZone}
-        </a>
+        </span>
       </header>
-      {!s && overview && state.analytics && (
+      {!s && analysis && state.analytics && (
         <Suspense fallback={<p role="status">Loading analytics…</p>}>
           <Insights state={state} questions={questions} full={analysis} />
         </Suspense>
@@ -266,73 +284,132 @@ export function Study({ questions }: { questions: Question[] }) {
           </div>
         ) : (
           <>
-            <div className="rounded-3xl bg-[#103c35] text-white p-6 sm:p-9 grid sm:grid-cols-2 gap-6">
-              <div>
-                <p className="text-[#dbfa86] font-semibold">
-                  {s.paused
-                    ? "Paused"
-                    : !next
-                      ? "Complete"
-                      : today < s.start
-                        ? "Upcoming"
+            {daily ? (
+              <>
+                <div className="daily-summary">
+                  <div>
+                    <strong>
+                      {s.paused
+                        ? "Plan paused"
                         : current
-                          ? "Today · Day " + current.day
-                          : "No study day today"}
-                </p>
-                <p className="text-3xl font-bold mt-2">
-                  {done.length} / {tasks.length} solved
-                </p>
-                <p className="mt-2">
-                  {((100 * done.length) / tasks.length).toFixed(1)}% complete ·{" "}
-                  {tasks.length - done.length} left
-                </p>
-              </div>
-              <div className="sm:text-right">
-                <p>Expected finish</p>
-                <p className="text-xl font-semibold my-2">{format(s.finish)}</p>
-                {s.paused
-                  ? "If you resume tomorrow"
-                  : "Start · " + format(s.start)}
-              </div>
-              {overview && (
-                <div className="sm:col-span-2">
-                  <div className="rounded-full h-2 bg-white/20 overflow-hidden">
-                    <div
-                      className="bg-[#dbfa86] h-full rounded-full"
-                      style={{
-                        width: (100 * done.length) / tasks.length + "%",
-                      }}
+                          ? current.tasks.filter((t) => !t.completedAt).length +
+                            " left today"
+                          : "No assignments today"}
+                    </strong>
+                    <p>
+                      {done.length} / {tasks.length} solved · {week.length} this
+                      week
+                    </p>
+                    <progress
+                      aria-label="Plan progress"
+                      className="coverage"
+                      value={done.length}
+                      max={tasks.length}
                     />
                   </div>
-                  {!analysis && (
-                    <div className="flex flex-wrap mt-5 gap-3 items-center justify-between">
-                      <span>
-                        {current && !s.paused
-                          ? "Today · " +
-                            current.tasks.filter((t) => !t.completedAt).length +
-                            " questions remaining"
-                          : "View your preparation plan"}
-                      </span>
-                      <a
-                        href={current && !s.paused ? "#tasks" : "/calendar"}
-                        className="rounded-full px-5 py-2 bg-[#dbfa86] text-[#103c35] font-semibold"
-                      >
-                        {current && !s.paused
-                          ? "Open tasks ↓"
-                          : "Open calendar ↗"}
-                      </a>
-                    </div>
+                  <a href="/smart-revision" className="due-link">
+                    {state.reviewCount} due for revision →
+                  </a>
+                  {first && ready ? (
+                    <a
+                      className="action"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={byId.get(first.id)!.url}
+                    >
+                      {done.length ? "Continue" : "Start"} ·{" "}
+                      {byId.get(first.id)!.title}{" "}
+                      <ArrowUpRight className="inline" size={16} />
+                    </a>
+                  ) : (
+                    <a
+                      className="action"
+                      href={
+                        s.paused || (!state.reviewCount && next)
+                          ? "/calendar"
+                          : "/smart-revision"
+                      }
+                    >
+                      {s.paused
+                        ? "Manage pause"
+                        : !state.reviewCount && next
+                          ? "View next date"
+                          : "Open revision"}
+                    </a>
                   )}
                 </div>
-              )}
-            </div>
-
-            {overview && state.analytics && (
+                {ready && ready !== day && !sunday && (
+                  <p>
+                    Finish day {ready.day} first to record solves.{" "}
+                    <button onClick={() => choose(ready.day)}>
+                      Show day {ready.day}
+                    </button>
+                  </p>
+                )}
+                {sunday && (
+                  <Weekly
+                    key={state.revision}
+                    pending={pending.length}
+                    show={
+                      ready && ready !== day
+                        ? () => choose(ready.day)
+                        : undefined
+                    }
+                    firstDay={ready?.day}
+                  />
+                )}
+              </>
+            ) : (
+              <div className="rounded-3xl bg-[#103c35] text-white p-6 sm:p-9 grid sm:grid-cols-2 gap-6">
+                <div>
+                  <p className="text-[#dbfa86] font-semibold">
+                    {s.paused
+                      ? "Paused"
+                      : !next
+                        ? "Complete"
+                        : today < s.start
+                          ? "Upcoming"
+                          : current
+                            ? "Today · Day " + current.day
+                            : "No study day today"}
+                  </p>
+                  <p className="text-3xl font-bold mt-2">
+                    {done.length} / {tasks.length} solved
+                  </p>
+                  <p className="mt-2">
+                    {((100 * done.length) / tasks.length).toFixed(1)}% complete
+                    · {tasks.length - done.length} left
+                  </p>
+                </div>
+                <div className="sm:text-right">
+                  <p>Expected finish</p>
+                  <p className="text-xl font-semibold my-2">
+                    {format(s.finish)}
+                  </p>
+                  {s.paused
+                    ? "If you resume tomorrow"
+                    : "Start · " + format(s.start)}
+                </div>
+                {analysis && (
+                  <div className="sm:col-span-2">
+                    <div className="rounded-full h-2 bg-white/20 overflow-hidden">
+                      <div
+                        className="bg-[#dbfa86] h-full rounded-full"
+                        style={{
+                          width: (100 * done.length) / tasks.length + "%",
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+            {analysis && state.analytics && (
               <Suspense fallback={<p role="status">Loading analytics…</p>}>
                 <Insights state={state} questions={questions} full={analysis} />
               </Suspense>
             )}
-            {page === "dashboard" && <InterviewSummary key={state.revision} />}
+
             {page === "calendar" && (
               <div className="panel space-y-4 break-words">
                 <h2>Study dates</h2>
@@ -353,18 +430,10 @@ export function Study({ questions }: { questions: Question[] }) {
                     ))}
                   </select>
                 </label>
-                <details>
-                  <summary>
-                    Sunday mock reservations ({s.sundays.length})
-                  </summary>
-                  <p>
-                    <a className="underline" href="/mock-interviews#sundays">
-                      View Sunday sets
-                    </a>{" "}
-                    · Optional during breaks.
-                  </p>
-                  <p>{s.sundays.map(format).join(" · ")}</p>
-                </details>
+                <p>
+                  Sundays are Weekly Revision Days. Assigned questions keep
+                  their dates unless you confirm a schedule change.
+                </p>
                 {s.gaps.map((g, i) => (
                   <p key={i} className="break-words">
                     {g.type} · {format(g.date)}{" "}
@@ -376,7 +445,7 @@ export function Study({ questions }: { questions: Question[] }) {
             {!analysis && day && (
               <div className="panel space-y-4 break-words">
                 <h2 id="tasks" tabIndex={-1}>
-                  {page === "dashboard" && day === current
+                  {daily && day === current
                     ? "Today · "
                     : day === next
                       ? "Next unfinished · "
@@ -392,9 +461,14 @@ export function Study({ questions }: { questions: Question[] }) {
                   min remaining
                 </p>
                 {day.date > today && <p>Available on the scheduled date.</p>}
-                {day !== next && next && (
+                {!daily && day !== next && next && (
                   <button onClick={() => choose(next.day)}>
                     Go to unfinished day {next.day}
+                  </button>
+                )}
+                {daily && current && day !== current && (
+                  <button onClick={() => choose(current.day)}>
+                    Back to today
                   </button>
                 )}
                 {day.tasks.map((t) => {
@@ -402,7 +476,7 @@ export function Study({ questions }: { questions: Question[] }) {
                   return (
                     <article
                       key={t.id}
-                      className="border-t pt-4 flex items-center flex-wrap gap-4"
+                      className="task-row border-t flex items-center flex-wrap gap-2"
                     >
                       <div className="flex-1 min-w-[10rem]">
                         <p className="text-sm mb-2">
@@ -444,35 +518,37 @@ export function Study({ questions }: { questions: Question[] }) {
                     </article>
                   );
                 })}
-                {day.tasks.some((t) => !t.completedAt) && !s.paused && (
-                  <form
-                    className="border-t pt-4"
-                    key={day.date}
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      request({
-                        type: "skip",
-                        date: day.date,
-                        reason: String(
-                          new FormData(e.currentTarget).get("reason"),
-                        ),
-                      });
-                    }}
-                  >
-                    <label>
-                      Skip day {day.day}
-                      <input
-                        name="reason"
-                        placeholder="Optional reason"
-                        maxLength={200}
-                      />
-                    </label>
-                    <button>Preview skip</button>
-                  </form>
-                )}
+                {!daily &&
+                  day.tasks.some((t) => !t.completedAt) &&
+                  !s.paused && (
+                    <form
+                      className="border-t pt-4"
+                      key={day.date}
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        request({
+                          type: "skip",
+                          date: day.date,
+                          reason: String(
+                            new FormData(e.currentTarget).get("reason"),
+                          ),
+                        });
+                      }}
+                    >
+                      <label>
+                        Skip day {day.day}
+                        <input
+                          name="reason"
+                          placeholder="Optional reason"
+                          maxLength={200}
+                        />
+                      </label>
+                      <button>Preview skip</button>
+                    </form>
+                  )}
               </div>
             )}
-            {!analysis && (
+            {page === "calendar" && (
               <div className="panel space-y-5">
                 <h2>Manage challenge</h2>
                 <div className="flex gap-3 flex-wrap">
@@ -579,7 +655,7 @@ function Month({
         {Array.from({ length: end.getUTCDate() }, (_, i) => {
           const date = month + "-" + String(i + 1).padStart(2, "0");
           const slot = schedule.days.find((d) => d.date === date);
-          const sunday = schedule.sundays.includes(date);
+          const sunday = new Date(date + "T00:00Z").getUTCDay() === 0;
           return (
             <button
               key={date}
@@ -592,7 +668,7 @@ function Month({
               aria-label={
                 format(date) +
                 (slot ? " Day " + slot.day : "") +
-                (sunday ? " Mock reserved" : "")
+                (sunday ? " Weekly Revision Day" : "")
               }
               onClick={() => slot && choose(slot.day)}
             >
@@ -611,8 +687,93 @@ function Month({
       </div>
       <p className="text-xs mt-3">
         D = study day · ✓ solved · <span className="text-amber-500">●</span>{" "}
-        Sunday reservation
+        Weekly Revision Day
       </p>
     </div>
+  );
+}
+
+function Weekly({
+  pending,
+  show,
+  firstDay,
+}: {
+  pending: number;
+  show?: () => void;
+  firstDay?: number;
+}) {
+  const [data, set] = useState<{
+    items: { mistake: string; id: string }[];
+    weak: [string, number][];
+  } | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/auth/challenge/practice", { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then(set)
+      .catch(() => {
+        if (!controller.signal.aborted) set(null);
+      });
+    return () => controller.abort();
+  }, []);
+  return (
+    <section className="panel weekly text-sm">
+      <h2>Weekly Revision Day</h2>
+      <p>
+        Sunday tasks stay scheduled. Preview changes in{" "}
+        <a href="/calendar">Calendar</a>.
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        {show ? (
+          <button onClick={show}>
+            {pending} pending · Show day {firstDay} first
+          </button>
+        ) : (
+          <span>{pending} pending through today</span>
+        )}
+        {data ? (
+          <>
+            <a href="/mistake-notebook">
+              Saved mistakes ·{" "}
+              {
+                data.items.filter((i) => i.mistake && !i.id.startsWith("mock-"))
+                  .length
+              }
+            </a>
+            {data.weak.length ? (
+              <span>
+                Weak topics (30d){" "}
+                {data.weak.slice(0, 3).map(([topic]) => {
+                  const [subject, ...parts] = topic.split(" · ");
+                  return (
+                    <a
+                      className="ml-2"
+                      key={topic}
+                      href={
+                        "/" +
+                        subject.toLowerCase() +
+                        "?topic=" +
+                        encodeURIComponent(parts.join(" · "))
+                      }
+                    >
+                      {topic}
+                    </a>
+                  );
+                })}
+              </span>
+            ) : (
+              "No recent weak topics"
+            )}
+          </>
+        ) : data === null ? (
+          <a href="/smart-revision">Couldn’t load topics. Open revision</a>
+        ) : (
+          "Loading review…"
+        )}
+      </div>
+    </section>
   );
 }

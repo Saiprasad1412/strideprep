@@ -36,7 +36,7 @@ export default defineConfig({
       use: {
         baseURL,
         launchOptions: {
-          executablePath:
+          executablePath: process.env.PLAYWRIGHT_BROWSERS_PATH ? undefined :
             "C:/Program Files/Google/Chrome/Application/chrome.exe",
           args: [
             "--disable-gpu",

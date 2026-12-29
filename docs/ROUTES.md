@@ -1,6 +1,10 @@
-# Local coverage at milestone 8
+# Local study navigation
 
-Section 13 of REQUIREMENTS lists 21 destinations plus a not-found page. See web/routes.ts for names, main.tsx for dispatch and Navigation.tsx for the shared directory. Every row below has a browser entry check in e2e/journey.spec.ts. Opening a page verifies less than exercising every control.
+Today, Practice, Revision, Progress and Calendar stay visible while studying. Account holds Profile and Settings. The landing page retains the public catalog. The two daily URLs use the same view. Start or Continue opens the first eligible external question. Return to mark it solved. Earlier incomplete days take priority. The weekly count uses completion dates since Monday in the account time zone.
+
+Sunday is Weekly Revision Day in the study time zone. With a plan, Today adds pending work through today, saved mistakes and up to three weak topics from the existing 30-day practice summary. Due reviews use the existing queue. The pending count includes earlier work. Dates remain active. Use Calendar to preview a skip or break before confirming. No schedule, catalog, API or record changes are required.
+
+Legacy Core Fundamentals and Mock Interview URLs remain directly accessible for compatibility. They are outside navigation and the daily journey. Past activity can still contribute to aggregate analytics and saved review cards. The browser journey checks navigation and simulates a Sunday date on a read response. It no longer creates an interview or tests cross-account scorecard access.
 
 | Page | URL | Implementation and scope |
 | --- | --- | --- |
@@ -8,19 +12,19 @@ Section 13 of REQUIREMENTS lists 21 destinations plus a not-found page. See web/
 | Login | /login | AccountPages, cookie session and dashboard redirect |
 | Register | /register | AccountPages, validated name, email and password |
 | Onboarding | /onboarding | StudyPages, first start date, preview and confirmation |
-| Dashboard | /dashboard | StudyPages and Insights, current work, streaks, workload and interview summary |
-| My Day | /my-day | StudyPages, earliest unfinished work, due review link and solves |
+| Today | /dashboard | StudyPages, assignments, due count and progress |
+| Today alias | /my-day | Same daily view |
 | DSA Practice | /dsa | PracticePages, filters, status, confidence, attempts, notes, mistakes and bookmarks |
 | SQL Practice | /sql | Same controls with SQL extensions |
-| Core Fundamentals | /core-fundamentals | InterviewPages, 112 lessons including communication and HR |
-| Mock Interviews | /mock-interviews | InterviewPages, 14 sets across six modes, Sunday suggestions, timer, autosave and navigation |
-| Results | /mock-results?id=… | InterviewPages, history without id, scorecards, comparisons, explanations, follow-ups, self-ratings and retakes |
+| Legacy Core Fundamentals | /core-fundamentals | InterviewPages, 112 lessons including communication and HR |
+| Legacy Mock Interviews | /mock-interviews | InterviewPages, 14 sets across six modes, Sunday suggestions, timer, autosave and navigation |
+| Legacy Results | /mock-results?id=… | InterviewPages, history without id, scorecards, comparisons, explanations, follow-ups, self-ratings and retakes |
 | Smart Revision | /smart-revision | PracticePages, due queue, weekly outlook, intervals, daily limit and four ratings |
-| Flashcards | /flashcards | PracticePages, personal recall cards and mock remediation |
+| Flashcards | /flashcards | PracticePages, personal recall cards and saved reviews |
 | Mistake Notebook | /mistake-notebook | PracticePages, saved mistakes |
 | Bookmarks | /bookmarks | PracticePages, saved questions and notes |
 | Calendar | /calendar | StudyPages, dates, breaks, skip preview, undo, pause, resume, finish and confirmed restart |
-| Progress Analytics | /analytics | Insights, activity map, trends, difficulty, subjects, strengths, reviews and mocks |
+| Progress Analytics | /analytics | Insights, activity map, trends, difficulty, subjects, strengths and reviews |
 | Profile | /profile | AccountPages, email, editable name and study time zone |
 | Settings | /settings | AccountPages, password, sign-out controls, device/light/dark selection and links to profile and review settings |
 | About | /about | Navigation, plan and scoring overview |
@@ -34,7 +38,7 @@ AccountPages also retains /account (combined controls), /forgot and /reset. Loca
 - Sections 1–4 and 6–7 use the isolated workspace, curriculum snapshots and calendar engine. See CURRICULUM.md and the milestone 4 limitations. No plan edits. The offline suite checks ordered coverage, difficulty limits and extensions. Live target availability and third-party labels remain unverified.
 - Sections 5 and 14–15 use api/auth, challenge, practice, interviews and analytics with Prisma migrations, session ownership and validation. Existing API tests exercise conflicts, cross-account requests and persistence. Catalog and lesson metadata also use versioned files and code. This is a local implementation with no production security review.
 - Sections 8–11 use persisted activity and deterministic checks. Written code and SQL remain text for rubric review. External practice links replace any need to copy third-party solutions. No general code runner, AI grader or licensed solution library. Lesson and interview records span restarts. No archive browser.
-- Sections 12, 16 and 17 have shared navigation, focus styles, status messages, theme controls, batched lists and lazy analytics. Full histories can still be expensive. Chrome QA samples two viewport sizes and one mock mode. Screen readers, other engines, multiple physical devices and production network conditions remain unverified.
+- Sections 12, 16 and 17 have shared navigation, focus styles, status messages, theme controls, batched lists and lazy analytics. Full histories can still be expensive. Browser QA samples two viewport sizes. Screen readers, other engines, multiple physical devices and production network conditions remain unverified.
 - Sections 18–20 still require portfolio packaging, diagrams, public API and deployment documentation, hosting and production verification. No external publication in this milestone.
 
 ## Stride-100 compatibility decision

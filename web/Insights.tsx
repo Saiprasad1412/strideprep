@@ -167,11 +167,11 @@ export default function Insights({
                     <Tooltip
                       cursor={{ fill: "#80808020" }}
                       contentStyle={{
-                        background: "#103c35",
+                        background: "#1b2935",
                         color: "white",
                         borderRadius: 12,
                       }}
-                      itemStyle={{ color: "#dbfa86" }}
+                      itemStyle={{ color: "#72e4d2" }}
                     />
                     <Bar
                       name="Actions"
@@ -201,13 +201,12 @@ export default function Insights({
             <p>
               {a.longest
                 ? "No activity in this window."
-                : "No activity yet. Try a question or finish a lesson."}
+                : "No activity yet. Try a DSA or SQL question."}
             </p>
           )}
           <p>
-            Each attempt, review, completed lesson or submitted mock counts once
-            across runs. Streaks count consecutive local dates ending today or
-            yesterday.
+            Each recorded activity counts once across runs. Streaks count
+            consecutive local dates ending today or yesterday.
           </p>
           {!full && (
             <a
@@ -298,43 +297,6 @@ export default function Insights({
                   ))}
                 </select>
               </label>
-            </div>
-            <div className={panel}>
-              <h2>Lesson progress</h2>
-              {a.subjects.map((s) => (
-                <Meter key={s.name} {...s} />
-              ))}
-              <a className="underline" href="/core-fundamentals">
-                Continue lessons
-              </a>
-            </div>
-            <div className={panel}>
-              <h2>Mock interviews</h2>
-              {a.mocks ? (
-                <>
-                  <p>{a.mocks} completed including retakes</p>
-                  <h3 className="font-bold">Objective answers</h3>
-                  <p>
-                    {a.total
-                      ? a.correct + " / " + a.total + " correct"
-                      : "No objective questions"}
-                  </p>
-                  <h3 className="font-bold">Written self-ratings</h3>
-                  <p>
-                    {a.ratings.some((r) => r.count)
-                      ? a.ratings.map((r) => r.name + " " + r.count).join(" · ")
-                      : "No self-ratings yet"}
-                  </p>
-                </>
-              ) : (
-                <p>No completed interviews yet.</p>
-              )}
-              <a
-                href={a.mocks ? "/mock-results" : "/mock-interviews"}
-                className="underline"
-              >
-                {a.mocks ? "Compare scorecards" : "Choose a mock"}
-              </a>
             </div>
             <div className={panel}>
               <h2>Upcoming revision</h2>

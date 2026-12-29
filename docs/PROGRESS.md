@@ -184,3 +184,7 @@ Based on a77b855. Reviewed for local milestone checkpoint. Read [route and featu
 ## 2026-12-28 — Milestone 9, release readiness
 
 README, architecture and database diagrams, API reference, setup and production runbook added. Explicit production DB, HTTPS origin and port validation; secure cookies and isolated local checks retained. Typecheck, build, 5 curriculum tests, 15 Vitest tests and Chrome Playwright journey passed. No hosted service configured at this checkpoint. Local preview runs at http://127.0.0.1:5173/.
+
+## 2026-12-29 - Learner usability revision
+
+Render/Neon deployment paused at Sai's request; keep the uncommitted hosting adapter separate. Today and My Day share a single daily view, Practice is DSA/SQL only, Revision and Progress are grouped, mobile navigation is compact, dark theme uses charcoal and teal. Core Fundamentals and Mock Interviews removed from normal navigation and promotions; old records/API and legacy URLs remain intact. Sundays show saved mistakes, weak topics, due review and pending work without silently changing existing assignment dates. Catalog remains 424 questions. Typecheck/build passed; 5 curriculum + 15 API tests passed with no skips; actual local PostgreSQL two-account Chromium E2E passed; simulated browser viewport checks at 320/390/1024/1280 passed. No deployment. Next: user reviews local preview, then adjust usability feedback; do not deploy until renewed approval.

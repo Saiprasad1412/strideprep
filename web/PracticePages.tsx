@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { page } from "./AccountPages";
 import { Bookmark, ArrowUpRight } from "lucide-react";
 
-import {routes} from "./routes";
+import { routes } from "./routes";
 const states = ["Not Started", "In Progress", "Solved", "Needs Revision"];
 type Question = {
   id: string;
@@ -109,7 +109,7 @@ function QuestionEditor({
     <div className="space-y-4">
       <p className="text-sm">
         {eligible
-          ? "Due in My Day. Recording Solved also completes this challenge task."
+          ? "Scheduled practice. Recording Solved also completes this challenge task."
           : "Practice only. Attempts never complete future tasks or undo challenge progress."}{" "}
         Needs Revision queues a review today.
       </p>
@@ -287,7 +287,9 @@ export function Practice({ questions }: { questions: Question[] }) {
     [error, fail] = useState(""),
     [message, tell] = useState("");
   const [search, query] = useState(""),
-    [topic, choose] = useState(""),
+    [topic, choose] = useState(
+      new URLSearchParams(location.search).get("topic") ?? "",
+    ),
     [level, filter] = useState(""),
     [state, status] = useState(""),
     [limit, more] = useState(15);
@@ -356,7 +358,7 @@ export function Practice({ questions }: { questions: Question[] }) {
               (!topic || topic === q.concept) &&
               (!level || q.difficulty === level) &&
               (!state ||
-                (state === "My Day" && v.eligible.includes(q.id)) ||
+                (state === "Today" && v.eligible.includes(q.id)) ||
                 state === (items.get(q.id)?.state ?? states[0])) &&
               [q.title, q.concept, q.id, items.get(q.id)?.mistake]
                 .join(" ")
@@ -369,10 +371,7 @@ export function Practice({ questions }: { questions: Question[] }) {
       <div className="flex flex-wrap gap-3 justify-between items-center">
         <h1 className="text-4xl font-bold tracking-tight">{routes[page]}</h1>
         <span>
-          {v.today} · {v.timeZone} ·{" "}
-          <a href="/my-day" className="underline">
-            My Day
-          </a>
+          {v.today} · {v.timeZone}
         </span>
       </div>
       {(error || busy || message) && (
@@ -431,7 +430,7 @@ export function Practice({ questions }: { questions: Question[] }) {
                 Status
                 <select value={state} onChange={(e) => status(e.target.value)}>
                   <option value="">All statuses</option>
-                  <option value="My Day">Due in My Day</option>
+                  <option value="Today">Scheduled practice</option>
                   {states.map((s) => (
                     <option key={s}>{s}</option>
                   ))}
@@ -439,8 +438,8 @@ export function Practice({ questions }: { questions: Question[] }) {
               </label>
             </div>
             <p>
-              {ids.length} matches · Only eligible My Day solves count toward
-              the challenge.
+              {ids.length} matches · Only eligible Today solves count toward the
+              challenge.
             </p>
           </div>
         )}
@@ -478,13 +477,13 @@ export function Practice({ questions }: { questions: Question[] }) {
                       />
                     )}
                     {v.eligible.includes(id) && (
-                      <a href="/my-day" className="underline">
-                        Due in My Day
+                      <a href="/dashboard" className="underline">
+                        Scheduled practice
                       </a>
                     )}
                   </>
                 ) : id.startsWith("mock-") ? (
-                  "Mock interview"
+                  "Saved review"
                 ) : (
                   "Concept card"
                 )}

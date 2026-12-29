@@ -3,12 +3,12 @@
 @tailwind utilities;
 @layer base {
   html {
-    @apply bg-[#f7f8f4] text-[#14352f] dark:bg-[#091e1b] dark:text-[#edf5ed] motion-safe:scroll-smooth;
+    @apply bg-[#f4f6f8] text-[#1a2937] dark:bg-[#11161d] dark:text-[#e7edf4] motion-safe:scroll-smooth;
   }
   html.dark {
     color-scheme: dark;
-    background-color: #091e1b;
-    color: #edf5ed;
+    background-color: #11161d;
+    color: #e7edf4;
   }
   * {
     @apply border-stone-300 dark:border-white/20;
@@ -75,7 +75,7 @@
 }
 .study button.primary,
 .study nav a[aria-current] {
-  @apply bg-[#12483b] text-white dark:bg-[#dbfa86] dark:text-[#103c35] border-transparent;
+  @apply bg-[#106861] text-white dark:bg-[#5eead4] dark:text-[#103c35] border-transparent;
 }
 .study button:disabled {
   @apply opacity-60;
@@ -97,7 +97,7 @@
   @apply rounded-lg px-0 min-w-0;
 }
 .study .dates button[aria-pressed="true"] {
-  @apply bg-[#12483b] text-white dark:bg-[#dbfa86] dark:text-[#103c35];
+  @apply bg-[#106861] text-white dark:bg-[#5eead4] dark:text-[#103c35];
 }
 .study .dates button:disabled {
   @apply opacity-50 border-transparent;
@@ -116,10 +116,10 @@
   background: transparent;
 }
 .coverage::-webkit-progress-value {
-  @apply rounded-full bg-emerald-600 dark:bg-lime-300;
+  @apply rounded-full bg-emerald-600 dark:bg-teal-300;
 }
 .coverage::-moz-progress-bar {
-  @apply rounded-full bg-emerald-600 dark:bg-lime-300;
+  @apply rounded-full bg-emerald-600 dark:bg-teal-300;
 }
 
 :focus-visible {
@@ -140,5 +140,283 @@ main:focus {
   }
   header div.flex {
     gap: 0.5rem;
+  }
+}
+
+:root {
+  --surface: white;
+  --accent: #106861;
+  --tint: #e0f4ef;
+  --muted: #516273;
+  --line: #d8dfe5;
+}
+.dark {
+  --surface: #1b222c;
+  --accent: #72e4d2;
+  --tint: #183e40;
+  --muted: #b4c3d3;
+  --line: #364250;
+}
+.primary-nav,
+.study .panel,
+.daily-summary,
+.group-links > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 2px 5px #08142706;
+}
+.primary-nav {
+  position: sticky;
+  top: 4px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.primary-nav a,
+.primary-nav button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+}
+.primary-nav a:hover,
+.primary-nav button:hover,
+.primary-nav [aria-current],
+.primary-nav [data-active="true"],
+.primary-nav [aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  text-decoration: none;
+}
+.group-links:last-child {
+  margin-left: auto;
+}
+.group-links {
+  position: relative;
+}
+.group-links > div {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  width: 210px;
+  padding: 6px;
+  box-shadow: 0 14px 36px #0002;
+}
+.group-links:last-child > div {
+  left: auto;
+  right: 0;
+}
+.daily-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 24px;
+  flex-wrap: wrap;
+}
+.daily-summary > div {
+  flex: auto;
+}
+.daily-summary strong {
+  font-size: 1.2rem;
+}
+.daily-summary p,
+.muted,
+.task-row p,
+.study #tasks + p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.daily-summary progress {
+  max-width: 320px;
+  display: block;
+  margin-top: 9px;
+}
+.action,
+.due-link {
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  overflow-wrap: anywhere;
+}
+.action {
+  background: #106861;
+  color: white;
+  max-width: 42%;
+  text-align: center;
+}
+.dark .action {
+  background: #5eead4;
+  color: #10282a;
+}
+.due-link {
+  background: var(--tint);
+  color: var(--accent);
+}
+.weekly a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.weekly p {
+  margin: 8px 0 12px;
+}
+.task-row {
+  padding-top: 12px;
+  border-color: var(--line);
+}
+.task-row button {
+  color: var(--accent);
+}
+.study #tasks + p {
+  margin-top: 3px;
+}
+.dark .Easy {
+  background: #153f39;
+  color: #91edde;
+}
+.dark .Medium {
+  background: #47351e;
+  color: #ffda91;
+}
+.dark .Hard {
+  background: #492936;
+  color: #ffb5c4;
+}
+.dark :is(input, select, textarea, option) {
+  background-color: #131a23;
+  border-color: #536173;
+  color: #edf2f8;
+}
+.dark .bg-\[\#103c35\] {
+  background: #202d39;
+}
+.dark .text-\[\#dbfa86\],
+.dark .dark\:text-lime-200 {
+  color: var(--accent);
+}
+.dark .dark\:bg-\[\#dbfa86\],
+.dark .bg-\[\#dbfa86\] {
+  background: #5eead4;
+}
+.dark :focus-visible,
+.dark .study :focus-visible {
+  outline-color: #5eead4;
+}
+:target,
+:focus-visible {
+  scroll-margin-top: 80px;
+}
+@media (max-width: 760px) {
+  .primary-nav {
+    justify-content: space-between;
+    gap: 0;
+    font-size: 13px;
+  }
+  .primary-nav a,
+  .primary-nav button {
+    padding: 0 6px;
+    gap: 2px;
+  }
+  .group-links {
+    position: static;
+  }
+  .group-links > div {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  .group-links > div a {
+    padding: 0 14px;
+  }
+  .group-links:last-child {
+    margin-left: 0;
+  }
+  .daily-summary {
+    padding: 15px;
+    gap: 12px;
+  }
+  .action {
+    max-width: none;
+    width: 100%;
+  }
+  .due-link {
+    padding: 9px;
+  }
+  .study .panel {
+    padding: 16px;
+  }
+  .task-row > div {
+    min-width: 8rem;
+  }
+  .task-row button {
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 440px) {
+  .primary-nav {
+    font-size: 12px;
+    padding: 3px;
+    margin-inline: -8px;
+  }
+  .primary-nav a,
+  .primary-nav button {
+    padding: 0 4px;
+  }
+  .primary-nav button svg:last-child {
+    display: none;
+  }
+  .primary-nav button[aria-expanded="true"] {
+    text-decoration: underline;
+  }
+  .daily-summary p {
+    font-size: 12px;
+  }
+  .due-link {
+    font-size: 12px;
+  }
+}
+
+.primary-nav button[aria-label="Account"],
+.primary-nav a[aria-label="Calendar"] {
+  min-width: 32px;
+  justify-content: center;
+}
+.weekly button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.weekly a {
+  display: inline-block;
+  padding-block: 3px;
+}
+@media (max-width: 440px) {
+  .study.space-y-6 > :not([hidden]) ~ :not([hidden]),
+  .study fieldset.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 12px;
+  }
+  .study header h1 {
+    font-size: 28px;
+  }
+  .study header .muted {
+    font-size: 12px;
+  }
+  .weekly p {
+    margin: 2px 0 6px;
+  }
+  .weekly h2 {
+    font-size: 18px;
+  }
+  .primary-nav button:not([aria-label="Account"]) svg:last-child {
+    display: block;
+    width: 11px;
   }
 }
