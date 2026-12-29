@@ -85,7 +85,7 @@ export default function Insights({
           <p>Challenge days complete</p>
           <strong className="block text-3xl mt-2">
             {days.filter((d) => d.tasks.every((t) => t.completedAt)).length} /
-            90
+            {days.length || 90}
           </strong>
           {days.length
             ? planned.filter((t) => t.completedAt).length +
@@ -106,9 +106,9 @@ export default function Insights({
         <div className={panel}>
           <h2>Challenge coverage</h2>
           {["DSA", "SQL", "Easy", "Medium", "Hard"].map((name) => {
-            const group = questions.filter(
-              (q) => q.subject === name || q.difficulty === name,
-            );
+            const group = questions
+              .filter((q) => tasks.some((t) => t.id === q.id))
+              .filter((q) => q.subject === name || q.difficulty === name);
             return (
               <Meter
                 key={name}

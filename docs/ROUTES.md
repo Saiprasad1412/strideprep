@@ -1,6 +1,6 @@
 # Local study navigation
 
-Today, Practice, Revision, Progress and Calendar stay visible while studying. Account holds Profile and Settings. The landing page retains the public catalog. The two daily URLs use the same view. Start or Continue opens the first eligible external question. Return to mark it solved. Earlier incomplete days take priority. The weekly count uses completion dates since Monday in the account time zone.
+Today, Practice, Revision, Progress and Calendar stay visible while studying. Account holds Profile and Settings. The public landing page explains the product and onboarding; it never loads the question catalog. After authentication the learner selects 30, 60, 90 (recommended) or 100 days and confirms a start date. The Today view shows the selected plan. Existing 90-day plans remain unchanged. The two daily URLs use the same view. Start or Continue opens the first eligible external question. Return to mark it solved. Earlier incomplete days take priority. The weekly count uses completion dates since Monday in the account time zone.
 
 Sunday is Weekly Revision Day in the study time zone. With a plan, Today adds pending work through today, saved mistakes and up to three weak topics from the existing 30-day practice summary. Due reviews use the existing queue. The pending count includes earlier work. Dates remain active. Use Calendar to preview a skip or break before confirming. No schedule, catalog, API or record changes are required.
 

@@ -14,12 +14,19 @@ assert.match(csp, /script-src 'self';/);
 assert.match(csp, /style-src 'self' 'unsafe-inline';/);
 const asset = home.text.match(/src="(\/assets\/[^"]+\.js)"/);
 assert.ok(asset);
-await client.get(asset[1]).expect(200).expect("Content-Type", /javascript/);
+await client
+  .get(asset[1])
+  .expect(200)
+  .expect("Content-Type", /javascript/);
 for (const path of ["/dashboard", "/dsa/?day=1", "/analytics"])
   await html(path).expect(200, home.text);
 for (const path of ["/missing", "/constructor", "/.env", "/%2eenv"])
   await html(path).expect(404, home.text);
 await html("/api/health").expect(200, { status: "ok" });
+await client
+  .get("/api/catalog")
+  .expect(401)
+  .expect("Cache-Control", "no-store");
 for (const path of ["/api", "/api/missing"])
   await html(path).expect(404, { error: "Not found" });
 console.log("Production routing smoke passed");

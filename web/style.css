@@ -420,3 +420,16 @@ main:focus {
     width: 11px;
   }
 }
+.study .plan-options button {
+  border-radius: 16px;
+  padding: 18px 12px;
+  min-height: 116px;
+  background: var(--surface);
+}
+.study .plan-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.study .plan-options button strong {
+  font-size: 1.25rem;
+}

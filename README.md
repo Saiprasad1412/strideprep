@@ -1,6 +1,6 @@
 # StridePrep
 
-StridePrep turns 424 DSA and SQL questions into a 90-day interview preparation plan. Choose a start date and time zone, preview the effect of skipping a day, then confirm the revised calendar. Mark questions solved, revisit mistakes with spaced reviews and track DSA and SQL progress.
+StridePrep creates a personalized DSA and SQL interview preparation plan: 30 days (120 focused questions), 60 days (240), 90 days (recommended; 424), or 100 days (424 at a gentler pace). The complete question list and practice links are available only after signing in and confirming a plan. Choose a start date and time zone, preview the effect of skipping a day, then confirm the revised calendar. Mark questions solved, revisit mistakes with spaced reviews and track DSA and SQL progress.
 
 **Release status** · Hosted on [StridePrep](https://strideprep.onrender.com/) with a dedicated Neon PostgreSQL database. Free hosting may take a little time to wake after inactivity.
 
@@ -99,12 +99,12 @@ Check for skipped database tests. Full integration coverage needs both local rol
 
 ## HTTP API
 
-Use relative URLs. Send JSON with Content-Type application/json on POST. Browser requests must originate from the configured site. Keep the session cookie in the browser. For example, GET /api/catalog?day=1 returns the first day and its questions in slot order.
+Use relative URLs. Send JSON with Content-Type application/json on POST. Browser requests must originate from the configured site. Keep the session cookie in the browser. For example, GET /api/catalog?day=1 returns the first day and its questions in slot order after sign-in and plan confirmation.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | /api/health | Process liveness only |
-| GET | /api/catalog | Full catalog or one day using day=1 through 90 |
+| GET | /api/catalog | Authenticated confirmed plan questions (plus saved review questions) or one day within the selected duration; guests 401, no plan 403 |
 | GET | /api/auth/session | Current user or null and recovery availability |
 | POST | /api/auth/{register,login,logout} | Create account or manage session |
 | POST | /api/auth/{profile,password,forgot,reset} | Account updates and recovery |

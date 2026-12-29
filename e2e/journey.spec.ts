@@ -22,8 +22,12 @@ test("local study journey", async ({ page: p, context }) => {
     if (path === "missing") await expect(main).toContainText("Page not found");
     await expect(main.locator("h1").first()).toBeVisible();
     await expect(main.getByRole("alert")).toHaveCount(0);
-    await expect(p.locator('a[href^="/mock-"], a[href^="/core-fundamentals"]')).toHaveCount(0);
-    await expect(main).not.toContainText(/core fundamentals|mock interviews?|lesson progress|continue lessons|finish a lesson|core lessons/i);
+    await expect(
+      p.locator('a[href^="/mock-"], a[href^="/core-fundamentals"]'),
+    ).toHaveCount(0);
+    await expect(main).not.toContainText(
+      /core fundamentals|mock interviews?|lesson progress|continue lessons|finish a lesson|core lessons/i,
+    );
     expect
       .soft(
         await p.evaluate(
@@ -38,11 +42,18 @@ test("local study journey", async ({ page: p, context }) => {
   let complete = false;
   try {
     await p.goto("/");
-    await p.getByRole("link", { name: "Create account" }).click();
+    expect((await p.request.get("/api/catalog")).status()).toBe(401);
+    await expect(main).not.toContainText("Question catalog");
+    await p.getByRole("link", { name: "Create account", exact: true }).click();
     await p.getByLabel("Display name").fill("Local QA");
     await p.getByLabel("Email address").fill(email);
     await p.locator("[name=password]").fill(password);
     await button("Create account").click();
+    await expect(p).toHaveURL("/onboarding");
+    expect((await p.request.get("/api/catalog")).status()).toBe(403);
+    await expect(
+      p.getByRole("button", { name: /90 days.*Recommended/ }),
+    ).toHaveAttribute("aria-pressed", "true");
     await button("Preview schedule").click();
     await button("Confirm start").click();
     await expect(p.locator("#tasks")).toContainText("Day 1 of 90");
@@ -74,7 +85,10 @@ test("local study journey", async ({ page: p, context }) => {
     ).toBeVisible();
     await expect(main.locator(".action")).toContainText("Continue");
     await button("Practice").click();
-    await expect(p.locator("#Practice a")).toHaveText(["DSA Practice", "SQL Practice"]);
+    await expect(p.locator("#Practice a")).toHaveText([
+      "DSA Practice",
+      "SQL Practice",
+    ]);
     await expect(p.getByRole("link", { name: "SQL Practice" })).toBeVisible();
     await p.keyboard.press("Escape");
     // Exercise Sunday rendering without changing the stored plan.
@@ -117,7 +131,11 @@ test("local study journey", async ({ page: p, context }) => {
     ])
       await check(path);
     await expect(p.locator("html")).toHaveClass(/dark/);
-    for (const path of ["core-fundamentals", "mock-interviews", "mock-results"]) {
+    for (const path of [
+      "core-fundamentals",
+      "mock-interviews",
+      "mock-results",
+    ]) {
       await p.goto("/" + path);
       await expect(main.locator("h1").first()).toBeVisible();
       await expect(main).not.toContainText("Page not found");
@@ -139,6 +157,14 @@ test("local study journey", async ({ page: p, context }) => {
     await p.locator("[name=password]").fill(randomUUID());
     await button("Create account").click();
     await expect(p).toHaveURL("/onboarding");
+    await check("bookmarks");
+    await expect(main).toContainText("Create your study plan");
+    await p.goto("/onboarding");
+    await p.getByRole("button", { name: /30 days/ }).click();
+    await button("Preview schedule").click();
+    await expect(main).toContainText(/30 study days.*120 questions/);
+    await button("Confirm start").click();
+    await expect(p.locator("#tasks")).toContainText("Day 1 of 30");
     await check("bookmarks");
     await expect(main).toContainText("No matching questions");
 

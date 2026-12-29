@@ -281,7 +281,13 @@ function Plan({ v, save }: { v: View; save: Save }) {
     </div>
   );
 }
-export function Practice({ questions }: { questions: Question[] }) {
+export function Practice({
+  questions,
+  planIds,
+}: {
+  questions: Question[];
+  planIds?: string[];
+}) {
   const [v, set] = useState<View>(),
     [busy, wait] = useState(false),
     [error, fail] = useState(""),
@@ -341,13 +347,18 @@ export function Practice({ questions }: { questions: Question[] }) {
     review = page === "smart-revision";
   const items = new Map(v.items.map((i) => [i.id, i]));
   const byId = new Map(questions.map((q) => [q.id, q]));
-  const pool = questions.filter((q) =>
-    page === "bookmarks"
-      ? items.get(q.id)?.bookmark
-      : page === "mistake-notebook"
-        ? items.get(q.id)?.mistake
-        : q.subject === page.toUpperCase(),
-  );
+  const pool = questions
+    .filter(
+      (q) =>
+        !["dsa", "sql"].includes(page) || !planIds || planIds.includes(q.id),
+    )
+    .filter((q) =>
+      page === "bookmarks"
+        ? items.get(q.id)?.bookmark
+        : page === "mistake-notebook"
+          ? items.get(q.id)?.mistake
+          : q.subject === page.toUpperCase(),
+    );
   const ids = review
     ? due(v).map((i) => i.id)
     : cards

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { personalized, type Duration } from "./duration.js";
 import type { Catalog } from "./data.js";
 
 export const localDay = (timeZone: string, now: Date) =>
@@ -15,11 +16,15 @@ export function plus(day: string, n = 1) {
   return d.toISOString().slice(0, 10);
 }
 const date = z.string().date().regex(/^20/);
+const duration = z
+  .union([z.literal(30), z.literal(60), z.literal(90), z.literal(100)])
+  .optional();
 export const change = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("start"), date }).strict(),
+  z.object({ type: z.literal("start"), date, duration }).strict(),
   z
     .object({
       type: z.literal("restart"),
+      duration,
       date,
       confirmation: z.literal("RESTART"),
     })
@@ -49,6 +54,7 @@ type Gap = {
 export type Plan = {
   run: number;
   start: string;
+  duration?: Duration;
   gaps: Gap[];
   paused: string | null;
 };
@@ -82,7 +88,7 @@ export function calendar(
   for (const g of gaps)
     for (let d = g.date; d <= g.end; d = plus(d)) blocked.add(d);
   let cursor = plan.start;
-  const days = template.map(({ day, ids }) => {
+  const days = personalized(template, plan.duration).map(({ day, ids }) => {
     while (blocked.has(cursor)) cursor = plus(cursor);
     const date = cursor;
     cursor = plus(cursor);
@@ -130,7 +136,13 @@ export function apply(
       "Choose today or a date within two years.",
     );
     return {
-      plan: { run: revision, start: a.date, gaps: [], paused: null } as Plan,
+      plan: {
+        run: revision,
+        start: a.date,
+        duration: a.duration ?? 90,
+        gaps: [],
+        paused: null,
+      } as Plan,
       done: {} as Done,
     };
   }

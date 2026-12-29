@@ -42,6 +42,7 @@ type Command = {
   reason?: string;
   id?: string;
   confirmation?: string;
+  duration?: 30 | 60 | 90 | 100;
 };
 const format = (date: string) =>
   new Date(date + "T00:00Z").toLocaleDateString("en-GB", {
@@ -51,12 +52,18 @@ const format = (date: string) =>
     month: "short",
     year: "numeric",
   });
-export function Study({ questions }: { questions: Question[] }) {
+export function Study({
+  questions,
+}: {
+  questions: Question[];
+  planIds?: string[];
+}) {
   const [state, set] = useState<View>(),
     [error, report] = useState(""),
     [busy, wait] = useState(false);
   const [preview, review] = useState<{ view: View; action: Command }>();
   const [selected, choose] = useState(0);
+  const [duration, setDuration] = useState<30 | 60 | 90 | 100>(90);
   async function request(action?: Command, token?: string) {
     if (action?.type !== "complete") window.scrollTo(0, 0);
     wait(true);
@@ -93,6 +100,13 @@ export function Study({ questions }: { questions: Question[] }) {
       }
       if (path === "/preview" && action) review({ view, action });
       else {
+        if (
+          path === "/confirm" &&
+          (action?.type === "start" || action?.type === "restart")
+        ) {
+          location.replace("/dashboard");
+          return;
+        }
         set(view);
         review(undefined);
         if (
@@ -140,7 +154,7 @@ export function Study({ questions }: { questions: Question[] }) {
     next ??
     s?.days.at(-1);
   const title = !s
-    ? "Plan your first day"
+    ? "Build your study plan"
     : page === "calendar"
       ? "Calendar"
       : "Today";
@@ -166,10 +180,45 @@ export function Study({ questions }: { questions: Question[] }) {
         request({
           type: s ? "restart" : "start",
           date: String(fields.get("date")),
+          duration,
           ...(s ? { confirmation: String(fields.get("confirmation")) } : {}),
         });
       }}
     >
+      <div className="space-y-3 basis-full plan-options">
+        <p className="font-semibold">Choose your plan duration</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {([30, 60, 90, 100] as const).map((n) => (
+            <button
+              type="button"
+              key={n}
+              aria-pressed={duration === n}
+              onClick={() => setDuration(n)}
+              className={
+                "rounded-xl border p-3 text-left " +
+                (duration === n ? "ring-2 ring-emerald-500" : "")
+              }
+            >
+              <strong>{n} days</strong>
+              {n === 90 && (
+                <span className="block text-xs font-bold text-emerald-700 dark:text-lime-200">
+                  Recommended
+                </span>
+              )}
+              <span className="block text-xs mt-2">
+                {n === 30
+                  ? "120 focused questions"
+                  : n === 60
+                    ? "240 focused questions"
+                    : "424 questions"}
+              </span>
+              <span className="block text-xs mt-1 muted">
+                {n === 90 ? "4–5 / day" : n === 100 ? "2–5 / day" : "4 / day"}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
       <label>
         Start date
         <input
@@ -218,7 +267,14 @@ export function Study({ questions }: { questions: Question[] }) {
             role="region"
             aria-label="Schedule preview"
           >
-            <h2>Review {preview.action.type}</h2>
+            <p className="text-xs font-bold uppercase tracking-widest">
+              Review your schedule
+            </p>
+            <h2>
+              {preview.action.type === "start"
+                ? "Step 2 of 2 · Confirm your plan"
+                : "Review " + preview.action.type}
+            </h2>
             <p>
               {preview.action.date && format(preview.action.date)}{" "}
               {preview.action.end && " through " + format(preview.action.end)}{" "}
@@ -238,7 +294,7 @@ export function Study({ questions }: { questions: Question[] }) {
               <p>Projected if you resume tomorrow.</p>
             )}
             {preview.view.schedule.days
-              .filter((d) => d.date !== s?.days[d.day - 1].date)
+              .filter((d) => d.date !== s?.days[d.day - 1]?.date)
               .slice(0, 3)
               .map((d) => (
                 <p key={d.day}>
@@ -248,8 +304,9 @@ export function Study({ questions }: { questions: Question[] }) {
                 </p>
               ))}
             <p>
-              90 study days · 424 questions. Completed work stays in your
-              history.
+              {preview.view.schedule.days.length} study days ·{" "}
+              {preview.view.schedule.days.flatMap((d) => d.tasks).length}{" "}
+              questions. Completed work stays in your history.
             </p>
             <div className="flex flex-wrap gap-3">
               <button
@@ -269,12 +326,17 @@ export function Study({ questions }: { questions: Question[] }) {
             </div>
           </div>
         ) : !s ? (
-          <div className="panel max-w-xl space-y-4">
-            <CalendarDays />
-            <h2>90 days of DSA and SQL</h2>
+          <div className="panel max-w-5xl space-y-4">
+            <div className="flex items-center gap-3">
+              <CalendarDays size={28} />
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-lime-200">
+                Step 1 of 2 · Your pace
+              </p>
+            </div>
+            <h2>Choose your DSA & SQL challenge</h2>
             <p>
-              Choose today or a future date. Each day includes four or five
-              questions. Set your study time zone in{" "}
+              Choose a duration and start date. Preview the schedule before
+              confirming. Set your study time zone in{" "}
               <a className="underline" href="/profile">
                 Account
               </a>
@@ -450,7 +512,7 @@ export function Study({ questions }: { questions: Question[] }) {
                     : day === next
                       ? "Next unfinished · "
                       : ""}
-                  Day {day.day} of 90
+                  Day {day.day} of {s.days.length}
                 </h2>
                 <p>
                   {format(day.date)} ·{" "}
